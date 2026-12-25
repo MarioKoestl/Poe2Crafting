@@ -180,6 +180,12 @@
   "icon": "img/icons/Currency/Expedition2/EndgameRune11.webp"
  },
  {
+  "id": "Metadata/Items/SoulCores/RuneOfTheAncients28",
+  "name": "Ancient Rune of Blades",
+  "itemClass": "SoulCore",
+  "icon": "img/icons/Currency/Expedition2/EndgameRune2.webp"
+ },
+ {
   "id": "Metadata/Items/SoulCores/RuneOfTheAncients6",
   "name": "Ancient Rune of Control",
   "itemClass": "SoulCore",
@@ -208,6 +214,18 @@
   "name": "Ancient Rune of Dueling",
   "itemClass": "SoulCore",
   "icon": "img/icons/Currency/Expedition2/EndgameRune2.webp"
+ },
+ {
+  "id": "Metadata/Items/SoulCores/RuneOfTheAncients27",
+  "name": "Ancient Rune of Extraction",
+  "itemClass": "SoulCore",
+  "icon": "img/icons/Currency/Expedition2/EndgameRune1.webp"
+ },
+ {
+  "id": "Metadata/Items/SoulCores/RuneOfTheAncients29",
+  "name": "Ancient Rune of Mechanism",
+  "itemClass": "SoulCore",
+  "icon": "img/icons/Currency/Expedition2/EndgameRune3.webp"
  },
  {
   "id": "Metadata/Items/SoulCores/RuneOfTheAncients5",
@@ -366,6 +384,12 @@
   "icon": "img/icons/Currency/SoulCores/SoulCoreSpecialBodyArmour.webp"
  },
  {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeJewellery",
+  "name": "Auric Gold",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/RefinedVermilionGold.webp"
+ },
+ {
   "id": "Metadata/Items/MapFragments/VaultKeyAzmeriSpirits",
   "name": "Azmeri Reliquary Key",
   "itemClass": "VaultKey",
@@ -400,6 +424,36 @@
   "name": "Blazing Flux",
   "itemClass": "StackableCurrency",
   "icon": "img/icons/Currency/Expedition2/ArcaneFluxFire.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeVampireJewel",
+  "name": "Bloodstone of Sevira",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/VampireBossBloodVial2.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeEzomyte",
+  "name": "Bloodvial of Eldra",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/EzomyteBossBloodVial.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeKarui",
+  "name": "Bloodvial of Komaki",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/KaruiBossBloodVial.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeMaraketh",
+  "name": "Bloodvial of Rithva",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/MarakethBossBloodVial.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeVampireJewellery",
+  "name": "Bloodvial of Sevira",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/VampireBossBloodVial1.webp"
  },
  {
   "id": "Metadata/Items/SoulCores/TalismanBoar",
@@ -630,6 +684,30 @@
   "icon": "img/icons/Currency/Runes/NewRune6.webp"
  },
  {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeWeaponModTier",
+  "name": "Sanguar Resin",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/SanguarResin.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeWeaponLow",
+  "name": "Crimson Iron",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/CrimsonIron.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeArmourModTier",
+  "name": "Sanguar Thread",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/SanguarThread.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeJewelleryModTier",
+  "name": "Sanguar Oil",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/SanguarOil.webp"
+ },
+ {
   "id": "Metadata/Items/Currency/StrongboxKey",
   "name": "Cryptic Key",
   "itemClass": "StackableCurrency",
@@ -652,6 +730,12 @@
   "name": "Daresso's Passion",
   "itemClass": "Support Skill Gem",
   "icon": "img/icons/Gems/New/NewSupport/Lineage/LineageDaresso.webp"
+ },
+ {
+  "id": "Metadata/Items/Gem/SupportGemDarktonguesReproach",
+  "name": "Darktongue's Reproach",
+  "itemClass": "Support Skill Gem",
+  "icon": "img/icons/Gems/New/NewSupport/Lineage/DarkTonguesReproach.webp"
  },
  {
   "id": "Metadata/Items/Ultimatum/TrialmasterKey2",
@@ -918,6 +1002,12 @@
   "icon": "img/icons/Currency/SoulCores/NewSoulCoreTimeSlow.webp"
  },
  {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeJewelleryHigh",
+  "name": "Eternal Gold",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/PerfectVermilionGold.webp"
+ },
+ {
   "id": "Metadata/Items/Currency/CurrencyAddModToRare",
   "name": "Exalted Orb",
   "itemClass": "StackableCurrency",
@@ -945,6 +1035,12 @@
   "id": "Metadata/Items/Pinnacle/BurningMonolithKey2",
   "name": "Faded Crisis Fragment",
   "itemClass": "PinnacleKeyStackable",
+  "icon": "img/icons/QuestItems/PinnacleKey2.webp"
+ },
+ {
+  "id": "Metadata/Items/Pinnacle/PinnacleKey2",
+  "name": "Faded Crisis Fragment",
+  "itemClass": "PinnacleKey_OLD",
   "icon": "img/icons/QuestItems/PinnacleKey2.webp"
  },
  {
@@ -1308,6 +1404,12 @@
   "icon": "img/icons/Currency/Expedition2/AddedWardGreater.webp"
  },
  {
+  "id": "Metadata/Items/Gems/SupportGemGreatwolfsBane",
+  "name": "Greatwolf's Bane",
+  "itemClass": "Support Skill Gem",
+  "icon": "img/icons/Gems/New/NewSupport/Lineage/SevirasWrath.webp"
+ },
+ {
   "id": "Metadata/Items/Gem/SupportGemGuatelitzi",
   "name": "Guatelitzi's Ablation",
   "itemClass": "Support Skill Gem",
@@ -1372,6 +1474,12 @@
   "name": "Hinekora's Lock",
   "itemClass": "StackableCurrency",
   "icon": "img/icons/Currency/HinekorasLock.webp"
+ },
+ {
+  "id": "Metadata/Items/Gems/SupportGemHyrrisDraw",
+  "name": "Hyrri's Draw",
+  "itemClass": "Support Skill Gem",
+  "icon": "img/icons/Gems/New/NewSupport/Lineage/HyrrisDraw.webp"
  },
  {
   "id": "Metadata/Items/SoulCores/IdolSpecial5",
@@ -1474,6 +1582,18 @@
   "name": "Idol of the Sycophant",
   "itemClass": "SoulCore",
   "icon": "img/icons/Currency/TormentedSpiritSocketables/RitualCorruptedIdol1.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeArmour",
+  "name": "Incurable Hide",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/RefinedScarletHide.webp"
+ },
+ {
+  "id": "Metadata/Items/Gem/SupportGemFlamepierce",
+  "name": "Innocence's Ambition",
+  "itemClass": "Support Skill Gem",
+  "icon": "img/icons/Gems/New/NewSupport/Lineage/InnocencesAmbition.webp"
  },
  {
   "id": "Metadata/Items/SoulCores/RuneManaRecovery",
@@ -1686,6 +1806,12 @@
   "icon": "img/icons/Currency/Essence/SpeedCasterEssenceLesser.webp"
  },
  {
+  "id": "Metadata/Items/Currency/CurrencyLesserEssenceAttack",
+  "name": "Lesser Essence of Battle",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/Essence/AttackEssenceLesser.webp"
+ },
+ {
   "id": "Metadata/Items/Currency/CurrencyLesserEssenceAlly",
   "name": "Lesser Essence of Command",
   "itemClass": "StackableCurrency",
@@ -1884,6 +2010,18 @@
   "icon": "img/icons/Currency/Expedition2/LiquidMetalVerisium.webp"
  },
  {
+  "id": "Metadata/Items/Gem/SupportGemLundarasGale",
+  "name": "Lundara's Gale",
+  "itemClass": "Support Skill Gem",
+  "icon": "img/icons/Gems/New/NewSupport/Lineage/LundarasGale.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/ConquerorsBloodmoon",
+  "name": "Mark of Silas",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/BloodmoonCurrencyItem.webp"
+ },
+ {
   "id": "Metadata/Items/SoulCores/RuneUpgrade",
   "name": "Masterwork Rune",
   "itemClass": "SoulCore",
@@ -1912,6 +2050,12 @@
   "name": "Medved's Tending",
   "itemClass": "SoulCore",
   "icon": "img/icons/Currency/Expedition2/GameWarpRuneCold.webp"
+ },
+ {
+  "id": "Metadata/Items/Gem/SupportGemMeginordsPride",
+  "name": "Meginord's Pride",
+  "itemClass": "Support Skill Gem",
+  "icon": "img/icons/Gems/New/NewSupport/Lineage/MeginordsPride.webp"
  },
  {
   "id": "Metadata/Items/SoulCores/RuneMana",
@@ -1954,6 +2098,12 @@
   "name": "Neural Catalyst",
   "itemClass": "StackableCurrency",
   "icon": "img/icons/Currency/Breach/BreachCatalystMana.webp"
+ },
+ {
+  "id": "Metadata/Items/Gems/SupportGemNgamahusFire",
+  "name": "Ngamahu's Fire",
+  "itemClass": "Support Skill Gem",
+  "icon": "img/icons/Gems/New/NewSupport/Lineage/NgamahusFire.webp"
  },
  {
   "id": "Metadata/Items/Gems/SupportGemOisinsOath",
@@ -2056,6 +2206,12 @@
   "name": "Omen of Dextral Annulment",
   "itemClass": "Omen",
   "icon": "img/icons/Currency/Omens/VoodooOmens3Purple.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/OmenOnRegalSuffix",
+  "name": "Omen of Dextral Coronation",
+  "itemClass": "Omen",
+  "icon": "img/icons/Currency/Omens/VoodooOmens2Red.webp"
  },
  {
   "id": "Metadata/Items/Currency/OmenOnPerfectEssenceSuffix",
@@ -2658,6 +2814,12 @@
   "icon": "img/icons/Currency/Delirium/DeliriumEndgameSocketable.webp"
  },
  {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeJewel",
+  "name": "Raw Bloodstone",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/RawBloodstone.webp"
+ },
+ {
   "id": "Metadata/Items/Currency/CurrencyJewelleryQualityAttack",
   "name": "Reaver Catalyst",
   "itemClass": "StackableCurrency",
@@ -2802,12 +2964,6 @@
   "icon": "img/icons/Currency/Expedition2/EarlyMythicRune6.webp"
  },
  {
-  "id": "Metadata/Items/SoulCores/RuneOfTheAncients16",
-  "name": "Rune of Acrobatics",
-  "itemClass": "SoulCore",
-  "icon": "img/icons/Currency/Expedition2/EarlyMythicRune3.webp"
- },
- {
   "id": "Metadata/Items/SoulCores/RuneOfTheAncients26",
   "name": "Rune of Confrontation",
   "itemClass": "SoulCore",
@@ -2830,6 +2986,12 @@
   "name": "Rune of Foundations",
   "itemClass": "SoulCore",
   "icon": "img/icons/Currency/Expedition2/EarlyMythicRune7.webp"
+ },
+ {
+  "id": "Metadata/Items/SoulCores/RuneOfTheAncients16",
+  "name": "Rune of Liberation",
+  "itemClass": "SoulCore",
+  "icon": "img/icons/Currency/Expedition2/EarlyMythicRune3.webp"
  },
  {
   "id": "Metadata/Items/SoulCores/RuneOfTheAncients24",
@@ -2886,6 +3048,12 @@
   "icon": "img/icons/Currency/Harvest/SacredLifeforce.webp"
  },
  {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeWeapon",
+  "name": "Sanguine Iron",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/RefinedCrimsonIron.webp"
+ },
+ {
   "id": "Metadata/Items/SoulCores/RuneSpecial12",
   "name": "Saqawal's Rune of Erosion",
   "itemClass": "SoulCore",
@@ -2902,6 +3070,12 @@
   "name": "Saqawal's Rune of the Sky",
   "itemClass": "SoulCore",
   "icon": "img/icons/Currency/Runes/NewRune2.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeArmourLow",
+  "name": "Scarlet Hide",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/ScarletHide.webp"
  },
  {
   "id": "Metadata/Items/Currency/CurrencyIdentification",
@@ -2922,6 +3096,36 @@
   "icon": "img/icons/Currency/Expedition2/GameWarpRune2.webp"
  },
  {
+  "id": "Metadata/Items/Gems/SupportGemSevirasDevotion",
+  "name": "Sevira's Devotion",
+  "itemClass": "Support Skill Gem",
+  "icon": "img/icons/Gems/New/NewSupport/Lineage/SevirasDevotion.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/Conquerors/EzomyteKey",
+  "name": "Sevira's First Signet",
+  "itemClass": "PinnacleKeyStackable",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/SevirasFirstSignet.webp"
+ },
+ {
+  "id": "Metadata/Items/Gems/SupportGemSevirasMalice",
+  "name": "Sevira's Malice",
+  "itemClass": "Support Skill Gem",
+  "icon": "img/icons/Gems/New/NewSupport/Lineage/SevirasMalice.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/Conquerors/MarakethKey",
+  "name": "Sevira's Second Signet",
+  "itemClass": "PinnacleKeyStackable",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/SevirasSecondSignet.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/Conquerors/KaruiKey",
+  "name": "Sevira's Third Signet",
+  "itemClass": "PinnacleKeyStackable",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/SevirasThirdSignet.webp"
+ },
+ {
   "id": "Metadata/Items/Currency/Expedition/ExpeditionPinnacleKeyShard",
   "name": "Shattered Triskelion",
   "itemClass": "StackableCurrency",
@@ -2934,6 +3138,12 @@
   "icon": "img/icons/Currency/Breach/BreachCatalystCaster.webp"
  },
  {
+  "id": "Metadata/Items/Gems/SupportGemSilasHunger",
+  "name": "Silas' Hunger",
+  "itemClass": "Support Skill Gem",
+  "icon": "img/icons/Gems/New/NewSupport/Lineage/SevirasHunger.webp"
+ },
+ {
   "id": "Metadata/Items/MapFragments/CurrencyAfflictionFragment",
   "name": "Simulacrum",
   "itemClass": "AtlasCurrency",
@@ -2944,6 +3154,12 @@
   "name": "Simulacrum Splinter",
   "itemClass": "StackableCurrency",
   "icon": "img/icons/Maps/DeliriumSplinter.webp"
+ },
+ {
+  "id": "Metadata/Items/Gem/SupportGemFreezefork",
+  "name": "Sin's Lament",
+  "itemClass": "Support Skill Gem",
+  "icon": "img/icons/Gems/New/NewSupport/Lineage/SinsLament.webp"
  },
  {
   "id": "Metadata/Items/Gem/SupportGemWildshardsThree",
@@ -2962,6 +3178,12 @@
   "name": "Snake Idol",
   "itemClass": "SoulCore",
   "icon": "img/icons/Currency/TormentedSpiritSocketables/AzmeriSocketableSnake.webp"
+ },
+ {
+  "id": "Metadata/Items/Gems/SupportGemSoleraisSpite",
+  "name": "Solerai's Spite",
+  "itemClass": "Support Skill Gem",
+  "icon": "img/icons/Gems/New/NewSupport/Lineage/SoleraisSpite.webp"
  },
  {
   "id": "Metadata/Items/SoulCores/SoulCoreStrength",
@@ -3058,6 +3280,12 @@
   "name": "Sovereign Alloy",
   "itemClass": "StackableCurrency",
   "icon": "img/icons/Currency/Expedition2/Alloy1.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeWeaponHigh",
+  "name": "Sovereign Iron",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/PerfectCrimsonIron.webp"
  },
  {
   "id": "Metadata/Items/SoulCores/TalismanStag",
@@ -3182,6 +3410,12 @@
  {
   "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel10",
   "name": "Thaumaturgic Flux (Level 10)",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/Expedition2/ExpeditionGemCurrency.webp"
+ },
+ {
+  "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel11",
+  "name": "Thaumaturgic Flux (Level 11)",
   "itemClass": "StackableCurrency",
   "icon": "img/icons/Currency/Expedition2/ExpeditionGemCurrency.webp"
  },
@@ -3666,6 +3900,12 @@
   "icon": "img/icons/Gems/UncutSupportGem.webp"
  },
  {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeArmourHigh",
+  "name": "Undying Hide",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/PerfectScarletHide.webp"
+ },
+ {
   "id": "Metadata/Items/SoulCores/SoulCoreSpecial7",
   "name": "Uromoti's Soul Core of Attenuation",
   "itemClass": "SoulCore",
@@ -3756,6 +3996,12 @@
   "icon": "img/icons/Currency/Expedition2/RefinedVerisium.webp"
  },
  {
+  "id": "Metadata/Items/Currency/ConquerorsReforgeJewelleryLow",
+  "name": "Vermilion Gold",
+  "itemClass": "StackableCurrency",
+  "icon": "img/icons/Currency/ConquerorsofWraeclast/VermilionGold.webp"
+ },
+ {
   "id": "Metadata/Items/Ultimatum/TrialmasterKey3",
   "name": "Victorious Fate",
   "itemClass": "MapFragment",
@@ -3766,6 +4012,12 @@
   "name": "Vilenta's Propulsion",
   "itemClass": "Support Skill Gem",
   "icon": "img/icons/Gems/New/NewSupport/Lineage/LineageVilenta.webp"
+ },
+ {
+  "id": "Metadata/Items/Gems/SupportGemLineageViridisLead",
+  "name": "Viridi's Lead",
+  "itemClass": "Support Skill Gem",
+  "icon": "img/icons/Gems/New/NewSupport/Lineage/ViridisLead.webp"
  },
  {
   "id": "Metadata/Items/SoulCores/RuneAccuracy",

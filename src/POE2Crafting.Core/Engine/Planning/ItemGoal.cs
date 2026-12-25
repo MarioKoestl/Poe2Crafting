@@ -67,6 +67,8 @@ public sealed class ItemGoal
             var mod = item.Mods[i];
             if (!mod.IsAffix) continue;
             var match = open.FirstOrDefault(t => t.Matches(mod));
+            // a fractured "+% to Maximum Quality" (Essence of the Breach) is the means of a quality or value target: it can't go, and it only adds quality
+            if (match == null && mod.Fractured && mod.Def?.Family == ModFamilies.MaximumQuality) continue;
             if (match == null)
             {
                 goal.ToRemove.Add((i, mod));

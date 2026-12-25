@@ -2,7 +2,8 @@
 """Build the simulator's JSON data store from the PoB JSON (bases) and the poe2db parse (mods, items).
 
 Inputs :
-  data/pob/Bases/*.json              (from tools/lua_to_json.py)
+  data/pob/Bases/*.json              (from tools/lua_to_json.py; 1.0+: keyed by metadata path, the name is a field)
+  data/pob/RenamedBases_1_0.json     (optional, from tools/lua_to_json.py: pre-1.0 name -> 1.0 name, kept as formerNames)
   data/poe2db/parsed/mods_index.json (from tools/poe2db_parse.py)
   data/poe2db/parsed/classes/*.json
   data/poe2db/items/*.json           (from tools/poe2db_items.py)
@@ -27,6 +28,13 @@ DEF_SUFFIX = {
     "Evasion/Energy Shield": "dex_int", "Armour/Evasion/Energy Shield": "str_dex_int",
 }
 
+# Shields (1.0): Tower Shields (str), Targes (str/dex, tag "targe"), Crest Shields (str/int, tag "crest") and Bucklers (dex).
+# poe2db computes the Targes pool without the str_dex tags every targe base carries, and its Crest_Shields page has no pool at
+# all: the attribute pools of the Tower_Shields pages hold the mods these bases roll (poe2db_parse.py derives "Targes_str_dex"
+# from Tower_Shields_str_dex with the targe runes of the Targes page).
+TARGE_PAGE = "Targes_str_dex"
+CREST_PAGE = "Tower_Shields_str_int"
+
 # PoE2 item class name -> (poe2db page or callable, base file, slot, category)
 ITEM_CLASSES = OrderedDict([
     ("Wand", dict(page="Wands", file="wand", slot="Weapon1H", group="Caster Weapon")),
@@ -49,7 +57,9 @@ ITEM_CLASSES = OrderedDict([
     ("Two Hand Mace", dict(page="Two_Hand_Maces", file="mace", slot="Weapon2H", group="Martial Weapon")),
     ("Trap", dict(page="Traps", file="traptool", slot="Weapon1H", group="Martial Weapon")),
     ("Talisman", dict(page="Talismans", file="talisman", slot="Weapon1H", group="Martial Weapon")),
-    ("Shield", dict(page=None, file="shield", slot="Offhand", group="Armour")),
+    ("Tower Shield", dict(page="Tower_Shields_str", file="shield", slot="Offhand", group="Armour")),
+    ("Targe", dict(page=TARGE_PAGE, file="shield", slot="Offhand", group="Armour")),
+    ("Crest Shield", dict(page=CREST_PAGE, file="shield", slot="Offhand", group="Armour")),
     ("Buckler", dict(page="Bucklers", file="shield", slot="Offhand", group="Armour")),
     ("Body Armour", dict(page=None, file="body", slot="Body", group="Armour")),
     ("Helmet", dict(page=None, file="helmet", slot="Helmet", group="Armour")),
@@ -64,7 +74,7 @@ ITEM_CLASSES = OrderedDict([
     ("Jewel", dict(page=None, file="jewel", slot="Jewel", group="Jewel")),
 ])
 
-PAGE_PREFIX = {"Shield": "Shields", "Body Armour": "Body_Armours", "Helmet": "Helmets", "Gloves": "Gloves", "Boots": "Boots"}
+PAGE_PREFIX = {"Body Armour": "Body_Armours", "Helmet": "Helmets", "Gloves": "Gloves", "Boots": "Boots"}
 
 
 def classify_base(name, b, fname):
@@ -77,9 +87,11 @@ def classify_base(name, b, fname):
     if t == "Shield":
         if "buckler" in tags or sub == "Evasion":
             return "Buckler", "Bucklers"
-        if sub in DEF_SUFFIX:
-            return "Shield", "Shields_" + DEF_SUFFIX[sub]
-        return "Shield", "Shields_str"
+        if "targe" in tags:
+            return "Targe", TARGE_PAGE
+        if "crest" in tags:
+            return "Crest Shield", CREST_PAGE
+        return "Tower Shield", "Tower_Shields_str"
     if t in ("Body Armour", "Helmet", "Gloves", "Boots"):
         suf = DEF_SUFFIX.get(sub)
         if suf is None:
@@ -97,9 +109,9 @@ def classify_base(name, b, fname):
         if name == "Timeless Jewel":
             return None, None
         return "Jewel", name.replace(" ", "_")
-    if t == "TrapTool":
+    if t in ("TrapTool", "Trap"):
         return "Trap", "Traps"
-    if t in ("Fishing Rod", "Transcendent Limb"):
+    if t in ("Fishing Rod", "Transcendent Limb", "Prospero's Coin"):
         return None, None
     for cls, meta in ITEM_CLASSES.items():
         if cls == t:
@@ -113,10 +125,17 @@ poe2db_sockets = json.loads(SOCKETS_FILE.read_text(encoding="utf-8")) if SOCKETS
 if not poe2db_sockets:
     print("WARNING: no sockets.json - socket limits fall back to the PoB values (known to be wrong)")
 
+# 1.0 renamed some bases (same base, new name): projects and guides saved with the old name still find them
+RENAMED_FILE = ROOT / "pob" / "RenamedBases_1_0.json"
+former_names = defaultdict(list)
+for old, new in (json.loads(RENAMED_FILE.read_text(encoding="utf-8")) if RENAMED_FILE.exists() else {}).items():
+    former_names[new].append(old)
+
 bases = []
 for f in sorted((ROOT / "pob" / "Bases").glob("*.json")):
     data = json.loads(f.read_text(encoding="utf-8"))
-    for name, b in data.items():
+    for key, b in data.items():
+        name = b.get("name") or key  # 1.0+: keyed by metadata path
         cls, page = classify_base(name, b, f.stem)
         if cls is None:
             continue
@@ -135,10 +154,24 @@ for f in sorted((ROOT / "pob" / "Bases").glob("*.json")):
             hidden=bool(b.get("hidden")),
             requirements=b.get("req") or {},
         )
+        if former_names.get(name):
+            entry["formerNames"] = sorted(former_names[name])
         for k in ("weapon", "armour", "flask", "charm", "jewelRadius"):
             if k in b:
                 entry[k] = b[k]
         bases.append(entry)
+
+# PoB 1.0 lists several bases under one name: implicit variants (Two-Stone Ring: three resistance pairs), hidden unique bases, the
+# not-for-sale Demigod items, and older versions next to a renamed base (Studded Boots: the former Steeltoe Boots carries the 1.0
+# "*_basetype" tag, the older Studded Boots doesn't). The simulator knows a base by its name: keep the best ranked one, the first on a tie.
+def base_rank(b):
+    return (not b["hidden"], "not_for_sale" not in b["tags"], any(t.endswith("_basetype") for t in b["tags"]), bool(b["requirements"]))
+by_name = OrderedDict()
+for b in bases:
+    if b["name"] not in by_name or base_rank(b) > base_rank(by_name[b["name"]]):
+        by_name[b["name"]] = b
+print("bases: dropped", len(bases) - len(by_name), "variants with a name that is already listed")
+bases = list(by_name.values())
 
 print("bases:", len(bases))
 (OUT / "bases.json").write_text(json.dumps(bases, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -236,7 +269,7 @@ OPS = {
     "Vaal Armourer's Infuser": dict(op="vaal_quality", qualityTarget="armour"),
     "Vaal Blacksmith's Infuser": dict(op="vaal_quality", qualityTarget="martial_weapon"),
     "Vaal Arcanist's Infuser": dict(op="vaal_quality", qualityTarget="caster_weapon"),
-    "Vaal Catalysing Infuser": dict(op="vaal_quality", qualityTarget="jewellery"),
+    "Vaal Catalysing Infuser": dict(op="vaal_quality", qualityTarget="ring_or_amulet"),
     "Architect's Orb": dict(op="architect", rarityIn=["Normal", "Magic", "Rare", "Unique"], requiresCorrupted=True),
     "Yaomac's Orb of Sacrifice": dict(op="sacrifice", rarityIn=["Rare"], requiresCorrupted=True, target="weapon_or_quiver"),
     "Kopec's Orb of Sacrifice": dict(op="sacrifice", rarityIn=["Rare"], requiresCorrupted=True, target="armour"),
@@ -257,18 +290,52 @@ OPS = {
     "Chilling Flux": dict(op="flux", element="Cold"),
     "Crackling Flux": dict(op="flux", element="Lightning"),
     "Void Flux": dict(op="flux", element="Chaos"),
+    # Conquerors of Wraeclast (1.0): marks resolved at the Reforging Bench (Forgemark: any modifier, Bloodmark: a suffix)
+    # Maximum item level (seen in game, Mario 15.12.2026; poe2db shows none for the marks): Forgemark 64, Upgrading Forgemark 35;
+    # Greater/Perfect marks, Raw Bloodstone and the Bloodvials have no cap. The Upgrading Forgemark currencies carry the names
+    # of patch 1.0.0c (see RENAMED_CURRENCIES)
+    "Crimson Iron": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="weapon_or_quiver", mark="forgemark", maxItemLevel=64),
+    "Sanguine Iron": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="weapon_or_quiver", mark="greater_forgemark"),
+    "Sovereign Iron": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="weapon_or_quiver", mark="perfect_forgemark"),
+    "Sanguar Resin": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="weapon_or_quiver", mark="upgrading_forgemark", maxItemLevel=35),
+    "Scarlet Hide": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="armour_or_belt", mark="forgemark", maxItemLevel=64),
+    "Incurable Hide": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="armour_or_belt", mark="greater_forgemark"),
+    "Undying Hide": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="armour_or_belt", mark="perfect_forgemark"),
+    "Sanguar Thread": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="armour_or_belt", mark="upgrading_forgemark", maxItemLevel=35),
+    "Vermilion Gold": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="ring_or_amulet", mark="forgemark", maxItemLevel=64),
+    "Auric Gold": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="ring_or_amulet", mark="greater_forgemark"),
+    "Eternal Gold": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="ring_or_amulet", mark="perfect_forgemark"),
+    "Sanguar Oil": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="ring_or_amulet", mark="upgrading_forgemark", maxItemLevel=35),
+    "Raw Bloodstone": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="jewel", mark="forgemark"),
+    # Bloodvials: the replacement comes from the bloodline's own pool (poe2db category "bloodmark", mod tag below; item
+    # metadata ConquerorsReforgeKarui / Ezomyte / Maraketh / VampireJewellery)
+    "Bloodvial of Komaki": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="weapon", mark="bloodmark", markPool="conquerors_karui_mod"),
+    "Bloodvial of Eldra": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="armour", mark="bloodmark", markPool="conquerors_ezomyte_mod"),
+    "Bloodvial of Rithva": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="ring_or_amulet", mark="bloodmark", markPool="conquerors_maraketh_mod"),
+    "Bloodvial of Sevira": dict(op="forgemark", rarityIn=["Magic", "Rare"], target="amulet_or_belt", mark="bloodmark", markPool="conquerors_vampire_mod"),
 }
 
 currencies = []
+# currencies a patch renamed (old name -> new name): an older export is read under the new name, and the old name stays
+# resolvable through formerNames (saved projects, guides)
+RENAMED_CURRENCIES = {"Crimson Copper": "Sanguar Resin", "Crimson Leather": "Sanguar Thread", "Crimson Silver": "Sanguar Oil"}
+FORMER_NAMES = {}
+for old_name, new_name in RENAMED_CURRENCIES.items():
+    FORMER_NAMES.setdefault(new_name, []).append(old_name)
+
 essences = []
 alloys = []
 catalysts = []
 for it in items:
     name = it["name"]
+    slug = it.get("slug")
+    if name in RENAMED_CURRENCIES:
+        name = RENAMED_CURRENCIES[name]
+        slug = name.replace(" ", "_")
     props = it.get("properties", {})
     rec = OrderedDict(
         name=name,
-        slug=it.get("slug"),
+        slug=slug,
         section=it["section"],
         stackSize=props.get("Stack Size"),
         minModLevel=num(props.get("Minimum Modifier Level")),
@@ -291,6 +358,8 @@ for it in items:
             "Essence of Hysteria", "Essence of Delirium", "Essence of Horror", "Essence of Insanity", "Essence of the Abyss", "Essence of the Breach") else "Normal"))
         rec["tier"] = tier
         rec["removesRandomModifier"] = desc[0].startswith("Removes a random modifier") if desc else False
+        if desc and "guaranteed Fractured" in desc[0]:  # 1.0: Essence of the Breach adds a Fractured Crafted modifier
+            rec["addsFracturedMod"] = True
         rec["rarityIn"] = ["Rare"] if rec["removesRandomModifier"] else ["Magic"]
         rec["rarityOut"] = "Rare"
         # per-class guaranteed mod text lines: "Focus or Wand : (35 — 44) % increased Spell Damage"
@@ -304,6 +373,10 @@ for it in items:
         continue
     if name in OPS:
         rec.update(OPS[name])
+    if name in FORMER_NAMES:
+        rec["formerNames"] = FORMER_NAMES[name]
+    if any(c["name"] == name for c in currencies):  # listed twice on poe2db (e.g. Crimson Copper)
+        continue
     currencies.append(rec)
 
 (OUT / "currencies.json").write_text(json.dumps(currencies, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -317,6 +390,7 @@ OMEN_RULES = [
     (r"next Chaos Orb will remove the lowest level modifier", "Chaos Orb", "remove_lowest_level"),
     (r"next Chaos Orb will remove only prefix", "Chaos Orb", "remove_prefix_only"),
     (r"next Chaos Orb will remove only suffix", "Chaos Orb", "remove_suffix_only"),
+    # waystones are not simulated: the omen is known (prices, old projects) but not offered for crafting (crafting=False below)
     (r"next Chaos Orb will replace all Modifiers on a Waystone", "Chaos Orb", "waystone_reroll"),
     (r"next Orb of Alchemy will result in the maximum number of prefix", "Orb of Alchemy", "max_prefixes"),
     (r"next Orb of Alchemy will result in the maximum number of suffix", "Orb of Alchemy", "max_suffixes"),
@@ -337,8 +411,9 @@ OMEN_RULES = [
     (r"next Divine Orb used on a Rare item will Sanctify", "Divine Orb", "sanctify"),
     (r"next Orb of Chance will not destroy", "Orb of Chance", "no_destroy"),
     (r"next Orb of Chance will upgrade the Item to a random Unique", "Orb of Chance", "random_unique_of_class"),
-    (r"next Perfect or Corrupted Essence will remove only Prefix", "Essence", "remove_prefix_only"),
-    (r"next Perfect or Corrupted Essence will remove only Suffix", "Essence", "remove_suffix_only"),
+    # 1.0: "your next Alloy, Perfect or Corrupted Essence ..." (0.5: "your next Perfect or Corrupted Essence ...")
+    (r"next (Alloy, )?Perfect or Corrupted Essence will remove only Prefix", "Essence", "remove_prefix_only"),
+    (r"next (Alloy, )?Perfect or Corrupted Essence will remove only Suffix", "Essence", "remove_suffix_only"),
     (r"reveal Desecrated modifiers you can reroll", "Desecration", "reroll_reveal_once"),
     (r"Desecration attempt will guarantee a random Ulaman", "Desecration", "guarantee_ulaman"),
     (r"Desecration attempt will guarantee a random Amanamu", "Desecration", "guarantee_amanamu"),
@@ -362,7 +437,7 @@ for it in omens_raw:
             target, effect = tgt, eff
             break
     omens.append(OrderedDict(name=it["name"], slug=it.get("slug"), stackSize=it.get("properties", {}).get("Stack Size"),
-                             description=desc, targetCurrency=target, effect=effect, crafting=target is not None))
+                             description=desc, targetCurrency=target, effect=effect, crafting=target is not None and effect != "waystone_reroll"))
 (OUT / "omens.json").write_text(json.dumps(omens, ensure_ascii=False, indent=1), encoding="utf-8")
 print("omens:", len(omens), "crafting omens:", sum(1 for o in omens if o["crafting"]))
 
@@ -371,7 +446,7 @@ print("omens:", len(omens), "crafting omens:", sum(1 for o in omens if o["crafti
 # ----------------------------------------------------------------------------
 # only a starting point: data/config.json is maintained by hand afterwards; keys must match SimAssumptions (src/POE2Crafting.Core/Data/SimConfig.cs)
 config = OrderedDict(
-    gameVersion="0.5.x (data exported 2026-09-11 from poe2db.tw)",
+    gameVersion="1.0 Conquerors of Wraeclast",
     assumptions=OrderedDict(
         weightsSource="poe2db.tw DropChance estimates (poe2db: 'Modifier weight information cannot be obtained from game files')",
         affixTypeSelection="weighted",  # weighted | equal ; how prefix vs suffix is chosen when both are possible

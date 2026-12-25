@@ -6,6 +6,8 @@ namespace POE2Crafting.Core.Data;
 public sealed class CurrencyDef
 {
     public string Name { get; init; } = "";
+    /// <summary>Names the currency had before a game update renamed it: saved projects, guides and old texts still find it.</summary>
+    public List<string> FormerNames { get; init; } = new();
     public string? Slug { get; init; }
     public string? Section { get; init; }
     public string? StackSize { get; init; }
@@ -21,6 +23,10 @@ public sealed class CurrencyDef
     public string? QualityTarget { get; init; }
     public string? Element { get; init; }
     public bool? Otherworldly { get; init; }
+    /// <summary>For <see cref="CurrencyOps.Forgemark"/>: the mark it applies (<see cref="ForgeMarks"/> id).</summary>
+    public string? Mark { get; init; }
+    /// <summary>For a Bloodvial: the mod tag of its bloodline pool ("conquerors_karui_mod").</summary>
+    public string? MarkPool { get; init; }
 
     /// <summary>For <see cref="CurrencyOps.Essence"/>: the essence, alloy or liquid emotion this synthetic currency applies.</summary>
     [JsonIgnore] public EssenceDef? Essence { get; init; }
@@ -51,6 +57,7 @@ public static class CurrencyOps
     public const string Vaal = "vaal", Sacrifice = "sacrifice", Architect = "architect";
     public const string Quality = "quality", VaalQuality = "vaal_quality", Catalyst = "catalyst";
     public const string Socket = "socket", Extract = "extract", Flux = "flux", SocketAugment = "socket_augment", Reveal = "reveal";
+    public const string Forgemark = "forgemark", Reforge = "reforge";
 }
 
 /// <summary>A crafting item (currency, essence, alloy, catalyst or omen) with what the UI shows about it: kind, icon, description and rule facts.</summary>

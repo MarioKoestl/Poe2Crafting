@@ -135,6 +135,24 @@ Item Level: 80
         Assert.Equal(AffixType.Prefix, mod.Affix);
     }
 
+    [DataFact]
+    public void A_hybrid_modifier_resolves_whatever_order_its_lines_come_in()
+    {
+        var staff = TestData.NewItem(TestBases.Staff, Rarity.Rare).WithAffixes(1, 1);
+        var alloy = TestData.Data!.EssenceModsFor(TestData.Currency("Transcendent Alloy").Essence!, staff.Base, staff.ItemClass).Single();
+        Assert.Equal(2, alloy.Text.Split('\n').Length);
+        staff.AddMod(alloy, ModKind.Crafted);
+
+        var lines = ItemTextWriter.ToText(staff).Replace("\r\n", "\n").Split('\n').ToList();
+        int cast = lines.FindIndex(l => l.Contains("increased Cast Speed")), gain = lines.FindIndex(l => l.Contains("as Extra Cold Damage"));
+        Assert.True(cast >= 0 && gain == cast + 1);
+        (lines[cast], lines[gain]) = (lines[gain], lines[cast]);
+
+        var crafted = Assert.Single(ItemParser.Parse(string.Join("\n", lines), TestData.Data).Mods, m => m.Kind == ModKind.Crafted);
+        Assert.Equal(alloy.Id, crafted.ModId);
+        Assert.Equal(staff.Mods.Single(m => m.Kind == ModKind.Crafted).Values, crafted.Values);
+    }
+
     [Fact]
     public void Written_text_parses_back_to_the_same_item()
     {
@@ -234,9 +252,10 @@ Desecrated Suffix
         Assert.Equal((ModKind.Desecrated, AffixType.Suffix), (mod.Kind, mod.Affix));
         Assert.Equal(4, item.AffixCount);
 
-        var fracture = TestData.Engine!.Preview(item, TestData.Action("Fracturing Orb"));
-        Assert.Equal(3, fracture.Removals.Count);
-        Assert.All(fracture.Removals, r => Assert.Equal(1.0 / 3, r.Probability, 6));
+        // the desecrated modifier is no fracturable one: a Fracturing Orb needs 4 of those
+        var fracture = TestData.Engine!.Check(item, TestData.Action("Fracturing Orb"));
+        Assert.False(fracture.Ok);
+        Assert.Contains("has 3", fracture.Reason);
         // an item with a desecrated modifier (revealed or not) cannot be desecrated again
         var bone = TestData.Engine.Check(item, TestData.Action("Preserved Collarbone"));
         Assert.False(bone.Ok);

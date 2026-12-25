@@ -10,6 +10,9 @@ using POE2Crafting.Web.Services;
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo("en-US");
 
 var builder = WebApplication.CreateBuilder(args);
+// reports start/stop to the service manager when installed by tools/service.ps1, does nothing under dotnet run
+// (a service starts in System32, which makes the exe folder the content root)
+builder.Services.AddWindowsService();
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
@@ -56,8 +59,10 @@ builder.Services.AddHttpClient(NinjaBuildsService.HttpClientName, http =>
     http.DefaultRequestHeaders.UserAgent.ParseAdd("POE2CraftingSimulator/1.0 (+https://github.com/MarioKoestl/Poe2Crafting)");
     http.Timeout = TimeSpan.FromSeconds(60);
 });
+// off unless "Builds:Enabled" is true: poe.ninja does not allow third parties to use its builds API, and there is no other source yet
+var buildsEnabled = builder.Configuration.GetValue("Builds:Enabled", false);
 builder.Services.AddSingleton(sp => new NinjaBuildsService(sp.GetRequiredService<IHttpClientFactory>(), gameData, engine.Pool, ninjaCacheFolder,
-    sp.GetRequiredService<ILogger<NinjaBuildsService>>()));
+    sp.GetRequiredService<ILogger<NinjaBuildsService>>(), buildsEnabled));
 builder.Services.AddScoped<CraftingSession>();
 builder.Services.AddScoped<PlannerState>();
 builder.Services.AddScoped<BuildsState>();

@@ -19,10 +19,10 @@ public sealed class ModPool
 
     /// <summary>
     /// Non-normal categories that are browsable in the planner / composer UI: rune-unlocked ones only roll while their rune is socketed,
-    /// Genesis Tree ones only come from that mechanic — none of them are part of a normal addition.
+    /// Genesis Tree ones only come from that mechanic, bloodline ones only from a Bloodmark — none of them are part of a normal addition.
     /// </summary>
     public static readonly string[] BrowsableCategories = new[] { ModCategories.Otherworldly, ModCategories.Desecrated }
-        .Concat(ModCategories.RuneUnlocked).Concat(ModCategories.GenesisTree).ToArray();
+        .Concat(ModCategories.RuneUnlocked).Concat(ModCategories.GenesisTree).Append(ModCategories.Bloodmark).ToArray();
 
     /// <summary>Normal plus all browsable categories.</summary>
     public static readonly string[] AllCategories = BrowsableCategories.Prepend(ModCategories.Normal).ToArray();
@@ -142,7 +142,18 @@ public sealed class ModPool
         TierTable(PagesFor(baseItem), baseItem.Tags, () => AllBrowsableForBase(baseItem));
 
     private Dictionary<string, ModTiers.Rank> TierTable(IReadOnlyList<string> pages, IReadOnlyList<string>? tags, Func<IEnumerable<ModDef>> mods) =>
-        _tierCache.GetOrAdd(CacheKey(pages, tags), _ => ModTiers.RankAll(mods()));
+        _tierCache.GetOrAdd(CacheKey(pages, tags), _ => WithRetiredTiers(ModTiers.RankAll(mods()), pages));
+
+    /// <summary>
+    /// Retired modifiers of the pages (old items still carry them) are ranked among themselves, so they show the tier they had
+    /// without shifting a current tier.
+    /// </summary>
+    private Dictionary<string, ModTiers.Rank> WithRetiredTiers(Dictionary<string, ModTiers.Rank> ranks, IReadOnlyList<string> pages)
+    {
+        foreach (var (id, rank) in ModTiers.RankAll(_data.RetiredMods.Where(m => m.IsOnAnyPage(pages))))
+            ranks.TryAdd(id, rank);
+        return ranks;
+    }
 
     /// <summary>
     /// Cache key of a base's modifier pool: its pages plus the tags that actually block a modifier. Everything else a base is tagged with

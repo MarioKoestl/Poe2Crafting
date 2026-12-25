@@ -1,5 +1,30 @@
 [
  {
+  "notable": "A Debt to Darkness",
+  "emotions": [
+   "Greed",
+   "Guilt",
+   "Suffering"
+  ],
+  "effects": [
+   "+5 to Maximum Darkness",
+   "20% increased Shade duration"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "A Thirst for More",
+  "emotions": [
+   "Despair",
+   "Greed",
+   "Paranoia"
+  ],
+  "effects": [
+   "Recover 3% of maximum Life on Kill if you have used a Life Flask in the past 8 seconds"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Abasement",
   "emotions": [
    "Paranoia",
@@ -8,7 +33,7 @@
   ],
   "effects": [
    "20% increased Stun Recovery",
-   "Gain additional Stun Threshold equal to 30% of maximum Energy Shield"
+   "Add 30% of maximum Energy Shield to your Stun Threshold"
   ],
   "instillOnly": false
  },
@@ -21,7 +46,7 @@
   ],
   "effects": [
    "3% increased Movement Speed",
-   "10% increased Skill Speed"
+   "6% increased Skill Speed"
   ],
   "instillOnly": false
  },
@@ -147,7 +172,7 @@
    "Envy"
   ],
   "effects": [
-   "10% chance to Aggravate Bleeding on targets you Hit with Attacks"
+   "Attack Hits Aggravate any Bleeding on targets which is older than 4 seconds"
   ],
   "instillOnly": false
  },
@@ -197,7 +222,7 @@
    "Guilt"
   ],
   "effects": [
-   "30% increased Exposure Effect"
+   "40% increased Exposure Effect"
   ],
   "instillOnly": false
  },
@@ -235,8 +260,8 @@
    "Guilt"
   ],
   "effects": [
-   "25% increased Mana Recovery from Flasks",
-   "10% increased Mana Recovery Rate during Effect of any Mana Flask"
+   "40% increased Mana Recovery from Flasks",
+   "10% increased Mana Recovery Rate if you've used a Mana Flask in the past 8 seconds"
   ],
   "instillOnly": false
  },
@@ -288,58 +313,34 @@
    "Suffering"
   ],
   "effects": [
-   "Melee Attack Skills have +1 to maximum number of Summoned Totems",
+   "+1 to maximum number of Summoned Totems which use Melee Attacks",
    "20% increased Totem Placement range"
   ],
   "instillOnly": false
  },
  {
-  "notable": "Ancestral Conduits",
-  "emotions": [
-   "Despair",
-   "Suffering",
-   "Suffering"
-  ],
-  "effects": [
-   "12% increased Attack and Cast Speed if you've summoned a Totem Recently"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Ancestral Mending",
+  "notable": "Ancestral Blockade",
   "emotions": [
    "Envy",
-   "Fear",
-   "Paranoia"
+   "Guilt",
+   "Despair"
   ],
   "effects": [
-   "Regenerate 1% of maximum Life per second while you have a Totem",
-   "Totems Regenerate 3% of maximum Life per second"
+   "8% of Damage from Hits is taken from your nearest Totem's Life before you",
+   "Totems Regenerate 2% of maximum Life per second"
   ],
   "instillOnly": false
  },
  {
-  "notable": "Ancestral Reach",
+  "notable": "Ancestral Boon",
   "emotions": [
-   "Suffering",
-   "Paranoia",
+   "Envy",
+   "Greed",
    "Ire"
   ],
   "effects": [
-   "25% increased Totem Placement speed",
-   "50% increased Totem Placement range"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Ancestral Unity",
-  "emotions": [
-   "Suffering",
-   "Fear",
-   "Envy"
-  ],
-  "effects": [
-   "Attacks used by Totems have 4% increased Attack Speed per Summoned Totem"
+   "+30 to maximum Mana",
+   "30% increased Mana Cost Efficiency of Skills used by Totems"
   ],
   "instillOnly": false
  },
@@ -382,6 +383,20 @@
   "instillOnly": false
  },
  {
+  "notable": "Apostle of Decay",
+  "emotions": [
+   "Paranoia",
+   "Greed",
+   "Despair"
+  ],
+  "effects": [
+   "10% reduced maximum Energy Shield",
+   "10% reduced maximum Life",
+   "41% increased Decay inflicted"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Arcane Alchemy",
   "emotions": [
    "Envy",
@@ -389,7 +404,7 @@
    "Greed"
   ],
   "effects": [
-   "Mana Flasks gain 0.1 charges per Second",
+   "Mana Flasks gain 0.25 charges per Second",
    "+10 to Intelligence"
   ],
   "instillOnly": false
@@ -426,8 +441,8 @@
    "Guilt"
   ],
   "effects": [
-   "10% increased Cast Speed if you've used a Mana Flask Recently",
-   "Mana Flasks gain 0.1 charges per Second"
+   "10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds",
+   "Mana Flasks gain 0.25 charges per Second"
   ],
   "instillOnly": false
  },
@@ -452,7 +467,7 @@
    "Envy"
   ],
   "effects": [
-   "Recover 3% of Maximum Mana when you collect a Remnant"
+   "Regenerate 2% of maximum Mana per second if you have collected a Remnant Recently"
   ],
   "instillOnly": false
  },
@@ -493,6 +508,31 @@
   "instillOnly": false
  },
  {
+  "notable": "Armed Force",
+  "emotions": [
+   "Envy",
+   "Paranoia",
+   "Guilt"
+  ],
+  "effects": [
+   "Minions deal 30% increased Physical Damage"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Arohonguis Crescent",
+  "emotions": [
+   "Despair",
+   "Suffering",
+   "Suffering"
+  ],
+  "effects": [
+   "50% reduced Slowing Potency of Debuffs on You while you have a Totem",
+   "Totems' Action Speed cannot be modified to below base value"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Arsonist",
   "emotions": [
    "Isolation",
@@ -512,7 +552,7 @@
    "Fear"
   ],
   "effects": [
-   "Attack Skills have +1 to maximum number of Summoned Ballista Totems",
+   "+1 to Ballista Totem Limit",
    "15% increased Area of Effect while you have a Totem"
   ],
   "instillOnly": false
@@ -586,8 +626,35 @@
    "Suffering"
   ],
   "effects": [
-   "15% increased Area of Effect for Attacks",
-   "10% increased Cooldown Recovery Rate"
+   "10% increased Cooldown Recovery Rate",
+   "15% increased Area of Effect for Attacks"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Autumn Forest",
+  "emotions": [
+   "Greed",
+   "Guilt",
+   "Envy"
+  ],
+  "effects": [
+   "Life Flasks gain 0.25 charges per Second",
+   "20% increased Skill Effect Duration for Plant Skills",
+   "20% increased Physical Damage"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Avalanche",
+  "emotions": [
+   "Envy",
+   "Disgust",
+   "Ire"
+  ],
+  "effects": [
+   "Fragment Skills have 30% reduced Detonation Time",
+   "Fragment Skills fire 1 additional Projectiles"
   ],
   "instillOnly": false
  },
@@ -650,9 +717,21 @@
    "Envy"
   ],
   "effects": [
-   "45% increased Critical Damage Bonus",
+   "35% increased Critical Damage Bonus",
    "10% increased Mana Cost of Skills",
-   "+10 to Strength"
+   "+15 to Strength"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Barbed Head",
+  "emotions": [
+   "Greed",
+   "Ire",
+   "Paranoia"
+  ],
+  "effects": [
+   "Bleeding you inflict deals damage 12% faster"
   ],
   "instillOnly": false
  },
@@ -690,8 +769,8 @@
    "Despair"
   ],
   "effects": [
-   "Blind Enemies 3 metres in front of you every 0.25 seconds while your Shield is raised",
-   "Raise Shield inflicts Parried for 2 seconds on Hit"
+   "Blind enemies 3 metres in front of you every 0.25 seconds while Blocking",
+   "Raise Shield inflicts Parried on Hit"
   ],
   "instillOnly": false
  },
@@ -703,10 +782,23 @@
    "Despair"
   ],
   "effects": [
-   "Blind Enemies 3 metres in front of you every 0.25 seconds while your Shield is raised",
-   "Raise Shield inflicts Parried for 2 seconds on Hit"
+   "Blind enemies 3 metres in front of you every 0.25 seconds while Blocking",
+   "Raise Shield inflicts Parried on Hit"
   ],
   "instillOnly": true
+ },
+ {
+  "notable": "Battle Dance",
+  "emotions": [
+   "Disgust",
+   "Envy",
+   "Envy"
+  ],
+  "effects": [
+   "35% increased Attack Damage while moving",
+   "5% increased Movement Speed Penalty from using Skills while moving"
+  ],
+  "instillOnly": false
  },
  {
   "notable": "Battle Fever",
@@ -716,7 +808,7 @@
    "Isolation"
   ],
   "effects": [
-   "5% increased Skill Speed",
+   "4% increased Skill Speed",
    "25% increased Physical Damage"
   ],
   "instillOnly": false
@@ -779,7 +871,7 @@
   "effects": [
    "3% increased maximum Life",
    "8% increased Area of Effect for Attacks",
-   "5% chance for Slam Skills you use yourself to cause an additional Aftershock"
+   "10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
   ],
   "instillOnly": false
  },
@@ -806,8 +898,8 @@
   "effects": [
    "+12% of Armour also applies to Elemental Damage",
    "8% faster start of Energy Shield Recharge",
-   "Archon recovery period expires 10% faster",
-   "10% increased effect of Archon Buffs on you"
+   "10% increased effect of Archon Buffs on you",
+   "Archon recovery period expires 10% faster"
   ],
   "instillOnly": false
  },
@@ -821,6 +913,32 @@
   "effects": [
    "20% reduced Freeze Duration on Enemies",
    "Enemies Frozen by you take 20% increased Cold Damage"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Blackfire Brew",
+  "emotions": [
+   "Disgust",
+   "Ire",
+   "Ire"
+  ],
+  "effects": [
+   "13% increased Fire Damage",
+   "13% increased Chaos Damage",
+   "Remove Ignite on you when you use a Mana Flask"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Blade Capacitor",
+  "emotions": [
+   "Disgust",
+   "Ire",
+   "Greed"
+  ],
+  "effects": [
+   "35% increased Lightning Damage while at least 5 Buried Blades are in your Presence"
   ],
   "instillOnly": false
  },
@@ -845,8 +963,43 @@
    "Despair"
   ],
   "effects": [
-   "6% increased Attack Speed while Dual Wielding",
-   "15% increased Attack Critical Hit Chance while Dual Wielding"
+   "8% increased Attack Speed while Dual Wielding"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Blade Transistor",
+  "emotions": [
+   "Greed",
+   "Ire",
+   "Disgust"
+  ],
+  "effects": [
+   "2% increased Magnitude of Shock you inflict per Buried Blade in your Presence"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Bladekeeper",
+  "emotions": [
+   "Disgust",
+   "Paranoia",
+   "Envy"
+  ],
+  "effects": [
+   "2% increased Rage effect per Buried Blade in your Presence"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Blademaster",
+  "emotions": [
+   "Envy",
+   "Greed",
+   "Disgust"
+  ],
+  "effects": [
+   "+3 to Buried Blade Limit"
   ],
   "instillOnly": false
  },
@@ -872,8 +1025,8 @@
    "Fear"
   ],
   "effects": [
-   "+250 to Accuracy against Bleeding Enemies",
-   "Bleeding you inflict deals Damage 10% faster"
+   "Bleeding you inflict deals damage 10% faster",
+   "15% increased Bleeding Duration"
   ],
   "instillOnly": false
  },
@@ -885,20 +1038,31 @@
    "Despair"
   ],
   "effects": [
-   "8% increased Skill Effect Duration per Enemy you've Frozen in the last 8 seconds, up to 40%"
+   "8% increased Skill Effect Duration per Enemy you've Frozen in the past 8 seconds, up to 40%"
   ],
   "instillOnly": false
  },
  {
-  "notable": "Blinding Flash",
+  "notable": "Blighted Barbs",
   "emotions": [
-   "Ire",
-   "Guilt",
-   "Ire"
+   "Despair",
+   "Envy",
+   "Greed"
   ],
   "effects": [
-   "20% increased Blind Effect",
-   "Blind Enemies when they Stun you"
+   "2% increased Magnitude of Curses you inflict on targets per Impale on them up to 20%"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Blighted Blade",
+  "emotions": [
+   "Suffering",
+   "Ire",
+   "Suffering"
+  ],
+  "effects": [
+   "50% chance to Wither on Hit for 4 seconds with Ambushing Dagger Skills"
   ],
   "instillOnly": false
  },
@@ -910,8 +1074,21 @@
    "Envy"
   ],
   "effects": [
-   "24% increased Attack Damage",
-   "10% chance to Blind Enemies on Hit with Attacks"
+   "10% increased Stun Buildup",
+   "20% increased Attack Damage",
+   "10% increased Blind Effect"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Blistering Sandstorm",
+  "emotions": [
+   "Guilt",
+   "Fear",
+   "Guilt"
+  ],
+  "effects": [
+   "5% increased Physical Damage per Blinded Enemy in your Presence"
   ],
   "instillOnly": false
  },
@@ -925,19 +1102,6 @@
   "effects": [
    "6% increased Skill Speed",
    "6% of Skill Mana Costs Converted to Life Costs"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Blood Tearing",
-  "emotions": [
-   "Despair",
-   "Isolation",
-   "Greed"
-  ],
-  "effects": [
-   "15% increased Magnitude of Bleeding you inflict",
-   "25% increased Physical Damage"
   ],
   "instillOnly": false
  },
@@ -988,8 +1152,8 @@
    "Ire"
   ],
   "effects": [
-   "10% chance to inflict Bleeding on Hit",
-   "15% increased Magnitude of Bleeding you inflict"
+   "20% increased Attack Damage against Bleeding Enemies",
+   "Bleeding you inflict deals damage 10% faster"
   ],
   "instillOnly": false
  },
@@ -1001,8 +1165,8 @@
    "Fear"
   ],
   "effects": [
-   "20% increased Damage while Leeching",
-   "10% increased Attack Speed while Leeching",
+   "20% increased amount of Life Leeched",
+   "15% increased Damage while Leeching",
    "30% increased Armour and Evasion Rating while Leeching"
   ],
   "instillOnly": false
@@ -1017,7 +1181,7 @@
   "effects": [
    "5% increased Attack Speed",
    "10% increased Accuracy Rating",
-   "5% increased Dexterity"
+   "30% increased Evasion Rating while moving"
   ],
   "instillOnly": false
  },
@@ -1069,7 +1233,7 @@
   ],
   "effects": [
    "Gain 4% of Physical Damage as extra Chaos Damage",
-   "Companions gain 12% Damage as extra Chaos Damage"
+   "Companions gain 12% Damage as Extra Chaos Damage"
   ],
   "instillOnly": false
  },
@@ -1082,7 +1246,8 @@
   ],
   "effects": [
    "Gain 6% of Damage as Extra Cold Damage",
-   "Companions gain 12% Damage as extra Cold Damage"
+   "Companions gain 12% Damage as Extra Cold Damage",
+   "+10 to Intelligence"
   ],
   "instillOnly": false
  },
@@ -1095,7 +1260,8 @@
   ],
   "effects": [
    "16% increased Skill Effect Duration",
-   "Companions have a 40% chance to Poison on Hit"
+   "Companions have a 10% chance to Poison on Hit",
+   "16% increased Magnitude of Poison you inflict"
   ],
   "instillOnly": false
  },
@@ -1113,27 +1279,28 @@
   "instillOnly": false
  },
  {
-  "notable": "Bonded Precision",
+  "notable": "Bone Armour",
   "emotions": [
-   "Disgust",
-   "Envy",
-   "Suffering"
+   "Ire",
+   "Isolation",
+   "Paranoia"
   ],
   "effects": [
-   "Allies in your Presence have 25% increased Critical Hit Chance",
-   "25% increased Critical Hit Chance"
+   "Take -150 Physical Damage from Hits while you have Defiler",
+   "Lose 1 Defiler when you take Physical Damage from a Hit"
   ],
   "instillOnly": false
  },
  {
-  "notable": "Bone Chains",
+  "notable": "Bone Spike",
   "emotions": [
    "Fear",
    "Despair",
    "Fear"
   ],
   "effects": [
-   "Physical Spell Critical Hits build Pin"
+   "Bone Spells remove 1 Defiler if able to gain 30% increased Critical Hit Chance",
+   "skill has consumed bones buff for critical strike chance +% [1]"
   ],
   "instillOnly": false
  },
@@ -1221,8 +1388,8 @@
    "Despair"
   ],
   "effects": [
-   "Empowered Attacks have 50% increased Stun Buildup",
-   "100% increased Stun Threshold during Empowered Attacks"
+   "100% increased Stun Threshold during Empowered Attacks",
+   "Empowered Attacks have 50% increased Stun Buildup"
   ],
   "instillOnly": false
  },
@@ -1344,6 +1511,18 @@
   "instillOnly": false
  },
  {
+  "notable": "Brother in Arms",
+  "emotions": [
+   "Ire",
+   "Greed",
+   "Suffering"
+  ],
+  "effects": [
+   "Leeching Life from your Hits causes your Companion to also Leech the same amount of Life"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Brush Off",
   "emotions": [
    "Ire",
@@ -1377,7 +1556,7 @@
    "Isolation"
   ],
   "effects": [
-   "25% reduced Poison Duration",
+   "20% reduced Poison Duration",
    "Targets can be affected by +1 of your Poisons at the same time"
   ],
   "instillOnly": false
@@ -1441,8 +1620,8 @@
    "Fear"
   ],
   "effects": [
-   "40% increased Damage with Warcries",
-   "Warcry Skills have 25% increased Area of Effect"
+   "Warcry Skills have 25% increased Area of Effect",
+   "40% increased Damage with Warcries"
   ],
   "instillOnly": false
  },
@@ -1473,19 +1652,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Careful Assassin",
-  "emotions": [
-   "Suffering",
-   "Envy",
-   "Greed"
-  ],
-  "effects": [
-   "20% reduced Critical Damage Bonus",
-   "50% increased Critical Hit Chance"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Careful Consideration",
   "emotions": [
    "Paranoia",
@@ -1499,15 +1665,14 @@
   "instillOnly": false
  },
  {
-  "notable": "Carved Earth",
+  "notable": "Careful Planning",
   "emotions": [
-   "Suffering",
-   "Suffering",
-   "Ire"
+   "Ire",
+   "Ire",
+   "Fear"
   ],
   "effects": [
-   "20% increased Totem Damage",
-   "6% increased Attack and Cast Speed if you've summoned a Totem Recently"
+   "Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered : •First Trap : 50% increased Damage •Second Trap : 50% increased Immobilisation Buildup •Third Trap : 50% increased Magnitude of Non-Damaging Ailments"
   ],
   "instillOnly": false
  },
@@ -1525,6 +1690,18 @@
   "instillOnly": false
  },
  {
+  "notable": "Cataclysm",
+  "emotions": [
+   "Envy",
+   "Suffering",
+   "Isolation"
+  ],
+  "effects": [
+   "Your Molten Fissures Aftershock every 4 seconds"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Catalysis",
   "emotions": [
    "Isolation",
@@ -1538,6 +1715,18 @@
   "instillOnly": false
  },
  {
+  "notable": "Catalytic Trigger",
+  "emotions": [
+   "Suffering",
+   "Disgust",
+   "Fear"
+  ],
+  "effects": [
+   "10% chance per Ailment on Enemies you kill to gain a Cooldown use of your Traps"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Catapult",
   "emotions": [
    "Envy",
@@ -1547,6 +1736,18 @@
   "effects": [
    "15% increased Projectile Speed",
    "12% increased Area of Effect for Attacks"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Celestial Concoction",
+  "emotions": [
+   "Fear",
+   "Disgust",
+   "Paranoia"
+  ],
+  "effects": [
+   "Increases and Reductions to Mana Regeneration Rate also apply to amount of Mana Recovered by Flasks"
   ],
   "instillOnly": false
  },
@@ -1571,8 +1772,8 @@
    "Greed"
   ],
   "effects": [
-   "Gain 8% of Physical Damage as Extra Cold Damage against Shocked Enemies",
-   "Gain 8% of Physical Damage as Extra Lightning Damage against Chilled Enemies"
+   "Gain 8% of Physical Damage as Extra Lightning Damage against Chilled Enemies",
+   "Gain 8% of Physical Damage as Extra Cold Damage against Shocked Enemies"
   ],
   "instillOnly": false
  },
@@ -1623,9 +1824,8 @@
    "Disgust"
   ],
   "effects": [
-   "20% increased Light Radius",
-   "Cannot be Blinded",
-   "12% chance to Blind Enemies on Hit"
+   "30% increased Light Radius",
+   "Cannot be Blinded"
   ],
   "instillOnly": false
  },
@@ -1653,6 +1853,30 @@
   "effects": [
    "8% of Damage is taken from Mana before Life",
    "15% increased Attack Speed while not on Low Mana"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Champion of Sarn",
+  "emotions": [
+   "Isolation",
+   "Despair",
+   "Greed"
+  ],
+  "effects": [
+   "Gain Champion of Sarn for 8 seconds when you enter a Sand Stance"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Champion of Theopolis",
+  "emotions": [
+   "Envy",
+   "Despair",
+   "Isolation"
+  ],
+  "effects": [
+   "Gain Champion of Theopolis for 8 seconds when you enter a Blood Stance"
   ],
   "instillOnly": false
  },
@@ -1690,8 +1914,8 @@
   ],
   "effects": [
    "10% increased Armour",
-   "30% reduced Effect of Chill on you",
    "30% increased Freeze Threshold",
+   "30% reduced Effect of Chill on you",
    "+30% of Armour also applies to Cold Damage"
   ],
   "instillOnly": false
@@ -1726,15 +1950,28 @@
   "instillOnly": false
  },
  {
-  "notable": "Clear Space",
+  "notable": "Clawed Hammer",
   "emotions": [
-   "Paranoia",
-   "Guilt",
-   "Guilt"
+   "Envy",
+   "Greed",
+   "Despair"
   ],
   "effects": [
-   "20% increased Knockback Distance",
-   "20% chance to Knock Enemies Back with Hits at Close Range"
+   "15% Surpassing Chance to create an additional Fissure",
+   "10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Clever Construction",
+  "emotions": [
+   "Disgust",
+   "Isolation",
+   "Isolation"
+  ],
+  "effects": [
+   "+1 to Level of all Trap Skills",
+   "+1 to Trap Limit"
   ],
   "instillOnly": false
  },
@@ -1746,8 +1983,8 @@
    "Despair"
   ],
   "effects": [
-   "20% increased Freeze Buildup",
-   "Gain 25% of Cold Damage as Extra Fire Damage against Frozen Enemies"
+   "Gain 25% of Cold Damage as Extra Fire Damage against Frozen targets",
+   "20% increased Freeze Buildup"
   ],
   "instillOnly": false
  },
@@ -1777,6 +2014,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Coagulation",
+  "emotions": [
+   "Suffering",
+   "Guilt",
+   "Fear"
+  ],
+  "effects": [
+   "Increases and reductions to Magnitude of Bleeding also apply to Blood Ground damage over time",
+   "20% more Area of Effect of Ground Surfaces you create"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Coated Arms",
   "emotions": [
    "Fear",
@@ -1798,8 +2048,8 @@
   ],
   "effects": [
    "25% increased Freeze Buildup",
-   "25% reduced Freeze Duration on you",
-   "25% increased Freeze Threshold"
+   "25% increased Freeze Threshold",
+   "25% reduced Freeze Duration on you"
   ],
   "instillOnly": false
  },
@@ -1817,6 +2067,20 @@
   "instillOnly": false
  },
  {
+  "notable": "Colossal Shield",
+  "emotions": [
+   "Disgust",
+   "Disgust",
+   "Suffering"
+  ],
+  "effects": [
+   "3% reduced Movement Speed",
+   "50% increased Damage with Shield Skills",
+   "50% increased Armour , Evasion and Energy Shield from Equipped Shield"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Colossal Weapon",
   "emotions": [
    "Fear",
@@ -1826,6 +2090,18 @@
   "effects": [
    "12% increased Area of Effect for Attacks",
    "+10 to Strength"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Combat Prowess",
+  "emotions": [
+   "Ire",
+   "Greed",
+   "Envy"
+  ],
+  "effects": [
+   "12% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds"
   ],
   "instillOnly": false
  },
@@ -1879,8 +2155,8 @@
    "Greed"
   ],
   "effects": [
-   "25% increased Attack Damage",
-   "5% chance to Daze on Hit"
+   "15% increased Stun Buildup",
+   "25% increased Attack Damage"
   ],
   "instillOnly": false
  },
@@ -1894,6 +2170,44 @@
   "effects": [
    "+10% to Lightning Resistance",
    "+2% to Maximum Lightning Resistance if you have at least 5 Green Support Gems Socketed"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Congelation",
+  "emotions": [
+   "Guilt",
+   "Paranoia",
+   "Despair"
+  ],
+  "effects": [
+   "Fragment Skills deal 50% increased Damage",
+   "Fragment Skills have 30% increased Detonation Time"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Conjurers Catalyst",
+  "emotions": [
+   "Ire",
+   "Disgust",
+   "Guilt"
+  ],
+  "effects": [
+   "+10 to Intelligence",
+   "30% increased Spell Damage while wielding a Martial Weapon"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Conjurers Cocktail",
+  "emotions": [
+   "Fear",
+   "Paranoia",
+   "Despair"
+  ],
+  "effects": [
+   "30% chance to gain a random Elemental Infusion when you use a Mana Flask"
   ],
   "instillOnly": false
  },
@@ -1937,31 +2251,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Controlled Chaos",
-  "emotions": [
-   "Greed",
-   "Envy",
-   "Guilt"
-  ],
-  "effects": [
-   "Maximum Volatility is 30"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Controlling Magic",
-  "emotions": [
-   "Envy",
-   "Fear",
-   "Isolation"
-  ],
-  "effects": [
-   "25% increased Critical Hit Chance for Spells",
-   "Hits have 25% reduced Critical Hit Chance against you"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Convalescence",
   "emotions": [
    "Disgust",
@@ -1982,7 +2271,7 @@
    "Envy"
   ],
   "effects": [
-   "60% increased Critical Damage Bonus",
+   "50% increased Critical Damage Bonus",
    "25% reduced Armour , Evasion and Energy Shield"
   ],
   "instillOnly": false
@@ -2008,8 +2297,8 @@
    "Fear"
   ],
   "effects": [
-   "Successfully Parrying a Melee Hit grants 40% increased Damage to your next Ranged Attack",
-   "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+   "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack",
+   "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack"
   ],
   "instillOnly": false
  },
@@ -2021,8 +2310,7 @@
    "Paranoia"
   ],
   "effects": [
-   "40% increased Electrocute Buildup",
-   "30% increased Shock Chance against Electrocuted Enemies"
+   "Lightning Damage from Hits against enemies on Shocked Ground Contributes to Electrocution Buildup"
   ],
   "instillOnly": false
  },
@@ -2090,18 +2378,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Critical Exploit",
-  "emotions": [
-   "Envy",
-   "Paranoia",
-   "Ire"
-  ],
-  "effects": [
-   "25% increased Critical Hit Chance"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Cross Strike",
   "emotions": [
    "Guilt",
@@ -2123,7 +2399,20 @@
   ],
   "effects": [
    "Break 40% increased Armour",
-   "25% increased Physical Damage"
+   "15% increased Physical Damage"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Crushing Fear",
+  "emotions": [
+   "Guilt",
+   "Despair",
+   "Paranoia"
+  ],
+  "effects": [
+   "10% increased effect of Intimidate",
+   "Empowered Attacks deal 35% increased Damage"
   ],
   "instillOnly": false
  },
@@ -2148,9 +2437,34 @@
    "Ire"
   ],
   "effects": [
-   "5% reduced Attack Speed",
    "30% increased Stun Buildup",
+   "5% reduced Attack Speed",
    "50% increased Attack Damage"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Crypt Acolyte",
+  "emotions": [
+   "Guilt",
+   "Paranoia",
+   "Envy"
+  ],
+  "effects": [
+   "+12% to Chaos Resistance",
+   "25% increased Damage if you have Consumed a Corpse Recently"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Crypt Keeper",
+  "emotions": [
+   "Isolation",
+   "Disgust",
+   "Greed"
+  ],
+  "effects": [
+   "Every 3 seconds, Consume a Corpse in your Presence to gain 1 Defiler"
   ],
   "instillOnly": false
  },
@@ -2162,7 +2476,7 @@
    "Greed"
   ],
   "effects": [
-   "40% increased Elemental Damage with Attack Skills during any Flask Effect"
+   "50% increased Elemental Damage with Attack Skills if you've used a Flask in the past 8 seconds"
   ],
   "instillOnly": false
  },
@@ -2238,9 +2552,21 @@
    "Isolation"
   ],
   "effects": [
-   "Break Armour on Critical Hit with Spells equal to 10% of Physical Damage dealt",
-   "20% increased Magnitude of Impale s inflicted with Spells",
-   "20% increased Physical Damage"
+   "25% increased Critical Spell Damage Bonus",
+   "40% increased Magnitude of Impales inflicted with Spells"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Danger Close",
+  "emotions": [
+   "Guilt",
+   "Despair",
+   "Guilt"
+  ],
+  "effects": [
+   "Skills consuming Heat Gain 15% of Damage as Extra Fire damage",
+   "5% increased Area of Effect for Attacks"
   ],
   "instillOnly": false
  },
@@ -2293,18 +2619,6 @@
   "instillOnly": true
  },
  {
-  "notable": "Dazing Blocks",
-  "emotions": [
-   "Paranoia",
-   "Paranoia",
-   "Despair"
-  ],
-  "effects": [
-   "100% chance to Daze Enemies whose Hits you Block with a raised Shield"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Dead can Dance",
   "emotions": [
    "Despair",
@@ -2325,20 +2639,7 @@
    "Guilt"
   ],
   "effects": [
-   "25% increased Melee Critical Hit Chance"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Deadly Force",
-  "emotions": [
-   "Disgust",
-   "Suffering",
-   "Envy"
-  ],
-  "effects": [
-   "15% increased Damage if you've dealt a Critical Hit in the past 8 seconds",
-   "15% increased Critical Hit Chance"
+   "Skills used while Readied have 50% increased Critical Damage Bonus"
   ],
   "instillOnly": false
  },
@@ -2375,8 +2676,21 @@
    "Guilt"
   ],
   "effects": [
-   "Projectiles have 25% increased Critical Hit Chance against Enemies further than 6m",
+   "Projectiles have 25% increased Critical Damage Bonus against Enemies further than 6m",
    "Projectiles deal 25% increased Damage with Hits against Enemies further than 6m"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Deceptive Coin",
+  "emotions": [
+   "Fear",
+   "Isolation",
+   "Despair"
+  ],
+  "effects": [
+   "+1 to Shade Limit",
+   "25% chance for Damage of Enemies Hitting you to be Unlucky"
   ],
   "instillOnly": false
  },
@@ -2388,7 +2702,7 @@
    "Ire"
   ],
   "effects": [
-   "50% increased Critical Damage Bonus against Enemies that have exited your Presence Recently"
+   "35% increased Critical Damage Bonus against Enemies that have exited your Presence Recently"
   ],
   "instillOnly": false
  },
@@ -2400,7 +2714,21 @@
    "Despair"
   ],
   "effects": [
-   "20% increased duration of Ailments you inflict against Cursed Enemies"
+   "20% increased duration of Ailments you inflict against Cursed enemies"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Deep Chalice",
+  "emotions": [
+   "Ire",
+   "Ire",
+   "Guilt"
+  ],
+  "effects": [
+   "+8% to Cold Resistance",
+   "15% increased Mana Flask Charges gained",
+   "Remove Chill on you when you use a Mana Flask"
   ],
   "instillOnly": false
  },
@@ -2427,18 +2755,6 @@
   "effects": [
    "8% increased Attack Speed",
    "15% increased Cost Efficiency"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Deep Wounds",
-  "emotions": [
-   "Disgust",
-   "Despair",
-   "Paranoia"
-  ],
-  "effects": [
-   "Attack Hits Aggravate any Bleeding on targets which is older than 4 seconds"
   ],
   "instillOnly": false
  },
@@ -2481,6 +2797,20 @@
   "instillOnly": false
  },
  {
+  "notable": "Dekhara Swiftness",
+  "emotions": [
+   "Paranoia",
+   "Greed",
+   "Envy"
+  ],
+  "effects": [
+   "3% increased Attack Speed",
+   "Sand Disks have 20% reduced Area of Effect",
+   "20% increased Sand Disk Travel Distance"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Delayed Danger",
   "emotions": [
    "Despair",
@@ -2489,7 +2819,7 @@
   ],
   "effects": [
    "30% increased Hazard Duration",
-   "40% increased Hazard Damage"
+   "hazard damage +% per second while armed up to 100% [25]"
   ],
   "instillOnly": false
  },
@@ -2571,6 +2901,18 @@
   "instillOnly": false
  },
  {
+  "notable": "Despoliation",
+  "emotions": [
+   "Greed",
+   "Paranoia",
+   "Despair"
+  ],
+  "effects": [
+   "Fissures created by Empowered Attacks create Jagged Ground with a radius of 2 metres at the end of the Fissures"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Deterioration",
   "emotions": [
    "Paranoia",
@@ -2584,15 +2926,14 @@
   "instillOnly": false
  },
  {
-  "notable": "Determined Precision",
+  "notable": "Devastating Devices",
   "emotions": [
-   "Ire",
-   "Greed",
-   "Envy"
+   "Isolation",
+   "Guilt",
+   "Despair"
   ],
   "effects": [
-   "30% increased Accuracy Rating at Close Range",
-   "+10 to Dexterity"
+   "Traps Triggered by breaking Stealth gain bonuses based on order Triggered : •First Trap : +10% Surpassing chance to Rearm •Second Trap : +20% Surpassing chance to Rearm •Third Trap : +40% Surpassing chance to Rearm"
   ],
   "instillOnly": false
  },
@@ -2610,6 +2951,18 @@
   "instillOnly": false
  },
  {
+  "notable": "Devastation",
+  "emotions": [
+   "Paranoia",
+   "Envy",
+   "Despair"
+  ],
+  "effects": [
+   "30% Surpassing Chance to create an additional Fissure"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Dimensional Weakspot",
   "emotions": [
    "Greed",
@@ -2617,7 +2970,7 @@
    "Isolation"
   ],
   "effects": [
-   "[HitDamage|Hits] have 15% chance to treat Enemy Monster Elemental Resistance values as inverted"
+   "Hits have 15% chance to treat Enemy Monster Elemental Resistance values as inverted"
   ],
   "instillOnly": false
  },
@@ -2629,7 +2982,7 @@
    "Paranoia"
   ],
   "effects": [
-   "35% increased Critical Hit Chance against Enemies that are affected by no Elemental Ailments"
+   "40% increased Critical Damage Bonus against Unique Enemies"
   ],
   "instillOnly": false
  },
@@ -2655,7 +3008,7 @@
    "Disgust"
   ],
   "effects": [
-   "25% increased Blind duration",
+   "25% increased Blind Effect",
    "25% increased Damage with Hits against Blinded Enemies"
   ],
   "instillOnly": false
@@ -2668,7 +3021,21 @@
    "Paranoia"
   ],
   "effects": [
-   "40% increased Critical Hit Chance if you haven't dealt a Critical Hit Recently"
+   "50% increased Critical Damage Bonus against Enemies that are on Low Life"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Dissimulation",
+  "emotions": [
+   "Isolation",
+   "Paranoia",
+   "Suffering"
+  ],
+  "effects": [
+   "15% increased Light Radius",
+   "+1 to Shade Limit",
+   "Shades have 25% increased maximum Life"
   ],
   "instillOnly": false
  },
@@ -2680,9 +3047,22 @@
    "Envy"
   ],
   "effects": [
-   "+10% to Chaos Resistance",
    "Gain 5% of Damage as Extra Chaos Damage",
+   "+10% to Chaos Resistance",
    "50% reduced effect of Withered on you"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Distilled Power",
+  "emotions": [
+   "Greed",
+   "Guilt",
+   "Despair"
+  ],
+  "effects": [
+   "25% increased Mana Cost Efficiency of Attacks if you've used a Mana Flask in the past 8 seconds",
+   "+10 to Intelligence"
   ],
   "instillOnly": false
  },
@@ -2694,20 +3074,8 @@
    "Despair"
   ],
   "effects": [
-   "30% increased Critical Hit Chance against Blinded Enemies"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Distracting Presence",
-  "emotions": [
-   "Envy",
-   "Guilt",
-   "Suffering"
-  ],
-  "effects": [
-   "10% increased Cooldown Recovery Rate",
-   "Enemies in your Presence have 10% reduced Cooldown Recovery Rate"
+   "20% increased Damage with Hits against Blinded Enemies",
+   "20% increased Damage with Ambushing Skills"
   ],
   "instillOnly": false
  },
@@ -2719,8 +3087,8 @@
    "Envy"
   ],
   "effects": [
-   "10% chance to Daze on Hit",
-   "25% increased Critical Hit Chance against Dazed Enemies"
+   "35% increased Magnitude of Daze",
+   "35% increased Daze Duration"
   ],
   "instillOnly": false
  },
@@ -2732,9 +3100,8 @@
    "Despair"
   ],
   "effects": [
-   "15% increased Attack Area Damage",
-   "10% increased Area of Effect for Attacks",
-   "5% chance to Daze on Hit"
+   "20% increased Attack Area Damage",
+   "10% increased Area of Effect for Attacks"
   ],
   "instillOnly": false
  },
@@ -2746,8 +3113,8 @@
    "Isolation"
   ],
   "effects": [
-   "50% reduced effect of Archon Buffs on you",
-   "Archon Buffs have no recovery period after you lose one"
+   "Archon Buffs have no recovery period after you lose one",
+   "66% less effect of Archon Buffs on you"
   ],
   "instillOnly": false
  },
@@ -2759,8 +3126,8 @@
    "Isolation"
   ],
   "effects": [
-   "50% reduced effect of Archon Buffs on you",
-   "Archon Buffs have no recovery period after you lose one"
+   "Archon Buffs have no recovery period after you lose one",
+   "66% less effect of Archon Buffs on you"
   ],
   "instillOnly": true
  },
@@ -2838,8 +3205,8 @@
    "Ire"
   ],
   "effects": [
-   "40% increased chance to Shock",
-   "Gain 5% of Lightning damage as Extra Cold damage"
+   "Gain 5% of Lightning damage as Extra Cold damage",
+   "40% increased chance to Shock"
   ],
   "instillOnly": false
  },
@@ -2949,7 +3316,7 @@
   ],
   "effects": [
    "20% increased Flask and Charm Charges gained",
-   "40% increased Life and Mana Recovery from Flasks while you have an active Charm"
+   "60% increased Life and Mana Recovery from Flasks while you have an active Charm"
   ],
   "instillOnly": false
  },
@@ -2974,7 +3341,7 @@
    "Guilt"
   ],
   "effects": [
-   "Hazards have 15% chance to rearm after they are triggered"
+   "Hazards have 15% Surpassing Chance to Rearm"
   ],
   "instillOnly": false
  },
@@ -3023,9 +3390,9 @@
    "Isolation"
   ],
   "effects": [
-   "3% increased maximum Life, Mana and Energy Shield",
-   "Gain additional Ailment Threshold equal to 15% of maximum Energy Shield",
-   "Gain additional Stun Threshold equal to 15% of maximum Energy Shield"
+   "Add 15% of maximum Energy Shield to your Stun Threshold",
+   "Add 15% of maximum Energy Shield to your Ailment Threshold",
+   "3% increased maximum Life, Mana and Energy Shield"
   ],
   "instillOnly": false
  },
@@ -3075,8 +3442,7 @@
    "Envy"
   ],
   "effects": [
-   "5% chance to Daze on Hit",
-   "Gain 12% of Physical Damage as Extra Lightning Damage against Dazed Enemies"
+   "Gain 15% of Physical Damage as Extra Lightning Damage against Dazed Enemies"
   ],
   "instillOnly": false
  },
@@ -3125,7 +3491,7 @@
    "Guilt"
   ],
   "effects": [
-   "5% increased Skill Speed",
+   "20% increased Electrocution Duration",
    "30% increased Electrocute Buildup"
   ],
   "instillOnly": false
@@ -3175,8 +3541,8 @@
   ],
   "effects": [
    "50% increased Flammability Magnitude",
-   "25% increased Freeze Buildup",
    "25% increased chance to Shock",
+   "25% increased Freeze Buildup",
    "25% increased Electrocute Buildup"
   ],
   "instillOnly": false
@@ -3219,6 +3585,20 @@
   "instillOnly": false
  },
  {
+  "notable": "Emergency Cork",
+  "emotions": [
+   "Despair",
+   "Greed",
+   "Ire"
+  ],
+  "effects": [
+   "Remove Corrupted Blood from you when you use a Life Flask",
+   "40% of Life Flask Recovery applied Instantly when on Low Life",
+   "Remove Bleeding on you when you use a Life Flask"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Empowering Infusions",
   "emotions": [
    "Suffering",
@@ -3238,7 +3618,7 @@
    "Fear"
   ],
   "effects": [
-   "40% increased Spell Damage if one of your Minions has died Recently"
+   "40% increased Spell Damage if a Minion has been killed Recently"
   ],
   "instillOnly": false
  },
@@ -3292,6 +3672,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Endless Dance",
+  "emotions": [
+   "Greed",
+   "Despair",
+   "Fear"
+  ],
+  "effects": [
+   "15% increased Mana Cost Efficiency of Command Skills",
+   "+ 1 maximum stacks of Puppet Master"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Endurance",
   "emotions": [
    "Guilt",
@@ -3299,7 +3692,7 @@
    "Envy"
   ],
   "effects": [
-   "+2 to Maximum Endurance Charges"
+   "+1 to Maximum Endurance Charges"
   ],
   "instillOnly": false
  },
@@ -3311,7 +3704,7 @@
    "Fear"
   ],
   "effects": [
-   "10% of Physical Damage taken Recouped as Life",
+   "12% of Physical Damage taken Recouped as Life",
    "20% increased Physical Damage"
   ],
   "instillOnly": false
@@ -3387,7 +3780,19 @@
    "Isolation"
   ],
   "effects": [
-   "4% increased Area of Effect for Attacks per Enemy you've Ignited in the last 8 seconds, up to 40%"
+   "4% increased Area of Effect for Attacks per Enemy you've Ignited in the past 8 seconds, up to 40%"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Engineering Enigma",
+  "emotions": [
+   "Despair",
+   "Ire",
+   "Fear"
+  ],
+  "effects": [
+   "Skills which Throw Traps have + 1 Cooldown Uses"
   ],
   "instillOnly": false
  },
@@ -3412,8 +3817,8 @@
    "Envy"
   ],
   "effects": [
-   "20% increased Evasion Rating",
    "Gain Deflection Rating equal to 5% of Evasion Rating",
+   "20% increased Evasion Rating",
    "8% increased Dexterity"
   ],
   "instillOnly": false
@@ -3439,7 +3844,7 @@
   ],
   "effects": [
    "Minions have +13% to Chaos Resistance",
-   "Minions gain 10% of Physical Damage as Chaos Damage"
+   "Minions Gain 10% of Physical Damage as Chaos Damage"
   ],
   "instillOnly": false
  },
@@ -3470,18 +3875,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Eroding Chains",
-  "emotions": [
-   "Guilt",
-   "Fear",
-   "Guilt"
-  ],
-  "effects": [
-   "Break 50% of Armour on Pinning an Enemy"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Erraticism",
   "emotions": [
    "Despair",
@@ -3502,7 +3895,7 @@
    "Ire"
   ],
   "effects": [
-   "10% increased Damage for each Hazard triggered Recently , up to 50%"
+   "10% increased Damage for each Hazard triggered in the last 8 seconds, up to 50%"
   ],
   "instillOnly": false
  },
@@ -3571,6 +3964,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Eternal Agony",
+  "emotions": [
+   "Suffering",
+   "Greed",
+   "Disgust"
+  ],
+  "effects": [
+   "Enemies Pinned by you deal 25% reduced Damage",
+   "Curses on Enemies Pinned by you do not expire"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Ether Flow",
   "emotions": [
    "Envy",
@@ -3629,8 +4035,21 @@
    "Suffering"
   ],
   "effects": [
-   "25% increased Critical Hit Chance if you've Triggered a Skill Recently",
+   "5% increased Spirit Reservation Efficiency of Skills",
    "Meta Skills gain 25% increased Energy if you've dealt a Critical Hit Recently"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Excruciation",
+  "emotions": [
+   "Ire",
+   "Disgust",
+   "Disgust"
+  ],
+  "effects": [
+   "30% increased Damage with Hits against Pinned Enemies",
+   "Impales inflicted on targets Pinned by you have 50% increased Magnitude"
   ],
   "instillOnly": false
  },
@@ -3642,8 +4061,8 @@
    "Isolation"
   ],
   "effects": [
-   "20% increased Minion Duration",
-   "Temporary Minion Skills have +2 to Limit of Minions summoned"
+   "Temporary Minion Skills have +2 to Limit of Minions summoned",
+   "20% increased Minion Duration"
   ],
   "instillOnly": false
  },
@@ -3721,7 +4140,7 @@
   ],
   "effects": [
    "Damage Penetrates 18% Fire Resistance",
-   "15% increased Duration of Ailments against Enemies with Exposure"
+   "15% increased duration of Ailments against enemies with Exposure"
   ],
   "instillOnly": false
  },
@@ -3734,7 +4153,7 @@
   ],
   "effects": [
    "Damage Penetrates 18% Lightning Resistance",
-   "15% increased Critical Hit Chance against enemies with Exposure"
+   "20% increased duration of Ailments against enemies with Exposure"
   ],
   "instillOnly": false
  },
@@ -3751,15 +4170,15 @@
   "instillOnly": false
  },
  {
-  "notable": "Falcon Dive",
+  "notable": "Eye for Trouble",
   "emotions": [
-   "Isolation",
-   "Paranoia",
-   "Paranoia"
+   "Envy",
+   "Ire",
+   "Envy"
   ],
   "effects": [
-   "4% increased Attack Speed",
-   "1% increased Attack Speed per 400 Accuracy Rating, up to 20%"
+   "30% increased Damage against High Alert Enemies",
+   "30% increased Flask Charges gained on kill from High Alert Enemies"
   ],
   "instillOnly": false
  },
@@ -3771,7 +4190,7 @@
    "Despair"
   ],
   "effects": [
-   "1% increased Attack Speed per 25 Dexterity"
+   "1% increased Attack Speed per 20 Dexterity , up to a maximum of 12%"
   ],
   "instillOnly": false
  },
@@ -3783,8 +4202,8 @@
    "Despair"
   ],
   "effects": [
-   "25% reduced Ignite Duration on you",
-   "40% increased Elemental Ailment Threshold"
+   "40% increased Elemental Ailment Threshold",
+   "25% reduced Ignite Duration on you"
   ],
   "instillOnly": false
  },
@@ -3809,18 +4228,6 @@
   ],
   "effects": [
    "Damaging Ailments deal damage 12% faster"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Fast Metabolism",
-  "emotions": [
-   "Suffering",
-   "Isolation",
-   "Suffering"
-  ],
-  "effects": [
-   "40% increased Damage while Leeching Life"
   ],
   "instillOnly": false
  },
@@ -3858,9 +4265,9 @@
    "Disgust"
   ],
   "effects": [
+   "40% increased Ailment and Stun Threshold while Surrounded",
    "30% increased Block chance while Surrounded",
-   "10% increased Deflection Rating while Surrounded",
-   "40% increased Ailment and Stun Threshold while Surrounded"
+   "10% increased Deflection Rating while Surrounded"
   ],
   "instillOnly": false
  },
@@ -3896,8 +4303,8 @@
    "Disgust"
   ],
   "effects": [
-   "25% reduced Shock duration on you",
-   "40% increased Elemental Ailment Threshold"
+   "40% increased Elemental Ailment Threshold",
+   "25% reduced Shock duration on you"
   ],
   "instillOnly": false
  },
@@ -3909,7 +4316,20 @@
    "Isolation"
   ],
   "effects": [
-   "+2 to Maximum Frenzy Charges"
+   "+1 to Maximum Frenzy Charges"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Festering Wounds",
+  "emotions": [
+   "Suffering",
+   "Fear",
+   "Fear"
+  ],
+  "effects": [
+   "20% increased Poison Duration",
+   "1% increased Magnitude of Poison you inflict per Impale on target"
   ],
   "instillOnly": false
  },
@@ -3934,8 +4354,7 @@
    "Envy"
   ],
   "effects": [
-   "120% increased Damage with Hits against Enemies that are on Low Life",
-   "5% increased Damage taken while on Low Life"
+   "60% increased Damage with Hits against Enemies that are on Low Life"
   ],
   "instillOnly": false
  },
@@ -3965,15 +4384,15 @@
   "instillOnly": false
  },
  {
-  "notable": "Finishing Blows",
+  "notable": "Finish the Job",
   "emotions": [
-   "Despair",
+   "Ire",
    "Guilt",
-   "Ire"
+   "Disgust"
   ],
   "effects": [
-   "60% increased Damage with Hits against Enemies that are on Low Life",
-   "30% increased Stun Buildup against Enemies that are on Low Life"
+   "25% increased Critical Damage Bonus against High Alert Enemies",
+   "25% increased Critical Damage Bonus against Enemies that are on Low Life"
   ],
   "instillOnly": false
  },
@@ -3998,9 +4417,8 @@
    "Fear"
   ],
   "effects": [
-   "40% increased Critical Hit Chance against Enemies that are on Full Life",
    "Cannot be Blinded while on Full Life",
-   "80% increased Damage with Hits against Enemies that are on Full Life"
+   "Opening Blows deal 60% increased Damage"
   ],
   "instillOnly": false
  },
@@ -4027,9 +4445,9 @@
    "Despair"
   ],
   "effects": [
+   "Gain Deflection Rating equal to 8% of Evasion Rating",
    "+5% to Fire Resistance",
    "+5% to Chaos Resistance",
-   "Gain Deflection Rating equal to 8% of Evasion Rating",
    "10% faster start of Energy Shield Recharge"
   ],
   "instillOnly": false
@@ -4056,8 +4474,8 @@
    "Greed"
   ],
   "effects": [
-   "40% reduced Magnitude of Ignite on you",
-   "Gain 15% of Damage as Extra Fire Damage while on Ignited Ground"
+   "Gain 15% of Damage as Extra Fire Damage while on Ignited Ground",
+   "40% reduced Magnitude of Ignite on you"
   ],
   "instillOnly": false
  },
@@ -4069,7 +4487,7 @@
    "Despair"
   ],
   "effects": [
-   "Gain 2% of Damage as Extra Fire Damage per Endurance Charge consumed Recently"
+   "Gain 15% of Damage as Extra Fire Damage if you've consumed an Endurance Charge in the past 8 seconds"
   ],
   "instillOnly": false
  },
@@ -4132,8 +4550,8 @@
    "Fear"
   ],
   "effects": [
-   "Debuffs on you expire 10% faster",
-   "20% increased speed of Recoup Effects"
+   "10% of Damage taken Recouped as Life",
+   "Debuffs on you expire 10% faster"
   ],
   "instillOnly": false
  },
@@ -4191,15 +4609,53 @@
   "instillOnly": false
  },
  {
-  "notable": "For the Jugular",
+  "notable": "For Battle",
   "emotions": [
+   "Isolation",
    "Paranoia",
+   "Fear"
+  ],
+  "effects": [
+   "Gain Onslaught for 8 seconds on Killing Blow with Boosted Skills"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "For Honour",
+  "emotions": [
+   "Envy",
+   "Ire",
+   "Isolation"
+  ],
+  "effects": [
+   "Skills gain 1 Glory when you use a Boosted Skill"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "For Justice",
+  "emotions": [
    "Suffering",
+   "Suffering",
+   "Paranoia"
+  ],
+  "effects": [
+   "Boosted Skills have a 50% chance to Intimidate on hit",
+   "30% increased effect of Intimidate inflicted by Boosted Skills"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Forager",
+  "emotions": [
+   "Ire",
+   "Paranoia",
    "Guilt"
   ],
   "effects": [
-   "25% increased Critical Damage Bonus",
-   "+10 to Intelligence"
+   "50% increased Accuracy Rating if you've used a Life Flask in the past 8 seconds",
+   "Life Flasks gain 0.25 charges per Second",
+   "Mana Flasks gain 0.25 charges per Second"
   ],
   "instillOnly": false
  },
@@ -4255,6 +4711,18 @@
   "instillOnly": false
  },
  {
+  "notable": "Fortified Flask",
+  "emotions": [
+   "Guilt",
+   "Ire",
+   "Envy"
+  ],
+  "effects": [
+   "20% of Damage is taken from Mana before Life if you've used a Mana Flask in the past 8 seconds"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Fortified Location",
   "emotions": [
    "Suffering",
@@ -4302,7 +4770,7 @@
   ],
   "effects": [
    "20% reduced Accuracy Rating",
-   "18% increased Area of Effect for Attacks"
+   "15% increased Area of Effect for Attacks"
   ],
   "instillOnly": false
  },
@@ -4314,7 +4782,8 @@
    "Despair"
   ],
   "effects": [
-   "Enemies Blinded by you have 50% reduced Critical Hit Chance"
+   "20% increased Blind Effect",
+   "Enemies Blinded by you have 30% reduced Critical Hit Chance"
   ],
   "instillOnly": false
  },
@@ -4353,20 +4822,7 @@
    "Guilt"
   ],
   "effects": [
-   "10% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge",
-   "+1 to Maximum Frenzy Charges"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Frightening Shield",
-  "emotions": [
-   "Disgust",
-   "Disgust",
-   "Suffering"
-  ],
-  "effects": [
-   "Apply Debilitate to Enemies 30 Metres in front of you while your Shield is raised"
+   "35% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds"
   ],
   "instillOnly": false
  },
@@ -4378,8 +4834,8 @@
    "Suffering"
   ],
   "effects": [
-   "40% reduced Effect of Chill on you",
-   "Gain 15% of Damage as Extra Cold Damage while on Chilled Ground"
+   "Gain 15% of Damage as Extra Cold Damage while on Chilled Ground",
+   "40% reduced Effect of Chill on you"
   ],
   "instillOnly": false
  },
@@ -4404,6 +4860,32 @@
   ],
   "effects": [
    "+ 1 to maximum Cold Infusions"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Fuel the Fight",
+  "emotions": [
+   "Fear",
+   "Despair",
+   "Guilt"
+  ],
+  "effects": [
+   "30% increased amount of Mana Leeched",
+   "Leech Mana 10% faster"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Full Counter",
+  "emotions": [
+   "Guilt",
+   "Guilt",
+   "Greed"
+  ],
+  "effects": [
+   "20% increased Parry Hit Area of Effect",
+   "30% increased Parried Debuff Duration"
   ],
   "instillOnly": false
  },
@@ -4447,6 +4929,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Gelid Fangs",
+  "emotions": [
+   "Disgust",
+   "Envy",
+   "Suffering"
+  ],
+  "effects": [
+   "Fragment Skills have 35% increased Freeze Buildup",
+   "Damage Penetrates 10% of Enemy Elemental Resistances while Shapeshifted"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Gem Enthusiast",
   "emotions": [
    "Isolation",
@@ -4486,6 +4981,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Giants Bellow",
+  "emotions": [
+   "Envy",
+   "Despair",
+   "Greed"
+  ],
+  "effects": [
+   "15% increased Warcry Duration",
+   "10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Giantslayer",
   "emotions": [
    "Despair",
@@ -4493,9 +5001,8 @@
    "Despair"
   ],
   "effects": [
-   "25% increased Damage with Hits against Rare and Unique Enemies",
-   "20% increased Accuracy Rating against Rare or Unique Enemies",
-   "20% increased chance to inflict Ailments against Rare or Unique Enemies"
+   "30% increased Damage with Hits against Rare and Unique Enemies",
+   "30% increased chance to inflict Ailments against Rare or Unique Enemies"
   ],
   "instillOnly": false
  },
@@ -4509,6 +5016,18 @@
   "effects": [
    "Your Minions are Gigantic",
    "25% reduced Reservation Efficiency of Minion Skills"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Glaciated",
+  "emotions": [
+   "Greed",
+   "Despair",
+   "Greed"
+  ],
+  "effects": [
+   "Fragment Skills have 10% increased Area of Effect per second of Detonation Time"
   ],
   "instillOnly": false
  },
@@ -4545,7 +5064,7 @@
    "Fear"
   ],
   "effects": [
-   "3% of Damage Taken Recouped as Life, Mana and Energy Shield"
+   "4% of Damage Taken Recouped as Life, Mana and Energy Shield"
   ],
   "instillOnly": false
  },
@@ -4601,6 +5120,19 @@
   "instillOnly": true
  },
  {
+  "notable": "Grandstanding",
+  "emotions": [
+   "Paranoia",
+   "Ire",
+   "Envy"
+  ],
+  "effects": [
+   "20% increased effect of Intimidate",
+   "Warcry Skills have 20% increased Area of Effect"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Gravedigger",
   "emotions": [
    "Ire",
@@ -4622,6 +5154,19 @@
   ],
   "effects": [
    "4% increased Attack Damage per 75 Item Armour and Evasion on Equipped Shield"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Greatsword",
+  "emotions": [
+   "Guilt",
+   "Disgust",
+   "Envy"
+  ],
+  "effects": [
+   "+30% to Critical Damage Bonus with Two Handed Melee Weapons",
+   "+0.3 metres to Melee Strike Range with Two Handed Weapons"
   ],
   "instillOnly": false
  },
@@ -4657,8 +5202,34 @@
    "Envy"
   ],
   "effects": [
-   "10% chance when you gain an Endurance Charge to gain an additional Endurance Charge",
-   "+1 to Maximum Endurance Charges"
+   "20% chance when you gain an Endurance Charge to gain an additional Endurance Charge"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Groundbreaking",
+  "emotions": [
+   "Fear",
+   "Despair",
+   "Despair"
+  ],
+  "effects": [
+   "25% increased Magnitude of Jagged Ground you create",
+   "15% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Grounded Chalice",
+  "emotions": [
+   "Guilt",
+   "Ire",
+   "Greed"
+  ],
+  "effects": [
+   "+8% to Lightning Resistance",
+   "15% increased Mana Flask Charges gained",
+   "Remove Shock on you when you use a Mana Flask"
   ],
   "instillOnly": false
  },
@@ -4670,7 +5241,7 @@
    "Despair"
   ],
   "effects": [
-   "1% increased Chaos Damage over Time per Volatility"
+   "1% increased Chaos Damage over Time per 1% Capped Chaos Resistance"
   ],
   "instillOnly": false
  },
@@ -4682,7 +5253,7 @@
    "Despair"
   ],
   "effects": [
-   "1% increased Chaos Damage over Time per Volatility"
+   "1% increased Chaos Damage over Time per 1% Capped Chaos Resistance"
   ],
   "instillOnly": true
  },
@@ -4720,8 +5291,8 @@
    "Ire"
   ],
   "effects": [
-   "Recover 3% of maximum Life for each Endurance Charge consumed",
-   "+1 to Maximum Endurance Charges"
+   "30% increased Endurance Charge Duration",
+   "Recover 3% of maximum Life for each Endurance Charge consumed"
   ],
   "instillOnly": false
  },
@@ -4734,20 +5305,8 @@
   ],
   "effects": [
    "25% increased Warcry Speed",
-   "Warcries Debilitate Enemies",
-   "Warcry Skills have 25% increased Area of Effect"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Haemorrhaging Cuts",
-  "emotions": [
-   "Ire",
-   "Isolation",
-   "Paranoia"
-  ],
-  "effects": [
-   "Enemies you inflict Bleeding on cannot Regenerate Life"
+   "Warcry Skills have 25% increased Area of Effect",
+   "Warcries Debilitate Enemies"
   ],
   "instillOnly": false
  },
@@ -4783,8 +5342,9 @@
    "Disgust"
   ],
   "effects": [
-   "20% increased Life Recovery from Flasks",
-   "Life Flasks gain 0.1 charges per Second"
+   "Life Flasks gain 0.25 charges per Second",
+   "20% increased Evasion Rating if you've used a Life Flask in the past 8 seconds",
+   "25% increased Life Flask Charges gained"
   ],
   "instillOnly": false
  },
@@ -4796,21 +5356,8 @@
    "Disgust"
   ],
   "effects": [
-   "Gain additional Ailment Threshold equal to 20% of maximum Energy Shield",
-   "Gain additional Stun Threshold equal to 20% of maximum Energy Shield"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Hardened Wood",
-  "emotions": [
-   "Despair",
-   "Greed",
-   "Despair"
-  ],
-  "effects": [
-   "Totems gain +20% to all Elemental Resistances",
-   "Totems have 20% additional Physical Damage Reduction"
+   "Add 20% of maximum Energy Shield to your Stun Threshold",
+   "Add 20% of maximum Energy Shield to your Ailment Threshold"
   ],
   "instillOnly": false
  },
@@ -4822,7 +5369,7 @@
    "Despair"
   ],
   "effects": [
-   "15% increased Critical Hit Chance against Shocked Enemies",
+   "40% increased Power Charge Duration",
    "40% increased Magnitude of Shock you inflict with Critical Hits"
   ],
   "instillOnly": false
@@ -4873,9 +5420,8 @@
    "Suffering"
   ],
   "effects": [
-   "Projectiles have 30% increased Critical Damage Bonus against Enemies further than 6m",
-   "Projectiles have 20% increased Critical Hit Chance against Enemies further than 6m",
-   "25% chance to inflict Daze with Hits against Enemies further than 6m"
+   "30% increased Accuracy Rating",
+   "Projectiles have 50% increased Critical Damage Bonus against Enemies further than 6m"
   ],
   "instillOnly": false
  },
@@ -4888,33 +5434,20 @@
   ],
   "effects": [
    "Regenerate 0.5% of maximum Life per second if you have been Hit Recently",
-   "8% of Damage taken Recouped as Life"
+   "10% of Damage taken Recouped as Life"
   ],
   "instillOnly": false
  },
  {
-  "notable": "Heartbreaking",
+  "notable": "Heart of the Brave",
   "emotions": [
-   "Isolation",
-   "Paranoia",
+   "Guilt",
+   "Fear",
    "Fear"
   ],
   "effects": [
-   "25% increased Critical Damage Bonus",
-   "+10 to Strength"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Heartstopping",
-  "emotions": [
-   "Ire",
-   "Despair",
-   "Paranoia"
-  ],
-  "effects": [
-   "+10 to Intelligence",
-   "20% increased Critical Hit Chance"
+   "30% increased Armour if you have been Hit Recently",
+   "15% increased speed of Recoup Effects"
   ],
   "instillOnly": false
  },
@@ -4971,6 +5504,18 @@
   "instillOnly": false
  },
  {
+  "notable": "Heavy Blade",
+  "emotions": [
+   "Greed",
+   "Isolation",
+   "Disgust"
+  ],
+  "effects": [
+   "Sword Skills have 3% increased Area of Effect per Enemy killed Recently , up to a maximum of 30%"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Heavy Buffer",
   "emotions": [
    "Greed",
@@ -5003,8 +5548,8 @@
    "Envy"
   ],
   "effects": [
-   "20% increased Life Recovery from Flasks",
-   "Life Flasks applied to you grant Guard for 4 seconds equal to 8% of the Life Recovery per Second they apply"
+   "30% increased Life Recovery from Flasks",
+   "Life Flasks applied to you grant Guard for 4 seconds equal to 8% of the Life Recovery they apply"
   ],
   "instillOnly": false
  },
@@ -5048,15 +5593,14 @@
   "instillOnly": false
  },
  {
-  "notable": "Hidden Barb",
+  "notable": "Hidden Hand",
   "emotions": [
-   "Envy",
    "Paranoia",
-   "Isolation"
+   "Ire",
+   "Suffering"
   ],
   "effects": [
-   "20% increased chance to inflict Ailments",
-   "20% increased Physical Damage"
+   "35% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"
   ],
   "instillOnly": false
  },
@@ -5114,6 +5658,44 @@
   "instillOnly": false
  },
  {
+  "notable": "Hinekoras Fury",
+  "emotions": [
+   "Envy",
+   "Isolation",
+   "Fear"
+  ],
+  "effects": [
+   "Enemies killed by your Melee Totems have a 10% chance to Explode, dealing 25% of their maximum Life as Fire Damage"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Hinekoras Protection",
+  "emotions": [
+   "Envy",
+   "Paranoia",
+   "Fear"
+  ],
+  "effects": [
+   "+ 10% to Chaos Resistance while you have a Totem",
+   "Your Totems cannot die if they have been Summoned Recently"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Hoarfrost",
+  "emotions": [
+   "Guilt",
+   "Despair",
+   "Ire"
+  ],
+  "effects": [
+   "Fragment Skills fire 3 additional Projectiles if no Fragments have been triggered Recently",
+   "Fragment Skills have 25% increased Freeze Buildup"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Holy Protector",
   "emotions": [
    "Disgust",
@@ -5127,6 +5709,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Honed Blade",
+  "emotions": [
+   "Guilt",
+   "Disgust",
+   "Ire"
+  ],
+  "effects": [
+   "15% increased Accuracy Rating",
+   "50% increased Damage with Hits against Rare and Unique Enemies"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Honourless",
   "emotions": [
    "Ire",
@@ -5136,18 +5731,6 @@
   "effects": [
    "25% increased Armour if you've Hit an Enemy with a Melee Attack Recently",
    "50% increased Melee Damage against Immobilised Enemies"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Howling Beast",
-  "emotions": [
-   "Fear",
-   "Paranoia",
-   "Envy"
-  ],
-  "effects": [
-   "Warcries inflict 3 Critical Weakness on Enemies"
   ],
   "instillOnly": false
  },
@@ -5186,9 +5769,9 @@
    "Disgust"
   ],
   "effects": [
-   "50% increased Damage against Demons",
-   "50% increased Duration of Ailments on Beasts",
-   "50% increased Critical Hit Chance against Humanoids",
+   "50% increased damage against Demons",
+   "50% increased duration of Ailments on Beasts",
+   "50% increased damage against Undead enemies",
    "50% increased Immobilisation buildup against Constructs",
    "can see monster categories [1]"
   ],
@@ -5214,8 +5797,8 @@
    "Ire"
   ],
   "effects": [
-   "20% increased Culling Strike Threshold",
    "Culling Strike against Beasts while your Companion is in your Presence",
+   "20% increased Culling Strike Threshold",
    "can see monster categories [1]"
   ],
   "instillOnly": false
@@ -5228,8 +5811,8 @@
    "Disgust"
   ],
   "effects": [
-   "15% reduced Effect of Chill on you",
    "Gain 6% of Cold damage as Extra Lightning damage",
+   "15% reduced Effect of Chill on you",
    "15% increased Magnitude of Chill you inflict"
   ],
   "instillOnly": false
@@ -5254,7 +5837,7 @@
    "Fear"
   ],
   "effects": [
-   "Gain 50% of maximum Energy Shield as additional Freeze Threshold"
+   "Add 50% of maximum Energy Shield to your Freeze Threshold"
   ],
   "instillOnly": false
  },
@@ -5284,6 +5867,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Ikiahos Teachings",
+  "emotions": [
+   "Greed",
+   "Ire",
+   "Fear"
+  ],
+  "effects": [
+   "Meta Skills have 10% increased Reservation Efficiency",
+   "10% increased Mana Cost Efficiency of Skills used by Totems"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Illuminated Crown",
   "emotions": [
    "Suffering",
@@ -5304,8 +5900,8 @@
    "Paranoia"
   ],
   "effects": [
-   "6% increased Attack Speed during any Flask Effect",
-   "25% increased Damage during any Flask Effect"
+   "6% increased Attack Speed if you've used a Flask in the past 8 seconds",
+   "25% increased Damage if you've used a Life Flask in the past 8 seconds"
   ],
   "instillOnly": false
  },
@@ -5317,8 +5913,8 @@
    "Envy"
   ],
   "effects": [
-   "50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds",
-   "30% increased Evasion Rating while you have Energy Shield"
+   "30% increased Evasion Rating while you have Energy Shield",
+   "50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds"
   ],
   "instillOnly": false
  },
@@ -5384,7 +5980,8 @@
   ],
   "effects": [
    "20% increased Stun Buildup",
-   "25% increased Attack Area Damage"
+   "25% increased Attack Area Damage",
+   "5% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
   ],
   "instillOnly": false
  },
@@ -5410,7 +6007,7 @@
   ],
   "effects": [
    "40% faster Curse Activation",
-   "Your Curses have 20% increased Magnitudes if 50% of Curse Duration expired"
+   "Your Curses have 20% increased Effect if 50% of Curse Duration expired"
   ],
   "instillOnly": false
  },
@@ -5434,7 +6031,7 @@
    "Envy"
   ],
   "effects": [
-   "40% increased Melee Damage with Hits at Close Range"
+   "40% increased Melee Damage with Hits on targets within 2 metres"
   ],
   "instillOnly": false
  },
@@ -5464,18 +6061,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Incision",
-  "emotions": [
-   "Greed",
-   "Greed",
-   "Greed"
-  ],
-  "effects": [
-   "50% increased effect of Incision"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Inescapable Cold",
   "emotions": [
    "Ire",
@@ -5485,18 +6070,6 @@
   "effects": [
    "40% increased Freeze Buildup",
    "20% increased Freeze Duration on Enemies"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Inevitable Rupture",
-  "emotions": [
-   "Greed",
-   "Ire",
-   "Paranoia"
-  ],
-  "effects": [
-   "10% chance for Attack Hits to apply ten Incision"
   ],
   "instillOnly": false
  },
@@ -5513,6 +6086,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Infused Edge",
+  "emotions": [
+   "Paranoia",
+   "Disgust",
+   "Greed"
+  ],
+  "effects": [
+   "15% increased Poison Duration",
+   "Recover 2% of maximum Mana on kill against enemies affected by Necrotic Poison"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Infused Flesh",
   "emotions": [
    "Greed",
@@ -5521,7 +6107,7 @@
   ],
   "effects": [
    "+20 to maximum Life",
-   "8% of Damage taken Recouped as Life"
+   "10% of Damage taken Recouped as Life"
   ],
   "instillOnly": false
  },
@@ -5593,8 +6179,8 @@
    "Envy"
   ],
   "effects": [
-   "30% increased Melee Damage when on Full Life",
-   "16% increased Attack Speed if you haven't Attacked Recently"
+   "Skills used while Readied Gain 5% of Damage as Extra Physical Damage",
+   "Skills used while Readied have 10% increased Area of Effect"
   ],
   "instillOnly": false
  },
@@ -5646,19 +6232,20 @@
    "Greed"
   ],
   "effects": [
-   "Banners also grant +25% to all Elemental Resistances affected targets"
+   "Banners also grant +25% to all Elemental Resistances for affected targets"
   ],
   "instillOnly": false
  },
  {
-  "notable": "Instability",
+  "notable": "Instilled Venom",
   "emotions": [
-   "Paranoia",
-   "Greed",
-   "Ire"
+   "Fear",
+   "Despair",
+   "Suffering"
   ],
   "effects": [
-   "25% chance that when Volatility on you explodes, you regain an equivalent amount of Volatility"
+   "15% increased Poison Duration",
+   "10% chance to Wither on Hit for 4 seconds per Necrotic Poison on targets"
   ],
   "instillOnly": false
  },
@@ -5714,19 +6301,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Internal Bleeding",
-  "emotions": [
-   "Guilt",
-   "Despair",
-   "Paranoia"
-  ],
-  "effects": [
-   "20% chance to Aggravate Bleeding on targets you Hit with Empowered Attacks",
-   "Empowered Attacks deal 30% increased Damage"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Investing Energies",
   "emotions": [
    "Ire",
@@ -5748,18 +6322,6 @@
   "effects": [
    "Archon Buffs also grant +20% to all Elemental Resistances",
    "Archon Buffs also grant 10% increased Movement Speed"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Invigorating Grandeur",
-  "emotions": [
-   "Guilt",
-   "Fear",
-   "Fear"
-  ],
-  "effects": [
-   "Recover 1% of maximum Life per Glory consumed"
   ],
   "instillOnly": false
  },
@@ -5886,6 +6448,18 @@
   "instillOnly": true
  },
  {
+  "notable": "Kaoms Roar",
+  "emotions": [
+   "Envy",
+   "Despair",
+   "Ire"
+  ],
+  "effects": [
+   "Your Warcries cause your Molten Fissures to Aftershock"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Kept at Bay",
   "emotions": [
    "Guilt",
@@ -5908,6 +6482,19 @@
   "effects": [
    "40% increased Attack Damage while on Full Life",
    "60% increased Attack Damage while on Low Life"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Kitavas Voracity",
+  "emotions": [
+   "Disgust",
+   "Suffering",
+   "Suffering"
+  ],
+  "effects": [
+   "Enemies Cannot Leech Life From you while you have a Totem",
+   "Your Totems apply Ravenous on Hit for 8 seconds"
   ],
   "instillOnly": false
  },
@@ -5984,6 +6571,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Lasting Anguish",
+  "emotions": [
+   "Fear",
+   "Disgust",
+   "Greed"
+  ],
+  "effects": [
+   "20% reduced Life Regeneration Rate of targets per Impale you have Extracted from them in the past 8 seconds",
+   "25% Surpassing chance to extract an additional Impale"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Lasting Boons",
   "emotions": [
    "Isolation",
@@ -6044,7 +6644,7 @@
    "Ire"
   ],
   "effects": [
-   "30% increased Mana Cost Efficiency of Attacks during any Mana Flask Effect"
+   "30% increased Mana Cost Efficiency of Attacks if you've used a Mana Flask in the past 8 seconds"
   ],
   "instillOnly": false
  },
@@ -6074,18 +6674,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Leaping Ambush",
-  "emotions": [
-   "Despair",
-   "Guilt",
-   "Guilt"
-  ],
-  "effects": [
-   "50% increased Critical Hit Chance against Enemies that are on Full Life"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Leather Bound Gauntlets",
   "emotions": [
    "Greed",
@@ -6106,7 +6694,7 @@
   ],
   "effects": [
    "30% increased Magnitude of Poison you inflict",
-   "Recover 2% of maximum Life on Killing a Poisoned Enemy"
+   "Recover 3% of maximum Life on Killing a Poisoned Enemy"
   ],
   "instillOnly": false
  },
@@ -6118,9 +6706,9 @@
    "Envy"
   ],
   "effects": [
+   "Attacks Gain 5% of Damage as extra Chaos Damage",
    "Minions have 20% additional Physical Damage Reduction",
-   "Minions have +23% to Chaos Resistance",
-   "Attacks Gain 5% of Damage as extra Chaos Damage"
+   "Minions have +23% to Chaos Resistance"
   ],
   "instillOnly": false
  },
@@ -6184,7 +6772,7 @@
   ],
   "effects": [
    "14% increased Lightning Damage",
-   "8% increased Attack and Cast Speed with Lightning Skills"
+   "6% increased Attack and Cast Speed with Lightning Skills"
   ],
   "instillOnly": false
  },
@@ -6222,7 +6810,7 @@
    "Disgust"
   ],
   "effects": [
-   "23% increased Chaos Damage",
+   "29% increased Chaos Damage",
    "15% increased Skill Effect Duration"
   ],
   "instillOnly": false
@@ -6261,8 +6849,7 @@
    "Despair"
   ],
   "effects": [
-   "40% increased Attack Damage against Maimed Enemies",
-   "Enemies are Maimed for 4 seconds after becoming Unpinned"
+   "60% increased Damage against Immobilised Enemies"
   ],
   "instillOnly": false
  },
@@ -6274,8 +6861,8 @@
    "Envy"
   ],
   "effects": [
-   "15% increased Critical Hit Chance for Attacks",
-   "15% increased Accuracy Rating"
+   "15% increased Accuracy Rating",
+   "25% increased Damage with Hits against Rare and Unique Enemies"
   ],
   "instillOnly": false
  },
@@ -6392,6 +6979,18 @@
   "instillOnly": false
  },
  {
+  "notable": "Lunaris Despair",
+  "emotions": [
+   "Despair",
+   "Ire",
+   "Paranoia"
+  ],
+  "effects": [
+   "Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Cold Damage"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Lust for Power",
   "emotions": [
    "Isolation",
@@ -6399,8 +6998,7 @@
    "Guilt"
   ],
   "effects": [
-   "10% chance when you gain a Power Charge to gain an additional Power Charge",
-   "+1 to Maximum Power Charges"
+   "20% chance when you gain a Power Charge to gain an additional Power Charge"
   ],
   "instillOnly": false
  },
@@ -6479,19 +7077,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Manifold Method",
-  "emotions": [
-   "Paranoia",
-   "Paranoia",
-   "Fear"
-  ],
-  "effects": [
-   "50% increased amount of Mana Leeched",
-   "25% increased chance to inflict Ailments against Rare or Unique Enemies"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Marathon Runner",
   "emotions": [
    "Paranoia",
@@ -6550,7 +7135,7 @@
   ],
   "effects": [
    "25% increased Accuracy Rating with Quarterstaves",
-   "25% increased Critical Damage Bonus with Quarterstaves",
+   "30% increased Critical Damage Bonus with Quarterstaves",
    "+25 to Dexterity"
   ],
   "instillOnly": false
@@ -6640,7 +7225,20 @@
    "Guilt"
   ],
   "effects": [
-   "15% chance to not destroy Corpses when Consuming Corpses"
+   "15% chance to not destroy Corpses when Consuming them"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Mechanical Genius",
+  "emotions": [
+   "Despair",
+   "Despair",
+   "Envy"
+  ],
+  "effects": [
+   "10% increased Life Regeneration rate per Hazard Triggered in the past 8 seconds, up to 30%",
+   "10% increased Mana Regeneration rate per Hazard Triggered in the past 8 seconds, up to 30%"
   ],
   "instillOnly": false
  },
@@ -6677,8 +7275,8 @@
    "Fear"
   ],
   "effects": [
-   "15% of Damage taken from Deflected Hits Recouped as Life",
-   "20% faster start of Energy Shield Recharge when not on Full Life"
+   "20% faster start of Energy Shield Recharge when not on Full Life",
+   "20% of Damage taken from Deflected Hits Recouped as Life"
   ],
   "instillOnly": false
  },
@@ -6719,6 +7317,30 @@
   "effects": [
    "18% increased Mana Regeneration Rate",
    "25% increased Mana Cost Efficiency while on Low Mana"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Might of the Ossuary",
+  "emotions": [
+   "Fear",
+   "Disgust",
+   "Suffering"
+  ],
+  "effects": [
+   "Hits ignore Physical Damage Reduction of Pinned Enemy Monsters"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Mighty Tower",
+  "emotions": [
+   "Paranoia",
+   "Paranoia",
+   "Despair"
+  ],
+  "effects": [
+   "3% increased Damage with Shield Skills per 2% Chance to Block Attack Damage"
   ],
   "instillOnly": false
  },
@@ -6782,17 +7404,16 @@
    "Disgust"
   ],
   "effects": [
-   "25% increased Critical Damage Bonus if you've dealt a Non-Critical Hit Recently",
-   "15% increased Critical Hit Chance"
+   "40% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently"
   ],
   "instillOnly": false
  },
  {
   "notable": "Momentum",
   "emotions": [
-   "Greed",
-   "Isolation",
-   "Disgust"
+   "Envy",
+   "Guilt",
+   "Suffering"
   ],
   "effects": [
    "Ignore all Movement Penalties from Armour",
@@ -6898,7 +7519,8 @@
    "Paranoia"
   ],
   "effects": [
-   "+ 4 to Ailment Threshold per Dexterity"
+   "+ 2 to Ailment Threshold per Dexterity",
+   "+ 2 to Stun Threshold per Strength"
   ],
   "instillOnly": false
  },
@@ -6923,7 +7545,7 @@
    "Paranoia"
   ],
   "effects": [
-   "30% increased Critical Hit Chance for Attacks",
+   "Projectiles have 50% increased Critical Damage Bonus against Enemies within 2m",
    "30% increased penalty to Accuracy Rating at range"
   ],
   "instillOnly": false
@@ -6942,6 +7564,18 @@
   "instillOnly": false
  },
  {
+  "notable": "Necrolyte",
+  "emotions": [
+   "Fear",
+   "Fear",
+   "Fear"
+  ],
+  "effects": [
+   "Enemies you Kill inflict 20% of their Decay on another enemy within 3 metres"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Necromantic Ward",
   "emotions": [
    "Guilt",
@@ -6951,8 +7585,20 @@
   "effects": [
    "20% increased Life Regeneration rate",
    "30% reduced effect of Curses on you",
-   "30% increased damage against Undead Enemies",
+   "30% increased damage against Undead enemies",
    "can see monster categories [1]"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Necrosectomy",
+  "emotions": [
+   "Fear",
+   "Suffering",
+   "Suffering"
+  ],
+  "effects": [
+   "15% increased Impale Magnitude per Necrotic Poison on target, up to a maximum of 45%"
   ],
   "instillOnly": false
  },
@@ -6964,7 +7610,7 @@
    "Suffering"
   ],
   "effects": [
-   "Minions have 40% increased Critical Hit Chance"
+   "Enemies your Undead Minions Critically Hit have 75% reduced Life Regeneration Rate for 4 seconds"
   ],
   "instillOnly": false
  },
@@ -6982,6 +7628,20 @@
   "instillOnly": false
  },
  {
+  "notable": "Ngamahus Scorching",
+  "emotions": [
+   "Despair",
+   "Greed",
+   "Despair"
+  ],
+  "effects": [
+   "Totems have 20% additional Physical Damage Reduction",
+   "50% reduced duration of Ignites inflicted on you while you have a Totem",
+   "Gain 10% of Damage as Extra Fire Damage while you have a Totem"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Nimble Strength",
   "emotions": [
    "Greed",
@@ -6991,6 +7651,19 @@
   "effects": [
    "10% increased Attack Damage",
    "Gain Accuracy Rating equal to your Strength"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Non Lethal",
+  "emotions": [
+   "Greed",
+   "Greed",
+   "Greed"
+  ],
+  "effects": [
+   "10% chance for Attacks to Maim on Hit against Bleeding Enemies",
+   "20% increased Bleeding Duration"
   ],
   "instillOnly": false
  },
@@ -7016,6 +7689,19 @@
   ],
   "effects": [
    "Life Recovery from your Flasks also applies to your Companions"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Oath of the Brotherhood",
+  "emotions": [
+   "Paranoia",
+   "Suffering",
+   "Guilt"
+  ],
+  "effects": [
+   "Collect all Remnants in your Presence when Stealth breaks",
+   "Remnants you create have 20% increased effect"
   ],
   "instillOnly": false
  },
@@ -7064,10 +7750,10 @@
    "Isolation"
   ],
   "effects": [
-   "10% chance to Daze on Hit",
+   "30% increased Magnitude of Daze",
    "30% increased Armour , Evasion and Energy Shield while wielding a Quarterstaff",
-   "30% increased Freeze Buildup with Quarterstaves",
-   "30% increased Stun Buildup with Quarterstaves"
+   "30% increased Stun Buildup with Quarterstaves",
+   "30% increased Freeze Buildup with Quarterstaves"
   ],
   "instillOnly": false
  },
@@ -7084,6 +7770,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Ossification",
+  "emotions": [
+   "Despair",
+   "Isolation",
+   "Greed"
+  ],
+  "effects": [
+   "Gain 15% of Damage as Extra Physical Damage against Pinned Enemies",
+   "25% increased Physical Damage"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Overexposure",
   "emotions": [
    "Suffering",
@@ -7091,7 +7790,7 @@
    "Greed"
   ],
   "effects": [
-   "30% increased Exposure Effect"
+   "40% increased Exposure Effect"
   ],
   "instillOnly": false
  },
@@ -7103,7 +7802,7 @@
    "Greed"
   ],
   "effects": [
-   "+2 to Maximum Power Charges"
+   "+1 to Maximum Power Charges"
   ],
   "instillOnly": false
  },
@@ -7140,9 +7839,8 @@
    "Envy"
   ],
   "effects": [
-   "5% reduced Attack Speed",
-   "20% increased Stun Buildup",
-   "40% increased Damage with Two Handed Weapons"
+   "15% increased Stun Buildup",
+   "25% increased Damage with Two Handed Weapons"
   ],
   "instillOnly": false
  },
@@ -7154,9 +7852,8 @@
    "Disgust"
   ],
   "effects": [
-   "15% increased Critical Hit Chance for Attacks",
-   "20% increased Critical Damage Bonus for Attack Damage",
-   "20% more Stun Buildup with Critical Hits"
+   "25% increased Critical Damage Bonus for Attack Damage",
+   "30% more Stun Buildup with Critical Hits"
   ],
   "instillOnly": false
  },
@@ -7231,7 +7928,8 @@
    "Isolation"
   ],
   "effects": [
-   "Projectiles Pierce enemies with Fully Broken Armour"
+   "Projectiles Pierce enemies with Fully Broken Armour",
+   "20% increased Physical Damage"
   ],
   "instillOnly": false
  },
@@ -7245,6 +7943,31 @@
   "effects": [
    "50% increased maximum Energy Shield",
    "20% slower start of Energy Shield Recharge"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Pefected Priming",
+  "emotions": [
+   "Guilt",
+   "Disgust",
+   "Despair"
+  ],
+  "effects": [
+   "Hazards gain 25% Critical Damage Bonus per second while armed, up to 100%"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Perandus Heirloom",
+  "emotions": [
+   "Despair",
+   "Disgust",
+   "Fear"
+  ],
+  "effects": [
+   "+0.4 metres to Melee Strike Range with Daggers",
+   "20% increased Projectile Speed while wielding a Dagger"
   ],
   "instillOnly": false
  },
@@ -7269,8 +7992,8 @@
    "Isolation"
   ],
   "effects": [
-   "25% increased Critical Hit Chance against Bleeding Enemies",
-   "20% chance to Aggravate Bleeding on targets you Critically Hit with Attacks"
+   "30% increased Attack Damage against Bleeding Enemies",
+   "30% increased Magnitude of Bleeding you inflict with Critical Hits"
   ],
   "instillOnly": false
  },
@@ -7302,6 +8025,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Perpetual Motion",
+  "emotions": [
+   "Greed",
+   "Disgust",
+   "Paranoia"
+  ],
+  "effects": [
+   "50% chance to Avoid being Stunned while Channelling",
+   "25% increased Mana Cost Efficiency of Channelling Skills"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Personal Touch",
   "emotions": [
    "Disgust",
@@ -7310,7 +8046,7 @@
   ],
   "effects": [
    "20% increased Attack Damage",
-   "12% increased Immobilisation buildup"
+   "12% increased Immobilisation Buildup"
   ],
   "instillOnly": false
  },
@@ -7339,6 +8075,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Piercing Ice",
+  "emotions": [
+   "Isolation",
+   "Guilt",
+   "Disgust"
+  ],
+  "effects": [
+   "Damage Penetrates 15% Cold Resistance",
+   "+10 to Intelligence"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Piercing Shot",
   "emotions": [
    "Disgust",
@@ -7346,7 +8095,7 @@
    "Disgust"
   ],
   "effects": [
-   "50% chance to Pierce an Enemy"
+   "+50% Surpassing chance to Pierce a target"
   ],
   "instillOnly": false
  },
@@ -7383,20 +8132,20 @@
    "Despair"
   ],
   "effects": [
-   "20% increased Pin duration",
+   "20% increased Pin Duration",
    "Pinned Enemies cannot deal Critical Hits"
   ],
   "instillOnly": false
  },
  {
-  "notable": "Pinpoint Shot",
+  "notable": "Planned Departure",
   "emotions": [
-   "Isolation",
-   "Envy",
-   "Envy"
+   "Despair",
+   "Guilt",
+   "Guilt"
   ],
   "effects": [
-   "Attacks gain increased Accuracy Rating equal to their Critical Hit Chance"
+   "35% increased Critical Damage Bonus against Enemies that have exited your Presence Recently"
   ],
   "instillOnly": false
  },
@@ -7408,7 +8157,7 @@
    "Isolation"
   ],
   "effects": [
-   "6% of Damage taken Recouped as Life",
+   "8% of Damage taken Recouped as Life",
    "25% increased speed of Recoup Effects"
   ],
   "instillOnly": false
@@ -7464,6 +8213,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Potent Port",
+  "emotions": [
+   "Paranoia",
+   "Envy",
+   "Ire"
+  ],
+  "effects": [
+   "40% increased Mana Recovery from Flasks",
+   "30% increased Spell Damage if you've used a Mana Flask in the past 8 seconds"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Power Conduction",
   "emotions": [
    "Guilt",
@@ -7484,20 +8246,20 @@
    "Suffering"
   ],
   "effects": [
-   "15% reduced Attack Speed with Crossbows",
-   "80% increased Critical Damage Bonus with Crossbows"
+   "50% increased Critical Damage Bonus with Crossbows",
+   "15% reduced Attack Speed with Crossbows"
   ],
   "instillOnly": false
  },
  {
-  "notable": "Precise Invocations",
+  "notable": "Practised Hunter",
   "emotions": [
    "Envy",
-   "Ire",
-   "Isolation"
+   "Fear",
+   "Despair"
   ],
   "effects": [
-   "Invocated Spells have 30% increased Critical Hit Chance"
+   "30% increased Damage if you've killed a Bleeding Enemy Recently"
   ],
   "instillOnly": false
  },
@@ -7509,20 +8271,8 @@
    "Despair"
   ],
   "effects": [
-   "25% increased Damage with Spears",
-   "25% increased Accuracy Rating with Spears"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Precise Volatility",
-  "emotions": [
-   "Envy",
-   "Despair",
-   "Greed"
-  ],
-  "effects": [
-   "Volatile Power also grants 1% increased Critical Hit chance per Volatility exploded"
+   "25% increased Accuracy Rating with Spears",
+   "25% increased Damage with Spears"
   ],
   "instillOnly": false
  },
@@ -7548,7 +8298,7 @@
    "Greed"
   ],
   "effects": [
-   "100% increased Critical Damage Bonus against Enemies that are on Full Life"
+   "Opening Blows have 45% increased Critical Damage Bonus"
   ],
   "instillOnly": false
  },
@@ -7578,15 +8328,14 @@
   "instillOnly": false
  },
  {
-  "notable": "Pressure Points",
+  "notable": "Press the Advantage",
   "emotions": [
-   "Guilt",
    "Despair",
+   "Guilt",
    "Ire"
   ],
   "effects": [
-   "35% increased Stun Buildup",
-   "35% increased Freeze Buildup"
+   "20% increased Area of Effect if you've Stunned an Enemy with a Two Handed Melee Weapon Recently"
   ],
   "instillOnly": false
  },
@@ -7756,6 +8505,44 @@
   "instillOnly": false
  },
  {
+  "notable": "Prosperos Due",
+  "emotions": [
+   "Contempt",
+   "Isolation",
+   "Isolation"
+  ],
+  "effects": [
+   "When you create a Shade consume all your Power Charges to create an additional Shade per Power Charge consumed",
+   "20% chance to gain a Power Charge when your Shades die"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Prosperos Due",
+  "emotions": [
+   "Contempt",
+   "Isolation",
+   "Isolation"
+  ],
+  "effects": [
+   "When you create a Shade consume all your Power Charges to create an additional Shade per Power Charge consumed",
+   "20% chance to gain a Power Charge when your Shades die"
+  ],
+  "instillOnly": true
+ },
+ {
+  "notable": "Prosperos Pact",
+  "emotions": [
+   "Isolation",
+   "Envy",
+   "Envy"
+  ],
+  "effects": [
+   "Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered : •First Trap : 11% chance for Damage with Hits to be Lucky •Second Trap : 33% chance for Damage with Hits to be Lucky •Third Trap : 66% chance for Damage with Hits to be Lucky"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Protraction",
   "emotions": [
    "Despair",
@@ -7794,31 +8581,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Puppet Master chance",
-  "emotions": [
-   "Greed",
-   "Despair",
-   "Fear"
-  ],
-  "effects": [
-   "15% increased Mana Cost Efficiency of Command Skills",
-   "+ 1 maximum stacks of Puppet Master"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Puppet Master chance",
-  "emotions": [
-   "Paranoia",
-   "Ire",
-   "Suffering"
-  ],
-  "effects": [
-   "35% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Pure Chaos",
   "emotions": [
    "Envy",
@@ -7839,18 +8601,6 @@
   ],
   "effects": [
    "10% more Maximum Lightning Damage"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Push the Advantage",
-  "emotions": [
-   "Fear",
-   "Ire",
-   "Disgust"
-  ],
-  "effects": [
-   "40% increased Critical Damage Bonus with One Handed Melee Weapons"
   ],
   "instillOnly": false
  },
@@ -7876,7 +8626,7 @@
    "Envy"
   ],
   "effects": [
-   "+24% Surpassing chance to fire an additional Arrow"
+   "Bow Attacks have +24% Surpassing chance to fire an additional Projectile"
   ],
   "instillOnly": false
  },
@@ -7890,6 +8640,19 @@
   "effects": [
    "40% increased Stun Recovery",
    "Regenerate 5% of maximum Life over 1 second when Stunned"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Quick Sand",
+  "emotions": [
+   "Ire",
+   "Guilt",
+   "Ire"
+  ],
+  "effects": [
+   "20% increased Physical Damage",
+   "15% increased Sand Disk Travel Distance"
   ],
   "instillOnly": false
  },
@@ -7918,6 +8681,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Ramakos Solstice",
+  "emotions": [
+   "Suffering",
+   "Fear",
+   "Envy"
+  ],
+  "effects": [
+   "8% increased Attack Speed while you have a Totem",
+   "Your Totems grant Onslaught to allies in their Presence if they have been Summoned for 4 seconds"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Rapid Reload",
   "emotions": [
    "Fear",
@@ -7925,7 +8701,7 @@
    "Suffering"
   ],
   "effects": [
-   "40% increased Crossbow Reload Speed"
+   "40% increased Crossbow Reload speed"
   ],
   "instillOnly": false
  },
@@ -7939,6 +8715,19 @@
   "effects": [
    "+30 to Accuracy Rating",
    "8% increased Melee Attack Speed"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Rapier",
+  "emotions": [
+   "Fear",
+   "Ire",
+   "Disgust"
+  ],
+  "effects": [
+   "30% increased Critical Damage Bonus with One Handed Melee Weapons",
+   "+0.2 metres to Melee Strike Range with One Handed Weapons"
   ],
   "instillOnly": false
  },
@@ -7982,6 +8771,31 @@
   "instillOnly": false
  },
  {
+  "notable": "Readied Recovery",
+  "emotions": [
+   "Suffering",
+   "Isolation",
+   "Suffering"
+  ],
+  "effects": [
+   "20% increased Damage while Leeching Life",
+   "Skills used while Readied have 30% increased amount Leeched"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Ready to Strike",
+  "emotions": [
+   "Guilt",
+   "Greed",
+   "Guilt"
+  ],
+  "effects": [
+   "25% reduced Movement Speed Penalty while Readied"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Reaving",
   "emotions": [
    "Despair",
@@ -8016,7 +8830,7 @@
    "Isolation"
   ],
   "effects": [
-   "Life Flasks gain 0.15 charges per Second"
+   "Life Flasks gain 0.33 charges per Second"
   ],
   "instillOnly": false
  },
@@ -8041,7 +8855,7 @@
    "Greed"
   ],
   "effects": [
-   "6% of Damage taken Recouped as Life",
+   "8% of Damage taken Recouped as Life",
    "Minions Recoup 15% of Damage taken as Life"
   ],
   "instillOnly": false
@@ -8054,7 +8868,8 @@
    "Isolation"
   ],
   "effects": [
-   "+ 1 to maximum number of placed Banners"
+   "Banner Skills have 15% increased Aura Magnitudes",
+   "Remove all Damaging Ailments on you when you place a Banner"
   ],
   "instillOnly": false
  },
@@ -8066,6 +8881,8 @@
    "Ire"
   ],
   "effects": [
+   "5% increased Skill Speed",
+   "20% increased Flask Effect Duration",
    "Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds"
   ],
   "instillOnly": false
@@ -8168,8 +8985,8 @@
    "Despair"
   ],
   "effects": [
-   "18% increased Area of Effect for Attacks",
-   "20% reduced Critical Hit Chance"
+   "3% reduced Movement Speed",
+   "15% increased Area of Effect for Attacks"
   ],
   "instillOnly": false
  },
@@ -8243,7 +9060,8 @@
    "Ire"
   ],
   "effects": [
-   "Overgrown Plant Skills Break 50% increased Armour"
+   "25% increased Damage if you've Killed Recently",
+   "20% increased Skill Effect Duration for Plant Skills"
   ],
   "instillOnly": false
  },
@@ -8305,7 +9123,7 @@
   ],
   "effects": [
    "20% increased Fire Damage",
-   "5% chance for Slam Skills to cause an additional Aftershock"
+   "5% Surpassing chance for Slam Skills to cause an Aftershock"
   ],
   "instillOnly": false
  },
@@ -8318,7 +9136,7 @@
   ],
   "effects": [
    "20% increased Cold Damage",
-   "6% increased Cast Speed per Spell Echoed Recently , up to 30%"
+   "5% Surpassing chance per monster Power for Freeze you inflict to be Consumable +1 time before being removed"
   ],
   "instillOnly": false
  },
@@ -8330,9 +9148,33 @@
    "Suffering"
   ],
   "effects": [
+   "Spells Gain 5% of Damage as extra Chaos Damage",
    "Minions have 20% increased Area of Effect",
-   "Minions have 10% chance to inflict Withered on Hit",
-   "Spells Gain 5% of Damage as extra Chaos Damage"
+   "Minions have 10% chance to inflict Withered on Hit"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Ripping Blade",
+  "emotions": [
+   "Despair",
+   "Guilt",
+   "Isolation"
+  ],
+  "effects": [
+   "2% increased Attack Speed with Swords per Enemy killed Recently , up to a maximum of 20%"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Rivers of Blood",
+  "emotions": [
+   "Despair",
+   "Suffering",
+   "Despair"
+  ],
+  "effects": [
+   "Enemies you kill on Blood Ground have a 10% chance to explode, dealing a tenth of their maximum Life as Physical Damage"
   ],
   "instillOnly": false
  },
@@ -8375,6 +9217,20 @@
   "instillOnly": false
  },
  {
+  "notable": "Rongokurais Grace",
+  "emotions": [
+   "Fear",
+   "Disgust",
+   "Despair"
+  ],
+  "effects": [
+   "50% more Armour from Equipped Boots while you have a Totem",
+   "Hits against you have 50% reduced Critical Damage Bonus while you have a Totem",
+   "25% of Armour also applies to Elemental Damage while you have a Totem"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Ruin",
   "emotions": [
    "Greed",
@@ -8384,6 +9240,18 @@
   "effects": [
    "35% increased Spell Area Damage",
    "Spell Skills have 10% reduced Area of Effect"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Ruination",
+  "emotions": [
+   "Suffering",
+   "Envy",
+   "Greed"
+  ],
+  "effects": [
+   "30% Surpassing Chance for Fissures to Branch an additional time"
   ],
   "instillOnly": false
  },
@@ -8413,31 +9281,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Rupturing Pins",
-  "emotions": [
-   "Greed",
-   "Suffering",
-   "Guilt"
-  ],
-  "effects": [
-   "40% increased Magnitude of Bleeding you inflict against Pinned Enemies"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Rusted Pins",
-  "emotions": [
-   "Suffering",
-   "Guilt",
-   "Fear"
-  ],
-  "effects": [
-   "30% increased Pin Buildup",
-   "Bleeding you inflict on Pinned Enemies is Aggravated"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Sacrificial Blood",
   "emotions": [
    "Envy",
@@ -8458,8 +9301,8 @@
    "Despair"
   ],
   "effects": [
-   "10% increased Attack Speed",
-   "15% chance to Blind Enemies on Hit with Attacks"
+   "9% increased Attack Speed",
+   "Blind you inflict with Hits against Enemies is also applied to You"
   ],
   "instillOnly": false
  },
@@ -8477,15 +9320,26 @@
   "instillOnly": false
  },
  {
-  "notable": "Sanguine Tolerance",
+  "notable": "Sanguine Rite",
   "emotions": [
-   "Isolation",
    "Disgust",
-   "Greed"
+   "Disgust",
+   "Paranoia"
   ],
   "effects": [
-   "Immune to Corrupted Blood",
-   "40% reduced Duration of Bleeding on You"
+   "Gain 1 Satiated each second while standing on Blood Ground"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Sanguinic Corruption",
+  "emotions": [
+   "Despair",
+   "Isolation",
+   "Fear"
+  ],
+  "effects": [
+   "Your Blood Ground applies Blood Fever on enemies, causing them to gain 2% of their maximum Life as Corrupted Blood per second"
   ],
   "instillOnly": false
  },
@@ -8537,8 +9391,7 @@
    "Paranoia"
   ],
   "effects": [
-   "50% increased Evasion Rating if you've consumed a Frenzy Charge Recently",
-   "+1 to Maximum Frenzy Charges"
+   "20% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
   ],
   "instillOnly": false
  },
@@ -8615,8 +9468,9 @@
    "Paranoia"
   ],
   "effects": [
-   "10% chance to Daze on Hit",
-   "25% increased Daze Duration"
+   "20% increased Stun Buildup",
+   "20% increased Magnitude of Daze",
+   "20% increased Daze Duration"
   ],
   "instillOnly": false
  },
@@ -8641,21 +9495,8 @@
    "Envy"
   ],
   "effects": [
-   "Gain additional Stun Threshold equal to 20% of maximum Energy Shield",
+   "Add 20% of maximum Energy Shield to your Stun Threshold",
    "20% increased Stun Threshold while on Full Life"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Serrated Edges",
-  "emotions": [
-   "Paranoia",
-   "Disgust",
-   "Greed"
-  ],
-  "effects": [
-   "10% increased Critical Hit Chance for Attacks",
-   "30% increased Attack Damage against Rare or Unique Enemies"
   ],
   "instillOnly": false
  },
@@ -8673,19 +9514,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Sharp Sight",
-  "emotions": [
-   "Guilt",
-   "Disgust",
-   "Ire"
-  ],
-  "effects": [
-   "5% increased Attack Speed",
-   "30% increased Accuracy Rating against Rare or Unique Enemies"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Sharpened Claw",
   "emotions": [
    "Ire",
@@ -8698,6 +9526,18 @@
   "instillOnly": false
  },
  {
+  "notable": "Sharpened Storm",
+  "emotions": [
+   "Despair",
+   "Suffering",
+   "Isolation"
+  ],
+  "effects": [
+   "Dagger Skills have 20% chance to double number of Projectiles fired"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Shatter Palm",
   "emotions": [
    "Greed",
@@ -8705,8 +9545,8 @@
    "Paranoia"
   ],
   "effects": [
-   "20% increased Critical Damage Bonus",
-   "30% increased Stun Buildup"
+   "30% increased Stun Buildup",
+   "30% increased Critical Damage Bonus"
   ],
   "instillOnly": false
  },
@@ -8744,7 +9584,19 @@
    "Guilt"
   ],
   "effects": [
-   "Break 50% of Armour on Heavy Stunning an Enemy"
+   "50% increased Melee Damage against Heavy Stunned enemies"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Shattering Claws",
+  "emotions": [
+   "Fear",
+   "Paranoia",
+   "Envy"
+  ],
+  "effects": [
+   "Fragments have a 20% chance to Detonate a second time"
   ],
   "instillOnly": false
  },
@@ -8756,8 +9608,7 @@
    "Envy"
   ],
   "effects": [
-   "5% chance to Daze on Hit",
-   "Gain 12% of Physical Damage as Extra Cold Damage against Dazed Enemies"
+   "Gain 15% of Physical Damage as Extra Cold Damage against Dazed Enemies"
   ],
   "instillOnly": false
  },
@@ -8770,7 +9621,7 @@
   ],
   "effects": [
    "40% increased Elemental Ailment Threshold",
-   "10% reduced Duration of Ailments on You"
+   "10% reduced duration of Ailments on you"
   ],
   "instillOnly": false
  },
@@ -8784,18 +9635,6 @@
   "effects": [
    "12% increased Block chance",
    "40% increased Block Recovery"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Shifted Strikes",
-  "emotions": [
-   "Greed",
-   "Guilt",
-   "Disgust"
-  ],
-  "effects": [
-   "30% increased Attack Damage if you have Shapeshifted to an Animal form Recently"
   ],
   "instillOnly": false
  },
@@ -8821,8 +9660,8 @@
    "Fear"
   ],
   "effects": [
-   "Gain additional Ailment Threshold equal to 30% of maximum Energy Shield",
-   "10% reduced Duration of Ailments on You"
+   "Add 30% of maximum Energy Shield to your Ailment Threshold",
+   "10% reduced duration of Ailments on you"
   ],
   "instillOnly": false
  },
@@ -8878,6 +9717,18 @@
   "instillOnly": false
  },
  {
+  "notable": "Short Temper",
+  "emotions": [
+   "Disgust",
+   "Guilt",
+   "Ire"
+  ],
+  "effects": [
+   "Gain 5 Rage on Melee Hit if you've spent a Frenzy Charge Recently"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Shrapnel",
   "emotions": [
    "Guilt",
@@ -8885,21 +9736,8 @@
    "Disgust"
   ],
   "effects": [
-   "30% chance to Pierce an Enemy",
+   "+30% Surpassing chance to Pierce a target",
    "Projectiles have 10% chance to Chain an additional time from terrain"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Shredding Contraptions",
-  "emotions": [
-   "Despair",
-   "Despair",
-   "Envy"
-  ],
-  "effects": [
-   "Enemies affected by your Hazards Recently have 25% reduced Armour",
-   "Enemies affected by your Hazards Recently have 25% reduced Evasion Rating"
   ],
   "instillOnly": false
  },
@@ -8911,9 +9749,20 @@
    "Greed"
   ],
   "effects": [
-   "15% increased Critical Hit Chance for Spells",
-   "15% increased Critical Spell Damage Bonus",
-   "15% increased Magnitude of Damaging Ailments you inflict with Critical Hits"
+   "10% increased Critical Damage Bonus for each Enemy you've Pinned in the past 8 seconds, up to 50%"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Shuriken ",
+  "emotions": [
+   "Paranoia",
+   "Paranoia",
+   "Fear"
+  ],
+  "effects": [
+   "You can apply +2 Maximum Impales on targets",
+   "25% Surpassing chance to extract an additional Impale"
   ],
   "instillOnly": false
  },
@@ -8973,8 +9822,21 @@
    "Disgust"
   ],
   "effects": [
-   "Minions have +20% to all Elemental Resistances",
-   "20% increased Elemental Ailment Threshold"
+   "20% increased Elemental Ailment Threshold",
+   "Minions have +20% to all Elemental Resistances"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Silent Steps",
+  "emotions": [
+   "Disgust",
+   "Suffering",
+   "Envy"
+  ],
+  "effects": [
+   "40% increased Critical Damage Bonus with Ambushing Skills",
+   "8% increased Movement Speed while in Stealth"
   ],
   "instillOnly": false
  },
@@ -8986,8 +9848,8 @@
    "Fear"
   ],
   "effects": [
-   "5% reduced Attack Speed",
    "20% increased Stun Buildup",
+   "5% reduced Attack Speed",
    "40% increased Damage with Two Handed Weapons"
   ],
   "instillOnly": false
@@ -9013,8 +9875,8 @@
    "Guilt"
   ],
   "effects": [
-   "35% increased Critical Hit Chance against Immobilised enemies",
-   "Your Hits cannot be Evaded by Pinned Enemies"
+   "40% increased Attack Damage against Maimed Enemies",
+   "Enemies are Maimed for 4 seconds after becoming Unpinned"
   ],
   "instillOnly": false
  },
@@ -9027,6 +9889,18 @@
   ],
   "effects": [
    "20% more Damage against Heavy Stunned Enemies with Maces"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Slicing Stance",
+  "emotions": [
+   "Disgust",
+   "Despair",
+   "Paranoia"
+  ],
+  "effects": [
+   "Skills used while Readied have 40% increased Bleeding Magnitude"
   ],
   "instillOnly": false
  },
@@ -9052,7 +9926,7 @@
   ],
   "effects": [
    "25% reduced Effect of Chill on you",
-   "Unaffected by Chill during Dodge Roll"
+   "You are Unaffected by Chill while Dodge Rolling"
   ],
   "instillOnly": false
  },
@@ -9077,7 +9951,7 @@
    "Fear"
   ],
   "effects": [
-   "Damage Penetrates 15% Fire Resistance",
+   "Ignites you inflict deal Damage 12% faster",
    "15% increased Duration of Damaging Ailments on Enemies"
   ],
   "instillOnly": false
@@ -9090,20 +9964,19 @@
    "Despair"
   ],
   "effects": [
-   "Arrows gain Critical Hit Chance as they travel farther, up to 40% increased Critical Hit Chance after 7 metres"
+   "Arrows gain Critical Damage Bonus as they travel farther, up to 50% increased Critical Damage Bonus after 7 metres"
   ],
   "instillOnly": false
  },
  {
-  "notable": "Snowpiercer",
+  "notable": "Solaris Wrath",
   "emotions": [
-   "Isolation",
-   "Guilt",
-   "Disgust"
+   "Ire",
+   "Despair",
+   "Paranoia"
   ],
   "effects": [
-   "Damage Penetrates 15% Cold Resistance",
-   "+10 to Intelligence"
+   "Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Fire Damage"
   ],
   "instillOnly": false
  },
@@ -9130,8 +10003,7 @@
    "3% increased Movement Speed",
    "29% increased Chaos Damage",
    "+13 to all Attributes",
-   "-7% to Chaos Resistance",
-   "23% reduced Light Radius"
+   "-7% to Chaos Resistance"
   ],
   "instillOnly": false
  },
@@ -9145,6 +10017,20 @@
   "effects": [
    "15% increased Bolt Speed",
    "20% increased Damage with Crossbows"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Specialty Sapper",
+  "emotions": [
+   "Paranoia",
+   "Despair",
+   "Envy"
+  ],
+  "effects": [
+   "Electrocute you inflict with Hazards can be Consumed an additional time",
+   "Freeze you inflict with Hazards can be Consumed an additional time",
+   "Hazards have 10% Surpassing Chance to Rearm"
   ],
   "instillOnly": false
  },
@@ -9182,7 +10068,7 @@
   ],
   "effects": [
    "+10 to Dexterity",
-   "32% increased Spell Damage while wielding a Melee Weapon"
+   "40% increased Spell Damage while wielding a Martial Weapon"
   ],
   "instillOnly": false
  },
@@ -9264,15 +10150,14 @@
   "instillOnly": false
  },
  {
-  "notable": "Spirit Bond",
+  "notable": "Spirit of Daresso",
   "emotions": [
-   "Greed",
-   "Ire",
-   "Fear"
+   "Suffering",
+   "Envy",
+   "Isolation"
   ],
   "effects": [
-   "30% increased Totem Life",
-   "30% increased Totem Duration"
+   "Sword Skills used from Ready Stance have 20% chance to be Echoed"
   ],
   "instillOnly": false
  },
@@ -9297,8 +10182,8 @@
    "Suffering"
   ],
   "effects": [
-   "20% increased Critical Hit Chance while Shapeshifted",
-   "8% increased Skill Speed while Shapeshifted"
+   "Damage Penetrates 12% of Enemy Elemental Resistances while Shapeshifted",
+   "6% increased Skill Speed while Shapeshifted"
   ],
   "instillOnly": false
  },
@@ -9312,18 +10197,6 @@
   "effects": [
    "20% increased Accuracy Rating while Shapeshifted",
    "25% increased Elemental Damage while Shapeshifted"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Splintering Force",
-  "emotions": [
-   "Envy",
-   "Paranoia",
-   "Guilt"
-  ],
-  "effects": [
-   "Minions Break Armour equal to 3% of Physical damage dealt"
   ],
   "instillOnly": false
  },
@@ -9360,8 +10233,7 @@
    "Disgust"
   ],
   "effects": [
-   "10% chance for Mace Slam Skills you use yourself to cause an additional Aftershock",
-   "Strike Skills you use yourself with Maces have 10% chance to deal Splash Damage"
+   "20% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock"
   ],
   "instillOnly": false
  },
@@ -9373,7 +10245,8 @@
    "Isolation"
   ],
   "effects": [
-   "Skills which create Fissures have a 20% chance to create an additional Fissure"
+   "+10 to Strength",
+   "20% Surpassing Chance to create an additional Fissure"
   ],
   "instillOnly": false
  },
@@ -9404,6 +10277,32 @@
   "instillOnly": false
  },
  {
+  "notable": "Spring Forest",
+  "emotions": [
+   "Ire",
+   "Paranoia",
+   "Envy"
+  ],
+  "effects": [
+   "Mana Flasks gain 0.25 charges per Second",
+   "Overgrow allied Plants in your Presence when you use a Flask"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Spring Well",
+  "emotions": [
+   "Guilt",
+   "Guilt",
+   "Despair"
+  ],
+  "effects": [
+   "30% increased Life Recovery from Flasks",
+   "10% of Life Recovery from Flasks also applies to Mana"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Stacking Toxins",
   "emotions": [
    "Isolation",
@@ -9424,8 +10323,8 @@
    "Despair"
   ],
   "effects": [
-   "20% increased Knockback Distance",
-   "10% chance to Daze on Hit",
+   "25% increased Knockback Distance",
+   "25% increased Magnitude of Daze",
    "25% increased Physical Damage"
   ],
   "instillOnly": false
@@ -9438,6 +10337,7 @@
    "Guilt"
   ],
   "effects": [
+   "15% increased Magnitude of Bleeding you inflict",
    "50% chance to Knock Back Bleeding Enemies with Hits"
   ],
   "instillOnly": false
@@ -9463,20 +10363,8 @@
    "Isolation"
   ],
   "effects": [
-   "Projectiles have 40% increased Critical Damage Bonus against Enemies within 2m",
+   "Projectiles have 25% increased Critical Damage Bonus against Enemies within 2m",
    "Projectiles deal 25% increased Damage with Hits against Enemies within 2m"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Stars Aligned",
-  "emotions": [
-   "Suffering",
-   "Envy",
-   "Isolation"
-  ],
-  "effects": [
-   "Damage with Hits is Lucky against Enemies that are on Low Life"
   ],
   "instillOnly": false
  },
@@ -9502,7 +10390,7 @@
    "Disgust"
   ],
   "effects": [
-   "Life Flasks gain 0.1 charges per Second",
+   "Life Flasks gain 0.25 charges per Second",
    "+10 to Strength"
   ],
   "instillOnly": false
@@ -9520,19 +10408,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Steady Footing",
-  "emotions": [
-   "Envy",
-   "Disgust",
-   "Ire"
-  ],
-  "effects": [
-   "40% increased Stun Threshold",
-   "20% increased Stun Threshold if you haven't been Stunned Recently"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Stigmata",
   "emotions": [
    "Disgust",
@@ -9540,8 +10415,8 @@
    "Fear"
   ],
   "effects": [
-   "Offerings have 30% increased Maximum Life",
-   "Recover 3% of maximum Life when you create an Offering"
+   "Recover 3% of maximum Life when you create an Offering",
+   "Offerings have 30% increased Maximum Life"
   ],
   "instillOnly": false
  },
@@ -9553,7 +10428,32 @@
    "Greed"
   ],
   "effects": [
-   "16% increased Attack Speed during any Flask Effect"
+   "10% increased Attack Speed if you've used a Flask in the past 8 seconds"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Stomped",
+  "emotions": [
+   "Greed",
+   "Suffering",
+   "Despair"
+  ],
+  "effects": [
+   "50% increased Critical Damage Bonus against Stunned Enemies"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Stopping Power",
+  "emotions": [
+   "Disgust",
+   "Ire",
+   "Guilt"
+  ],
+  "effects": [
+   "15% increased Bolt Speed",
+   "Ignites you inflict deal Damage 12% faster"
   ],
   "instillOnly": false
  },
@@ -9672,6 +10572,31 @@
   "instillOnly": false
  },
  {
+  "notable": "Straight Shot",
+  "emotions": [
+   "Envy",
+   "Paranoia",
+   "Isolation"
+  ],
+  "effects": [
+   "Projectiles deal 15% increased Damage with Hits for each time they have Pierced"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Strike Fast",
+  "emotions": [
+   "Envy",
+   "Envy",
+   "Disgust"
+  ],
+  "effects": [
+   "3% increased Attack Speed",
+   "5% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently , up to 50%"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Strike True",
   "emotions": [
    "Paranoia",
@@ -9685,6 +10610,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Strike True",
+  "emotions": [
+   "Disgust",
+   "Envy",
+   "Paranoia"
+  ],
+  "effects": [
+   "10% increased Area of Effect for Attacks",
+   "25% increased Magnitude of Bleeding you inflict if you have consumed Bleeding Recently"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Stripped Defences",
   "emotions": [
    "Disgust",
@@ -9693,6 +10631,19 @@
   ],
   "effects": [
    "Exposure you inflict lowers Resistances by an additional 5%"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Strong Brew",
+  "emotions": [
+   "Ire",
+   "Envy",
+   "Greed"
+  ],
+  "effects": [
+   "30% increased Life Recovery from Flasks",
+   "20% increased Damage if you've used a Life Flask in the past 8 seconds"
   ],
   "instillOnly": false
  },
@@ -9710,18 +10661,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Struck Through",
-  "emotions": [
-   "Isolation",
-   "Despair",
-   "Greed"
-  ],
-  "effects": [
-   "Attacks have +1% to Critical Hit Chance"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Stupefy",
   "emotions": [
    "Paranoia",
@@ -9729,8 +10668,7 @@
    "Paranoia"
   ],
   "effects": [
-   "10% chance to Daze on Hit",
-   "30% increased Damage against Dazed Enemies"
+   "40% increased Damage against Dazed Enemies"
   ],
   "instillOnly": false
  },
@@ -9762,6 +10700,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Substitution",
+  "emotions": [
+   "Guilt",
+   "Paranoia",
+   "Greed"
+  ],
+  "effects": [
+   "You Recoup 10% of damage taken by your Shades as Life",
+   "Shades have 25% increased maximum Life"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Subterfuge Mask",
   "emotions": [
    "Ire",
@@ -9781,7 +10732,7 @@
    "Guilt"
   ],
   "effects": [
-   "30% increased Life Regeneration rate during Effect of any Life Flask"
+   "40% increased Life Regeneration rate if you've used a Life Flask in the past 8 seconds"
   ],
   "instillOnly": false
  },
@@ -9793,8 +10744,8 @@
    "Fear"
   ],
   "effects": [
-   "16% increased Critical Hit Chance for Spells",
-   "8% increased Cast Speed if you've dealt a Critical Hit Recently"
+   "8% increased Cast Speed if you've dealt a Critical Hit Recently",
+   "25% increased Spell Damage if you've dealt a Critical Hit Recently"
   ],
   "instillOnly": false
  },
@@ -9811,19 +10762,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Suffusion",
-  "emotions": [
-   "Fear",
-   "Despair",
-   "Guilt"
-  ],
-  "effects": [
-   "30% increased amount of Mana Leeched",
-   "Unaffected by Chill while Leeching Mana"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Sundering",
   "emotions": [
    "Disgust",
@@ -9831,22 +10769,8 @@
    "Ire"
   ],
   "effects": [
-   "25% increased Critical Damage Bonus for Attack Damage",
-   "+25% to Critical Damage Bonus against Stunned Enemies"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Supportive Ancestors",
-  "emotions": [
-   "Fear",
-   "Disgust",
-   "Isolation"
-  ],
-  "effects": [
-   "25% increased Damage while you have a Totem",
-   "Spells Cast by Totems have 3% increased Cast Speed per Summoned Totem",
-   "Attacks used by Totems have 3% increased Attack Speed per Summoned Totem"
+   "Critical Hits Break 25% increased Armour",
+   "40% increased Critical Damage Bonus against Enemies with Fully Broken Armour"
   ],
   "instillOnly": false
  },
@@ -9876,6 +10800,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Sweeping Flame",
+  "emotions": [
+   "Guilt",
+   "Disgust",
+   "Guilt"
+  ],
+  "effects": [
+   "Damage Penetrates 15% Fire Resistance",
+   "+10 to Strength"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Swift Blocking",
   "emotions": [
    "Ire",
@@ -9896,7 +10833,7 @@
    "Despair"
   ],
   "effects": [
-   "10% increased Skill Speed while Shapeshifted"
+   "8% increased Skill Speed while Shapeshifted"
   ],
   "instillOnly": false
  },
@@ -9934,8 +10871,8 @@
    "Greed"
   ],
   "effects": [
-   "Banner Skills have 30% increased Area of Effect",
-   "Banner Skills have 30% increased Duration"
+   "Recover 8% of maximum Life when you place a Banner",
+   "Recover 8% of maximum Mana when you place a Banner"
   ],
   "instillOnly": false
  },
@@ -9960,8 +10897,21 @@
    "Greed"
   ],
   "effects": [
-   "20% increased Critical Hit Chance for Attacks",
+   "30% increased Critical Damage Bonus against Bleeding Enemies",
    "30% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Tasalios Torrent",
+  "emotions": [
+   "Suffering",
+   "Paranoia",
+   "Ire"
+  ],
+  "effects": [
+   "50% reduced duration of Chill inflicted on you while you have a Totem",
+   "Gain 10% of Damage as Extra Cold Damage while you have a Totem"
   ],
   "instillOnly": false
  },
@@ -9991,6 +10941,48 @@
   "instillOnly": false
  },
  {
+  "notable": "Tawhoas Cultivation",
+  "emotions": [
+   "Envy",
+   "Fear",
+   "Paranoia"
+  ],
+  "effects": [
+   "Regenerate 1% of maximum Life per second while you have a Totem",
+   "+ 1% to Maximum Elemental Resistances while you have a Totem",
+   "+ 10% to Cold Resistance while you have a Totem",
+   "+ 10% to Fire Resistance while you have a Totem",
+   "+ 10% to Lightning Resistance while you have a Totem"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Tawhoas Overgrowth",
+  "emotions": [
+   "Isolation",
+   "Guilt",
+   "Suffering"
+  ],
+  "effects": [
+   "Your Melee Totems can be Overgrown Skills used by Overgrown Totems have: •Fissures Branch an additional time • Strikes deal Splash Damage • Slams have 25% chance to cause an additional Aftershock"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Tempered Chalice",
+  "emotions": [
+   "Ire",
+   "Greed",
+   "Guilt"
+  ],
+  "effects": [
+   "+8% to Fire Resistance",
+   "15% increased Mana Flask Charges gained",
+   "Remove Ignite on you when you use a Mana Flask"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Tempered Defences",
   "emotions": [
    "Fear",
@@ -9998,8 +10990,8 @@
    "Envy"
   ],
   "effects": [
-   "25% increased Armour",
-   "+15% of Armour also applies to Elemental Damage"
+   "+15% of Armour also applies to Elemental Damage",
+   "25% increased Armour"
   ],
   "instillOnly": false
  },
@@ -10070,20 +11062,6 @@
   "instillOnly": true
  },
  {
-  "notable": "The Ancient Serpent",
-  "emotions": [
-   "Greed",
-   "Guilt",
-   "Despair"
-  ],
-  "effects": [
-   "40% reduced Poison Duration on you",
-   "Life Flasks gain 0.1 charges per Second",
-   "+10 to Intelligence"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "The Fabled Stag",
   "emotions": [
    "Despair",
@@ -10105,9 +11083,9 @@
    "Fear"
   ],
   "effects": [
-   "30% increased Damage if you've consumed a Frenzy Charge Recently",
-   "10% increased Skill Speed if you've consumed a Frenzy Charge Recently",
-   "+10 to Strength"
+   "25% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds",
+   "+10 to Strength",
+   "5% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds"
   ],
   "instillOnly": false
  },
@@ -10162,7 +11140,7 @@
   ],
   "effects": [
    "25% increased Magnitude of Ailments you inflict against Marked Enemies",
-   "20% increased Critical Hit Chance against Marked Enemies",
+   "5% increased Spirit Reservation Efficiency of Skills",
    "+10 to Dexterity"
   ],
   "instillOnly": false
@@ -10175,8 +11153,7 @@
    "Suffering"
   ],
   "effects": [
-   "20% increased Critical Damage Bonus if you've gained a Power Charge Recently",
-   "+1 to Maximum Power Charges"
+   "40% increased Critical Damage Bonus if you've gained a Power Charge Recently"
   ],
   "instillOnly": false
  },
@@ -10188,6 +11165,7 @@
    "Suffering"
   ],
   "effects": [
+   "3% increased Movement Speed",
    "20% increased Deflection Rating while moving"
   ],
   "instillOnly": false
@@ -10201,7 +11179,7 @@
   ],
   "effects": [
    "Hits against you have 30% reduced Critical Damage Bonus",
-   "15% reduced Duration of Ailments on You",
+   "25% reduced duration of Ailments on you",
    "+10 to Strength"
   ],
   "instillOnly": false
@@ -10217,7 +11195,7 @@
    "Gain Deflection Rating equal to 8% of Evasion Rating",
    "8% faster start of Energy Shield Recharge",
    "10% increased Mana Cost Efficiency",
-   "10% increased Reservation Efficiency of Minion Skills"
+   "10% increased Reservation Efficiency of non- Minion Skills"
   ],
   "instillOnly": false
  },
@@ -10256,8 +11234,8 @@
    "Fear"
   ],
   "effects": [
-   "3% increased Evasion Rating per 10 Intelligence",
    "Gain Accuracy Rating equal to your Intelligence",
+   "3% increased Evasion Rating per 10 Intelligence",
    "+10 to Intelligence"
   ],
   "instillOnly": false
@@ -10326,18 +11304,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Thirsting Ally",
-  "emotions": [
-   "Ire",
-   "Greed",
-   "Suffering"
-  ],
-  "effects": [
-   "Leeching Life from your Hits causes your Companion to also Leech the same amount of Life"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Thornhide",
   "emotions": [
    "Ire",
@@ -10346,18 +11312,6 @@
   ],
   "effects": [
    "+6% to Thorns Critical Hit Chance"
-  ],
-  "instillOnly": false
- },
- {
-  "notable": "Thousand Cuts",
-  "emotions": [
-   "Envy",
-   "Fear",
-   "Despair"
-  ],
-  "effects": [
-   "Enemies you apply Incision to take 2% increased Physical Damage per Incision"
   ],
   "instillOnly": false
  },
@@ -10386,6 +11340,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Thrill of the Hunt",
+  "emotions": [
+   "Isolation",
+   "Paranoia",
+   "Paranoia"
+  ],
+  "effects": [
+   "Gain 3 Rage when you kill a Bleeding Enemy",
+   "Recover 3% of maximum Life on Killing a Bleeding Enemy"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Throatseeker",
   "emotions": [
    "Greed",
@@ -10393,8 +11360,20 @@
    "Isolation"
   ],
   "effects": [
-   "60% increased Critical Damage Bonus",
+   "50% increased Critical Damage Bonus",
    "20% reduced Critical Hit Chance"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Throne of Blades",
+  "emotions": [
+   "Disgust",
+   "Greed",
+   "Envy"
+  ],
+  "effects": [
+   "35% increased Damage while at least 5 Buried Blades are in your Presence"
   ],
   "instillOnly": false
  },
@@ -10465,6 +11444,18 @@
   "instillOnly": false
  },
  {
+  "notable": "Torturers Thrill",
+  "emotions": [
+   "Envy",
+   "Fear",
+   "Isolation"
+  ],
+  "effects": [
+   "4% increased Impale Magnitude per Impale you have extracted in the past 8 seconds, up to 40%"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Total Incineration",
   "emotions": [
    "Guilt",
@@ -10474,6 +11465,18 @@
   "effects": [
    "10% increased Ignite Duration on Enemies",
    "25% increased Damage with Hits against Ignited Enemies"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Touch of the Grave",
+  "emotions": [
+   "Greed",
+   "Suffering",
+   "Guilt"
+  ],
+  "effects": [
+   "Physical Spell Critical Hits build Pin"
   ],
   "instillOnly": false
  },
@@ -10497,7 +11500,7 @@
    "Guilt"
   ],
   "effects": [
-   "25% increased Chance to Block if you've Blocked with a raised Shield Recently",
+   "25% increased Chance to Block if you've Blocked a Hit with a Blocking Skill Recently",
    "50% increased Armour , Evasion and Energy Shield from Equipped Shield"
   ],
   "instillOnly": false
@@ -10546,8 +11549,8 @@
    "Ire"
   ],
   "effects": [
-   "25% increased Ballista Critical Damage Bonus",
-   "20% increased Ballista Critical Hit Chance"
+   "20% increased Totem Duration",
+   "30% increased Ballista Critical Damage Bonus"
   ],
   "instillOnly": false
  },
@@ -10576,19 +11579,6 @@
   "instillOnly": false
  },
  {
-  "notable": "True Strike",
-  "emotions": [
-   "Ire",
-   "Guilt",
-   "Disgust"
-  ],
-  "effects": [
-   "+10 to Dexterity",
-   "20% increased Critical Hit Chance"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Tukohamas Brew",
   "emotions": [
    "Isolation",
@@ -10596,7 +11586,21 @@
    "Greed"
   ],
   "effects": [
-   "50% of Skill Mana costs Converted to Life Costs during any Life Flask Effect"
+   "50% of Skill Mana costs Converted to Life Costs if you've used a Life Flask in the past 8 seconds"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Tukohamas Fury",
+  "emotions": [
+   "Suffering",
+   "Suffering",
+   "Ire"
+  ],
+  "effects": [
+   "Gain 3 Rage when you summon a Totem",
+   "Every Rage also grants 1% increased Totem Damage",
+   "Every Rage also grants 1% increased Totem Stun Buildup"
   ],
   "instillOnly": false
  },
@@ -10635,7 +11639,7 @@
   ],
   "effects": [
    "3% increased maximum Life",
-   "10% increased Stun Threshold for each time you've been [HitDamage|Hit] by an Enemy Recently , up to 100%"
+   "10% increased Stun Threshold for each time you've been Hit by an Enemy Recently , up to 100%"
   ],
   "instillOnly": false
  },
@@ -10682,19 +11686,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Unbreaking",
-  "emotions": [
-   "Paranoia",
-   "Envy",
-   "Paranoia"
-  ],
-  "effects": [
-   "30% increased Stun Threshold",
-   "30% increased Elemental Ailment Threshold"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Unerring Impact",
   "emotions": [
    "Greed",
@@ -10702,9 +11693,8 @@
    "Ire"
   ],
   "effects": [
-   "16% increased Accuracy Rating with One Handed Melee Weapons",
-   "16% increased Accuracy Rating with Two Handed Melee Weapons",
-   "+0.2 metres to Melee Strike Range"
+   "20% increased Accuracy Rating with Melee Weapons",
+   "+0.3 metres to Melee Strike Range"
   ],
   "instillOnly": false
  },
@@ -10730,8 +11720,8 @@
   ],
   "effects": [
    "50% increased Armour while Bleeding",
-   "10% increased Movement Speed while Sprinting",
-   "base unaffected by bleeding [1]"
+   "Unaffected by Bleeding",
+   "10% increased Movement Speed while Sprinting"
   ],
   "instillOnly": false
  },
@@ -10744,8 +11734,8 @@
   ],
   "effects": [
    "50% increased Armour while Bleeding",
-   "10% increased Movement Speed while Sprinting",
-   "base unaffected by bleeding [1]"
+   "Unaffected by Bleeding",
+   "10% increased Movement Speed while Sprinting"
   ],
   "instillOnly": true
  },
@@ -10795,7 +11785,6 @@
    "Greed"
   ],
   "effects": [
-   "30% increased Stun Buildup with Melee Damage",
    "Projectiles deal 75% increased Damage against Heavy Stunned Enemies"
   ],
   "instillOnly": false
@@ -10840,18 +11829,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Unstable Bond",
-  "emotions": [
-   "Envy",
-   "Guilt",
-   "Despair"
-  ],
-  "effects": [
-   "Gain 3 Volatility when an Allied Persistent Reviving Minion is Killed"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Unstoppable Barrier",
   "emotions": [
    "Fear",
@@ -10872,8 +11849,8 @@
    "Disgust"
   ],
   "effects": [
-   "15% increased Attack Speed if you've been Hit Recently",
-   "8% reduced Slowing Potency of Debuffs on You"
+   "8% reduced Slowing Potency of Debuffs on You",
+   "15% increased Attack Speed if you've been Hit Recently"
   ],
   "instillOnly": false
  },
@@ -10917,6 +11894,19 @@
   "instillOnly": false
  },
  {
+  "notable": "Valakos Tempest",
+  "emotions": [
+   "Fear",
+   "Disgust",
+   "Isolation"
+  ],
+  "effects": [
+   "Gain 10% of Damage as Extra Lightning Damage while you have a Totem",
+   "50% reduced duration of Shock inflicted on you while you have a Totem"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Vale Shelter",
   "emotions": [
    "Greed",
@@ -10924,7 +11914,58 @@
    "Despair"
   ],
   "effects": [
-   "Charms gain 0.15 charges per Second"
+   "Charms gain 0.2 charges per Second"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Vampiric Embrace",
+  "emotions": [
+   "Ire",
+   "Despair",
+   "Ire"
+  ],
+  "effects": [
+   "You have Onslaught while at maximum Satiated"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Vampiric Transfusion",
+  "emotions": [
+   "Fear",
+   "Isolation",
+   "Envy"
+  ],
+  "effects": [
+   "Regenerate 1% of maximum Life per second",
+   "Remove Corrupted Blood equal to 2% of your maximum Life per second"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Vastiri Storm",
+  "emotions": [
+   "Paranoia",
+   "Guilt",
+   "Envy"
+  ],
+  "effects": [
+   "10% increased Physical Damage",
+   "Sand Disks have 20% increased Area of Effect",
+   "30% reduced Sand Disk Travel Distance"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Veil Beyond Death",
+  "emotions": [
+   "Suffering",
+   "Disgust",
+   "Isolation"
+  ],
+  "effects": [
+   "Your Shades are Spectral"
   ],
   "instillOnly": false
  },
@@ -10961,9 +12002,21 @@
    "Envy"
   ],
   "effects": [
-   "6% increased Attack Speed with One Handed Melee Weapons",
    "15% increased Accuracy Rating with One Handed Melee Weapons",
+   "6% increased Attack Speed with One Handed Melee Weapons",
    "+10 to Strength and Dexterity"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Vial of Blood",
+  "emotions": [
+   "Paranoia",
+   "Despair",
+   "Greed"
+  ],
+  "effects": [
+   "30% increased amount of Life Leeched if you've used a Life Flask in the past 8 seconds"
   ],
   "instillOnly": false
  },
@@ -10975,7 +12028,7 @@
    "Paranoia"
   ],
   "effects": [
-   "3% increased Attack Speed per Enemy in Close Range",
+   "3% increased Attack Speed per Enemy within 2 metres",
    "+10 to Dexterity"
   ],
   "instillOnly": false
@@ -11002,7 +12055,7 @@
    "Guilt"
   ],
   "effects": [
-   "Recover 3% of Maximum Life when you collect a Remnant"
+   "Regenerate 2% of maximum Life per second if you have collected a Remnant Recently"
   ],
   "instillOnly": false
  },
@@ -11017,6 +12070,30 @@
    "Minions have 20% increased maximum Life",
    "Minions Regenerate 3% of maximum Life per second",
    "Minions have +13% to Chaos Resistance"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Viridis Will",
+  "emotions": [
+   "Ire",
+   "Paranoia",
+   "Despair"
+  ],
+  "effects": [
+   "Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Lightning Damage"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Vivisection",
+  "emotions": [
+   "Disgust",
+   "Fear",
+   "Paranoia"
+  ],
+  "effects": [
+   "You can apply +5 Maximum Impales on targets"
   ],
   "instillOnly": false
  },
@@ -11107,8 +12184,8 @@
   ],
   "effects": [
    "10% reduced maximum Mana",
-   "+10 to Strength",
-   "30% increased Critical Hit Chance"
+   "35% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits",
+   "+15 to Strength"
   ],
   "instillOnly": false
  },
@@ -11147,7 +12224,7 @@
   ],
   "effects": [
    "10% reduced Flask Charges used from Mana Flasks",
-   "Remove a Curse when you use a Mana Flask"
+   "Remove a Curse on you when you use a Mana Flask"
   ],
   "instillOnly": false
  },
@@ -11185,8 +12262,8 @@
    "Fear"
   ],
   "effects": [
-   "25% reduced Freeze Duration on you",
-   "60% increased Freeze Threshold"
+   "60% increased Freeze Threshold",
+   "25% reduced Freeze Duration on you"
   ],
   "instillOnly": false
  },
@@ -11229,19 +12306,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Watchtowers",
-  "emotions": [
-   "Disgust",
-   "Suffering",
-   "Suffering"
-  ],
-  "effects": [
-   "Recoup 5% of damage taken by your Totems as Life",
-   "Each Totem applies 2% increased Damage taken to Enemies in their Presence"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Waters of Life",
   "emotions": [
    "Greed",
@@ -11249,8 +12313,22 @@
    "Disgust"
   ],
   "effects": [
-   "Recover 2% of maximum Life when you use a Mana Flask",
-   "Mana Flasks gain 0.1 charges per Second"
+   "Recover 3% of maximum Life when you use a Mana Flask",
+   "Mana Flasks gain 0.25 charges per Second"
+  ],
+  "instillOnly": false
+ },
+ {
+  "notable": "Weary Traveller",
+  "emotions": [
+   "Paranoia",
+   "Guilt",
+   "Guilt"
+  ],
+  "effects": [
+   "25% increased Life Recovery from Flasks",
+   "20% increased Deflection Rating if you've used a Life Flask in the past 8 seconds",
+   "Life Flasks gain 0.25 charges per Second"
   ],
   "instillOnly": false
  },
@@ -11262,8 +12340,8 @@
    "Ire"
   ],
   "effects": [
-   "20% increased Critical Damage Bonus if you've consumed a Power Charge Recently",
-   "Recover 5% of maximum Mana when you consume a Power Charge"
+   "20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds",
+   "Recover 3% of maximum Mana when you consume a Power Charge"
   ],
   "instillOnly": false
  },
@@ -11275,8 +12353,8 @@
    "Guilt"
   ],
   "effects": [
-   "30% increased Mana Recovery from Flasks",
-   "8% increased Attack and Cast Speed during Effect of any Mana Flask"
+   "40% increased Mana Recovery from Flasks",
+   "30% of Mana Recovery from Flasks also applies to Life"
   ],
   "instillOnly": false
  },
@@ -11294,6 +12372,18 @@
   "instillOnly": false
  },
  {
+  "notable": "Whispers from the Dark",
+  "emotions": [
+   "Despair",
+   "Despair",
+   "Isolation"
+  ],
+  "effects": [
+   "Enemies within 2 metres of your Shades are Haunted"
+  ],
+  "instillOnly": false
+ },
+ {
   "notable": "Wide Barrier",
   "emotions": [
    "Envy",
@@ -11307,19 +12397,6 @@
   "instillOnly": false
  },
  {
-  "notable": "Widespread Coverage",
-  "emotions": [
-   "Guilt",
-   "Disgust",
-   "Despair"
-  ],
-  "effects": [
-   "50% increased Hazard Area of Effect",
-   "20% reduced Hazard Damage"
-  ],
-  "instillOnly": false
- },
- {
   "notable": "Wild Storm",
   "emotions": [
    "Isolation",
@@ -11327,8 +12404,8 @@
    "Isolation"
   ],
   "effects": [
-   "Gain 4% of Damage as Extra Cold Damage",
    "Gain 4% of Damage as Extra Lightning Damage",
+   "Gain 4% of Damage as Extra Cold Damage",
    "+10 to Dexterity"
   ],
   "instillOnly": false
@@ -11347,14 +12424,14 @@
   "instillOnly": false
  },
  {
-  "notable": "Wolfs Howl",
+  "notable": "Wolfs Claw",
   "emotions": [
    "Disgust",
    "Paranoia",
    "Greed"
   ],
   "effects": [
-   "30% increased Critical Hit Chance if you have Shapeshifted to an Animal form Recently"
+   "40% increased Attack Damage if you have Shapeshifted to an Animal form Recently"
   ],
   "instillOnly": false
  },

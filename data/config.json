@@ -1,5 +1,5 @@
 {
- "gameVersion": "0.5.x (data exported 2026-09-11 from poe2db.tw)",
+ "gameVersion": "1.0 Conquerors of Wraeclast (data exported 2026-12-14 from poe2db.tw)",
  "unavailableItems": [
   "Omen of Sinistral Coronation",
   "Omen of Dextral Coronation",
@@ -38,6 +38,8 @@
   "vaalQualityCap": 23,
   "architectSuccessChance": 0.5,
   "chanceUniqueChance": 0.05,
+  "sanctifyMinFactor": 0.78,
+  "sanctifyMaxFactor": 1.22,
   "fractureMinMods": 4,
   "runeUnlockedModWeight": 500,
   "aldurRuneTransformsFractured": false,
@@ -59,6 +61,12 @@
   "revealGuaranteedExclusiveOptions": 1,
   "revealRegularOptionChance": 0.5,
   "revealBossOmenOnlyLichModifiers": false,
-  "putrefactionUnrevealedCount": 6
+  "putrefactionUnrevealedCount": 6,
+  "forgemarkMinModLevels": {
+   "forgemark": 0,
+   "greater_forgemark": 35,
+   "perfect_forgemark": 50
+  },
+  "forgemarkMinModLevelNote": "Assumption: the minimum modifier level of a Perfect Forgemark is 50, like that of a Perfect Exalted Orb."
  }
 }

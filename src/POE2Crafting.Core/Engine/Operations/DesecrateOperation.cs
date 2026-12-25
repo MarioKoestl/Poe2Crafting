@@ -4,8 +4,9 @@ using POE2Crafting.Core.Items;
 namespace POE2Crafting.Core.Engine.Operations;
 
 /// <summary>
-/// Desecration with bones (Jawbone, Rib, Collarbone, Cranium; Gnawed/Preserved/Ancient/Altered): adds an Unrevealed Desecrated modifier,
-/// removing a random mod first when the slots are full. The mod is revealed later at the Well of Souls by choosing one of several options.
+/// Desecration with bones (Jawbone, Rib, Collarbone, Cranium; Gnawed/Preserved/Ancient/Altered): adds an Unrevealed Desecrated modifier
+/// into a free prefix or suffix slot; a full item cannot be desecrated. Only a Mark of the Abyssal Lord is replaced by the unrevealed modifier.
+/// The mod is revealed later at the Well of Souls by choosing one of several options.
 /// Omens: Sinistral/Dextral Necromancy (prefix/suffix only), Sovereign/Liege/Blackblooded (guaranteed Ulaman/Amanamu/Kurgal mod),
 /// Putrefaction (replace all mods with unrevealed ones and corrupt). The reveal (with Omen of Abyssal Echoes) is <see cref="RevealOperation"/>.
 /// </summary>
@@ -194,9 +195,6 @@ internal sealed class DesecrateOperation : CraftOperation
         var mark = CraftingEngine.Removable(item, OmenEffects.None).Where(r => r.Mod.Def?.Family == ModFamilies.AbyssMark).ToList();
         if (mark.Count > 0) return PlanWithRemoval(item, mark, reveal);
 
-        if (Engine.FreeSlots(item, Rarity.Rare, ctx.RestrictedType) == 0)
-            return PlanWithRemoval(item, CraftingEngine.Removable(item, ctx.Omens), reveal);
-
         List<ModCandidate> PoolIfFree(AffixType type) =>
             Engine.FreeSlots(item, type, Rarity.Rare, ctx.RestrictedType) > 0 ? RevealablePool(item, type, reveal) : new();
         var prefixes = PoolIfFree(AffixType.Prefix);
@@ -226,7 +224,6 @@ internal sealed class DesecrateOperation : CraftOperation
     public override Applicability? Check(CraftContext ctx)
     {
         var item = ctx.Item;
-        if (item.Sanctified) return Applicability.No("Sanctified items cannot be desecrated.");
         bool hasMark = item.HasFamily(ModFamilies.AbyssMark);
         if (item.HasDesecratedMod && !hasMark) return Applicability.No("Items with Desecrated modifiers cannot be desecrated again.");
         if (BossOmen(ctx) is { } boss && !BossOmenTargets.Contains(ctx.Currency.Target))
@@ -238,11 +235,13 @@ internal sealed class DesecrateOperation : CraftOperation
             return null;
         }
 
+        if (!hasMark && Engine.FreeSlots(item, Rarity.Rare, ctx.RestrictedType) == 0)
+            return Applicability.No(ctx.RestrictedType is { } restricted
+                ? $"The item has no free {restricted.Lower()} slot for the desecrated modifier."
+                : "The item has no free modifier slot for the desecrated modifier.");
         if (MakePlan(ctx).Types.Count == 0)
-            return Applicability.No("No modifier can be revealed here (item level, omen restriction or fractured mods)."); 
+            return Applicability.No("No modifier can be revealed here (item level, omen restriction or fractured mods).");
         if (hasMark) ctx.Notes.Add("Mark of the Abyssal Lord is replaced by the unrevealed modifier.");
-        else if (Engine.FreeSlots(item, Rarity.Rare, ctx.RestrictedType) == 0)
-            ctx.Notes.Add("Modifiers are full: a random modifier is removed and the unrevealed modifier takes its slot (assumption: same affix type).");
         ctx.Notes.Add($"The modifier stays unrevealed until the Well of Souls reveals it: {Assumptions.RevealOptionCount} options, at least {Assumptions.RevealGuaranteedExclusiveOptions} of them an exclusive Lich modifier, the others regular modifiers or further Lich modifiers (assumption: {Assumptions.RevealRegularOptionChance:P0} regular each). While unrevealed it counts as level 1 for Omen of Whittling. All desecrated modifiers weigh the same.");
         if (BossOmen(ctx) is { } bossOmen && !Assumptions.RevealBossOmenOnlyLichModifiers)
             ctx.Notes.Add($"{bossOmen.Name} guarantees that at least {Assumptions.RevealGuaranteedExclusiveOptions} of the {Assumptions.RevealOptionCount} offered modifiers is one of that Lich — the other options still come from the normal modifier pool.");
@@ -254,7 +253,7 @@ internal sealed class DesecrateOperation : CraftOperation
         var reveal = RevealContextFor(ctx);
         bool putrefaction = ctx.OmenIs(OmenEffects.Putrefaction);
         var plan = putrefaction ? null : MakePlan(ctx);
-        // only the affix types the unrevealed mod can get (a free suffix slot → suffixes; a full item → the type of the removed mod)
+        // only the affix types the unrevealed mod can get (a free suffix slot → suffixes; a mark → the type of the mark)
         var types = plan?.Types.Keys.ToList() ?? AffixTypeExtensions.Both.ToList();
         var offers = types.Select(type => Offers(PoolsFor(ctx.Item, type, reveal))).ToList();
         var exclusive = offers.SelectMany(o => o.Exclusive).OrderByDescending(c => c.Probability).ToList();

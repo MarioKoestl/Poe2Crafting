@@ -22,6 +22,9 @@ public static class ModCategories
     /// <summary>Jewel crafting with Liquid Emotions (guaranteed crafted modifier per jewel type).</summary>
     public const string Liquid = "liquid";
 
+    /// <summary>Bloodline modifiers: the Reforging Bench turns a Bloodmark into one of them (each Bloodvial has its pool, a mod tag).</summary>
+    public const string Bloodmark = "bloodmark";
+
     /// <summary>Modifiers The Genesis Tree adds to rings and belts (its Caster and Minion branches); the mechanic itself is not simulated.</summary>
     public static readonly string[] GenesisTree = { GenesisCaster, GenesisMinion };
 
@@ -64,6 +67,7 @@ public static class ModCategories
         Unique => "Unique modifier",
         Corrupted => "Corruption enchantment",
         CorruptionUpgrade => "Upgraded corruption enchantment",
+        Bloodmark => "Bloodmark",
         _ => char.ToUpperInvariant(category[0]) + category[1..],
     };
 
@@ -81,6 +85,7 @@ public static class ModCategories
         Bonded => "Bonded effect of a rune, for a Shaman's companion. Not simulated.",
         Corrupted => "Added as an enchantment by a Vaal Orb.",
         CorruptionUpgrade => "An Orb of Sacrifice upgrades a corruption enchantment to this one.",
+        Bloodmark => "A Bloodvial marks a suffix; the Reforging Bench turns the Bloodmark into one of its bloodline's modifiers, fractured.",
         _ when RuneUnlocked.Contains(category) => "Rolls like a base modifier while a rune that unlocks this modifier type is socketed.",
         _ => "",
     };

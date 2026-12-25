@@ -4,6 +4,7 @@
 Input : directory with modsview_<Class>.json (raw argument of `new ModsView({...})`)
 Output: <out>/classes/<Class>.json  (per-class categories with normalised entries)
         <out>/mods_index.json        (every distinct mod with the classes/weights it appears on)
+Derived pages (DERIVED_PAGES): poe2db has no pool for some base/attribute combinations, so one is assembled from pages it has.
 """
 import html as htmlmod
 import json
@@ -50,8 +51,11 @@ def norm_entry(cat, e):
     gen_id = str(e.get("ModGenerationTypeID", ""))
     code = e.get("Code")
     hh = hover_hash(e.get("hover"))
+    # poe2db gives a game id (Code) only for some categories; its hover hashes change with every poe2db update, so the
+    # rest is keyed by content (the full text: a 40-character prefix merged "... Critical Damage Bonus" with
+    # "... Critical Damage Bonus for Attack Damage"). Ids that change between exports are mapped by tools/mod_aliases.py.
     entry = {
-        "id": code or hh or f"{cat}:{name}:{e.get('Level')}:{text[:40]}",
+        "id": code or f"{cat}:{name}:{e.get('Level')}:{text.replace(chr(10), ' / ')}",
         "code": code,
         "hash": hh if hh and len(hh) == 64 else None,
         "category": cat,
@@ -75,6 +79,25 @@ def norm_entry(cat, e):
     return entry
 
 
+# page -> (page with the rolled pools, page with the class-specific categories, those categories)
+# Targes: the Targes page leaves out the str_dex tags every targe base carries (its pool lacks the hybrid defence mods), the
+# Tower_Shields_str_dex page has them; runes (socketable/bonded) depend on the item class and come from the Targes page.
+DERIVED_PAGES = {"Targes_str_dex": ("Tower_Shields_str_dex", "Targes", ("socketable", "bonded"))}
+
+
+def with_derived_pages(pages):
+    """The (page, ModsView) pairs plus the DERIVED_PAGES assembled from them."""
+    pages = dict(pages)
+    for page, (pool, cls, class_categories) in DERIVED_PAGES.items():
+        if pool in pages and cls in pages and page not in pages:
+            mv = dict(pages[pool])
+            for cat in class_categories:
+                mv[cat] = pages[cls].get(cat, [])
+            mv["opt"], mv["baseitem"] = pages[cls].get("opt", {}), pages[cls].get("baseitem", {})
+            pages[page] = mv
+    return pages.items()
+
+
 def iter_sources(src: Path):
     """Yield (className, rawModsViewDict) from either a directory of modsview_*.json
     files or a single bundle json ({modsview:{cls:{...}}, raw:{page:html}})."""
@@ -96,7 +119,7 @@ def main(src, out):
     (out / "classes").mkdir(parents=True, exist_ok=True)
     index = {}
     summary = []
-    for cls, raw in iter_sources(src):
+    for cls, raw in with_derived_pages(iter_sources(src)):
         cats = {}
         titles = {}
         for k, v in raw.items():

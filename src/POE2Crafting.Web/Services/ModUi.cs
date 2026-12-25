@@ -11,6 +11,7 @@ public static class ModUi
         ModCategories.Desecrated => "cat-badge-desecrated",
         ModCategories.Otherworldly => "cat-badge-otherworldly",
         ModCategories.GenesisCaster or ModCategories.GenesisMinion => "cat-badge-genesis",
+        ModCategories.Bloodmark => "cat-badge-bloodmark",
         ModCategories.Essence or ModCategories.PerfectEssence or ModCategories.Liquid => "cat-badge-crafted",
         ModCategories.Unique => "cat-badge-unique",
         ModCategories.Socketable or ModCategories.Bonded => "cat-badge-rune",

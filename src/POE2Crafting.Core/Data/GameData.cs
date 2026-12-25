@@ -20,6 +20,8 @@ public sealed class GameData
     public string DataFolder { get; }
     public IReadOnlyList<BaseItem> Bases { get; }
     public IReadOnlyList<ModDef> Mods { get; }
+    /// <summary>Modifiers a game update removed (data/retired_mods.json): items made before still carry them, nothing rolls them.</summary>
+    public IReadOnlyList<ModDef> RetiredMods { get; }
     public IReadOnlyList<OmenDef> Omens { get; }
     public IReadOnlyList<CatalystDef> Catalysts { get; }
     public IReadOnlyList<ItemClassDef> ItemClasses { get; }
@@ -56,16 +58,30 @@ public sealed class GameData
         Description = { "Reveals an unrevealed Desecrated modifier: choose one of the offered modifiers (Omen of Abyssal Echoes rerolls the options once)." },
     };
 
+    /// <summary>Resolving Forgemarks and Bloodmarks, offered like a currency (no item is used up).</summary>
+    public static readonly CurrencyDef ReforgingBench = new()
+    {
+        Name = "Reforging Bench", Slug = "Reforging_Bench", Op = CurrencyOps.Reforge, Consumed = false, RarityIn = new() { nameof(Rarity.Magic), nameof(Rarity.Rare) },
+        Description = { "Reforges the item: every Forgemark and Bloodmark becomes a new Fractured modifier, an Upgrading Forgemark raises its modifier by one tier." },
+    };
+
     public const string EssenceSection = "Essences", AlloySection = "Alloys", CatalystSection = "Catalysts",
         LiquidSection = "Liquid Emotions", AugmentSection = "Runes & Soul Cores";
 
     private readonly Dictionary<string, BaseItem> _baseByName;
     private readonly Dictionary<string, ModDef> _modById;
+    /// <summary>Old modifier id → current id (data/mod_aliases.json): ids that changed with a data update.</summary>
+    private readonly Dictionary<string, string> _modAliases;
+    private readonly Dictionary<string, ModDef> _retiredModById;
     private readonly Dictionary<string, CurrencyDef> _currencyByName;
     private readonly ILookup<string, CurrencyDef> _currenciesByOp;
     private readonly Dictionary<string, OmenDef> _omenByName;
     private readonly Dictionary<string, ItemClassDef> _classByName;
     private readonly Dictionary<string, List<ModDef>> _essenceModsByName;
+    /// <summary>Essence result modifiers by their compact text (<see cref="ModText.Compact"/>): how an essence's item text finds its modifier.</summary>
+    private readonly ILookup<string, ModDef> _essenceModsByText;
+    /// <summary>Modifier id → the essences and alloys whose item text grants it.</summary>
+    private readonly ILookup<string, EssenceDef> _essencesByModId;
     private readonly Dictionary<string, CraftItemInfo> _craftItemByName;
     private readonly Dictionary<string, InstillRecipe> _instillByNotable;
     private readonly Dictionary<string, UniqueItemDef> _uniqueByName;
@@ -75,26 +91,34 @@ public sealed class GameData
     private GameData(string folder, List<BaseItem> bases, List<ModDef> mods, List<CurrencyDef> currencies, List<EssenceDef> essences,
         List<EssenceDef> alloys, List<OmenDef> omens, List<CatalystDef> catalysts, List<ItemClassDef> classes, SimConfig config,
         Dictionary<string, string> iconsBySlug, List<InstillRecipe> instills, List<CraftingGuide> guides, List<ExchangeItemDef> exchangeItems,
-        List<WikiArticle> wiki, List<UniqueItemDef> uniques)
+        List<WikiArticle> wiki, List<UniqueItemDef> uniques, Dictionary<string, string> modAliases, List<ModDef> retiredMods)
     {
         DataFolder = folder;
         Bases = bases; Mods = mods; Omens = omens; Catalysts = catalysts;
         ItemClasses = classes; Config = config; Instills = instills; Guides = guides; Wiki = wiki; Uniques = uniques;
         ExchangeItems = exchangeItems.GroupBy(i => i.Id).ToDictionary(g => g.Key, g => g.First());
-        _baseByName = ByName(bases, b => b.Name);
+        _baseByName = ByNames(bases, b => b.Name, b => b.FormerNames);
         _modById = mods.ToDictionary(m => m.Id);
+        _modAliases = modAliases;
+        _retiredModById = retiredMods.GroupBy(m => m.Id).ToDictionary(g => g.Key, g => g.First());
+        RetiredMods = _retiredModById.Values.ToList();
+        ComputeTiers(retiredMods);
         _omenByName = ByName(omens, o => o.Name);
         _classByName = ByName(classes, c => c.Name);
         _instillByNotable = ByName(instills, i => i.Notable);
         _uniqueByName = ByName(uniques, u => u.Name);
         _essenceModsByName = mods.Where(m => ModCategories.EssenceResults.Contains(m.Category))
             .GroupBy(m => m.Name).ToDictionary(g => g.Key, g => g.ToList(), StringComparer.OrdinalIgnoreCase);
+        _essenceModsByText = mods.Where(m => m.Category is ModCategories.Essence or ModCategories.PerfectEssence).ToLookup(m => ModText.Compact(m.Text));
+        _essencesByModId = essences.Concat(alloys)
+            .SelectMany(e => e.GuaranteedByClass.SelectMany(g => _essenceModsByText[ModText.Compact(g.Text)]).Distinct().Select(m => (Mod: m, Essence: e)))
+            .ToLookup(x => x.Mod.Id, x => x.Essence);
 
         Augments = mods.Where(m => m.Category == ModCategories.Socketable).GroupBy(m => m.Name)
             .Select(g => new AugmentDef { Name = g.Key, Kind = AugmentDef.KindOf(g.Key), Effects = g.ToList() })
             .OrderBy(a => a.Name).ToList();
         AllCurrencies = BuildCurrencies(currencies, essences.Concat(alloys));
-        _currencyByName = ByName(AllCurrencies, c => c.Name);
+        _currencyByName = ByNames(AllCurrencies, c => c.Name, c => c.FormerNames);
         _currenciesByOp = AllCurrencies.Where(c => c.Op != null).ToLookup(c => c.Op!);
         _iconsBySlug = iconsBySlug;
         _craftItemByName = BuildCraftItemInfo(iconsBySlug);
@@ -106,6 +130,14 @@ public sealed class GameData
 
     private static Dictionary<string, T> ByName<T>(IEnumerable<T> items, Func<T, string> name) =>
         items.GroupBy(name).ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Lookup by the current name and by the names an item had before a game update renamed it. Current names come first:
+    /// a former name never shadows an item that carries it today.
+    /// </summary>
+    private static Dictionary<string, T> ByNames<T>(IReadOnlyCollection<T> items, Func<T, string> name, Func<T, IEnumerable<string>> formerNames) =>
+        ByName(items.Select(i => (Name: name(i), Item: i)).Concat(items.SelectMany(i => formerNames(i).Select(n => (Name: n, Item: i)))), x => x.Name)
+            .ToDictionary(kv => kv.Key, kv => kv.Value.Item, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>currencies.json plus the synthetic currencies of essences, alloys, liquid emotions, catalysts and augments.</summary>
     private List<CurrencyDef> BuildCurrencies(List<CurrencyDef> currencies, IEnumerable<EssenceDef> essences)
@@ -133,7 +165,8 @@ public sealed class GameData
             Name = a.Name, Slug = AugmentDef.SlugOf(a.Name), Section = AugmentSection,
             Description = AugmentLines(a), Op = CurrencyOps.SocketAugment, Augment = a,
         });
-        return currencies.Except(liquids).Concat(essenceCurrencies).Concat(catalystCurrencies).Concat(augmentCurrencies).Append(WellOfSouls).ToList();
+        return currencies.Except(liquids).Concat(essenceCurrencies).Concat(catalystCurrencies).Concat(augmentCurrencies)
+            .Append(WellOfSouls).Append(ReforgingBench).ToList();
     }
 
     /// <summary>The local icon of a base item (its id is the poe2db slug, e.g. "Gold_Amulet"), or null.</summary>
@@ -142,9 +175,14 @@ public sealed class GameData
     private Dictionary<string, CraftItemInfo> BuildCraftItemInfo(Dictionary<string, string> iconsBySlug)
     {
         string? Icon(string? slug) => slug != null && iconsBySlug.TryGetValue(slug.Replace("/us/", ""), out var url) ? url : null;
-        return ByName(AllCurrencies.Select(c => new CraftItemInfo(c.Name, CurrencyKind(c), Icon(c.Slug), c.Description, CurrencyFacts(c)))
+        var infos = ByName(AllCurrencies.Select(c => new CraftItemInfo(c.Name, CurrencyKind(c), Icon(c.Slug), c.Description, CurrencyFacts(c)))
             .Concat(Omens.Select(o => new CraftItemInfo(o.Name, "Omen", Icon(o.Slug), new[] { o.Description },
                 o.StackSize != null ? new[] { $"Stack size: {o.StackSize}" } : Array.Empty<string>()))), i => i.Name);
+        // a former name shows the item it is today
+        foreach (var currency in AllCurrencies)
+            foreach (var former in currency.FormerNames)
+                infos.TryAdd(former, infos[currency.Name]);
+        return infos;
     }
 
     private static string CurrencyKind(CurrencyDef c) => c.Section switch
@@ -197,7 +235,9 @@ public sealed class GameData
             Read<List<CraftingGuide>>("guides.json", required: false),
             Read<List<ExchangeItemDef>>("exchange_items.json", required: false),
             Read<List<WikiArticle>>("wiki.json", required: false),
-            Read<List<UniqueItemDef>>("uniques.json", required: false));
+            Read<List<UniqueItemDef>>("uniques.json", required: false),
+            Read<Dictionary<string, string>>("mod_aliases.json", required: false),
+            Read<List<ModDef>>("retired_mods.json", required: false));
     }
 
     /// <summary>
@@ -213,8 +253,17 @@ public sealed class GameData
 
     // ------------------------------------------------------------------ lookups
 
+    /// <summary>A base by its name or a name it had before a game update renamed it.</summary>
     public BaseItem? FindBase(string name) => _baseByName.TryGetValue(name.Trim(), out var b) ? b : null;
-    public ModDef? FindMod(string id) => _modById.TryGetValue(id, out var m) ? m : null;
+
+    /// <summary>A modifier by id: a current one, the current one an old id maps to, or a retired one (no longer rolls) for items that still carry it.</summary>
+    public ModDef? FindMod(string id) =>
+        _modById.TryGetValue(id, out var m) ? m
+        : _modAliases.TryGetValue(id, out var alias) && alias != id ? FindMod(alias)
+        : _retiredModById.TryGetValue(id, out var retired) ? retired : null;
+
+    /// <summary>Whether the modifier was removed from the game: items keep it, but nothing adds it any more.</summary>
+    public bool IsRetired(ModDef mod) => !_modById.ContainsKey(mod.Id) && _retiredModById.ContainsKey(mod.Id);
     public CurrencyDef? FindCurrency(string name) => _currencyByName.TryGetValue(name.Trim(), out var c) ? c : null;
     public OmenDef? FindOmen(string name) => _omenByName.TryGetValue(name.Trim(), out var o) ? o : null;
     public ItemClassDef? FindItemClass(string name) => _classByName.TryGetValue(name.Trim(), out var c) ? c : null;
@@ -283,8 +332,25 @@ public sealed class GameData
     /// The modifiers an essence, alloy or liquid emotion can grant on the given base (empty if it has no effect on that item class).
     /// Usually one; several are equally likely outcomes (e.g. Potent Liquid Contempt: a prefix or a suffix).
     /// </summary>
-    public IReadOnlyList<ModDef> EssenceModsFor(EssenceDef essence, BaseItem? baseItem, string itemClass) =>
-        _essenceModsByName.TryGetValue(essence.Name, out var mods) ? ModsOnPages(mods, baseItem, itemClass) : Array.Empty<ModDef>();
+    public IReadOnlyList<ModDef> EssenceModsFor(EssenceDef essence, BaseItem? baseItem, string itemClass)
+    {
+        if (essence.GuaranteedByClass.Count == 0)
+            return _essenceModsByName.TryGetValue(essence.Name, out var named) ? ModsOnPages(named, baseItem, itemClass) : Array.Empty<ModDef>();
+        // the item text decides: the lines that name this class, then the modifier with that text on the base's pages
+        if (FindItemClass(baseItem?.ItemClass ?? itemClass) is not { } classDef) return Array.Empty<ModDef>();
+        var mods = essence.GuaranteedByClass
+            .Where(g => g.Targets.Any(t => ClassTargets.TextNameCovers(t, classDef)))
+            .SelectMany(g => _essenceModsByText[ModText.Compact(g.Text)]).Distinct();
+        return ModsOnPages(mods, baseItem, itemClass);
+    }
+
+    /// <summary>
+    /// The essences, alloys or liquid emotions that grant the modifier. Several can share one: "+(100-119) to maximum Life" is the normal
+    /// Essence of the Body on a helmet and the Greater one on gloves.
+    /// </summary>
+    public IReadOnlyList<EssenceDef> EssencesGranting(ModDef mod) =>
+        _essencesByModId[mod.Id].ToList() is { Count: > 0 } byText ? byText
+        : FindCurrency(mod.Name)?.Essence is { } named ? new[] { named } : Array.Empty<EssenceDef>();
 
     /// <summary>The modifiers an essence currency can grant on the item (empty for other currencies).</summary>
     public IReadOnlyList<ModDef> EssenceModsFor(CurrencyDef currency, Item item) =>

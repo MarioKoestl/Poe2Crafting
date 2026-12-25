@@ -40,6 +40,9 @@ public sealed class SimAssumptions
     public double ArchitectSuccessChance { get; init; } = 0.5;
     /// <summary>Orb of Chance: chance to turn the item unique instead of magic.</summary>
     public double ChanceUniqueChance { get; init; } = 0.05;
+    /// <summary>Omen of Sanctification: every modifier value is multiplied by a factor from Min to Max, rolled per modifier in steps of 0.01.</summary>
+    public double SanctifyMinFactor { get; init; } = 0.78;
+    public double SanctifyMaxFactor { get; init; } = 1.22;
     /// <summary>Fracturing Orb: minimum number of affixes when the currency data doesn't say.</summary>
     public int FractureMinMods { get; init; } = 4;
     /// <summary>Weight of every modifier of a rune-unlocked category (poe2db has no weights for them; see runeModsNote).</summary>
@@ -86,6 +89,17 @@ public sealed class SimAssumptions
     public bool AugmentWorksOnCorrupted { get; init; } = true;
     /// <summary>Instilling an amulet that already has an instilled notable replaces it.</summary>
     public bool InstillReplacesExisting { get; init; } = true;
+
+    /// <summary>
+    /// Minimum modifier level of the modifier a Forgemark becomes at the Reforging Bench, by mark (<see cref="ForgeMarks"/> id; missing = 0).
+    /// Greater 35 is seen in game (Mario, 15.12.2026); Perfect 50 is an assumption (<see cref="ForgemarkMinModLevelNote"/>).
+    /// </summary>
+    [JsonObjectCreationHandling(JsonObjectCreationHandling.Populate)]
+    public Dictionary<string, int> ForgemarkMinModLevels { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public string? ForgemarkMinModLevelNote { get; init; }
+
+    /// <summary>Minimum modifier level a Forgemark rolls with (0 = any tier the item level allows).</summary>
+    public int ForgemarkMinModLevel(string mark) => ForgemarkMinModLevels.TryGetValue(mark, out var level) ? level : 0;
 
     private int DefaultMaxAffixes(Rarity r, AffixType type) => (r, type) switch
     {

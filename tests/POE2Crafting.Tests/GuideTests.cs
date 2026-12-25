@@ -20,24 +20,24 @@ public class GuideTests
     }
 
     [DataFact]
-    public void Abyss_mark_guide_fractures_the_skills_at_one_in_three()
+    public void Fracture_guide_hits_the_skills_one_time_in_four()
     {
-        var steps = Run("fracture-abyss-mark").Strategy.Steps;
-        Assert.Equal(1.0 / 3, steps.Last().SuccessProbability, 6);
-        var final = steps.Last().Result!;
-        Assert.Contains("Melee Skills", final.Affixes.Single(m => m.Fractured).DisplayText());
-        Assert.Single(final.UnrevealedMods);
+        var step = Assert.Single(Run("fracture-plus-three-one-in-four").Strategy.Steps);
+        Assert.Equal(0.25, step.SuccessProbability, 6);
+        var final = step.Result!;
+        Assert.Equal("+3 to Level of all Melee Skills", final.Affixes.Single(m => m.Fractured).DisplayText());
+        Assert.Equal(4, final.AffixCount);
     }
 
     [DataFact]
-    public void Plus_four_guides_end_with_plus_four_skills_and_without_the_breach_mod()
+    public void Plus_four_guides_end_with_plus_four_skills_and_keep_the_fractured_breach_mod()
     {
         foreach (var (id, text) in new[] { ("plus-four-melee-amulet", "+4 to Level of all Melee Skills"), ("plus-four-spell-amulet", "+4 to Level of all Spell Skills") })
         {
             var walkthrough = Run(id);
             var final = walkthrough.Strategy.Steps.Last().Result!;
             Assert.Contains(final.Affixes, m => final.EffectiveText(m) == text);
-            Assert.DoesNotContain(final.Affixes, m => m.Def?.Family == ModFamilies.MaximumQuality);
+            Assert.True(final.Affixes.Single(m => m.Def?.Family == ModFamilies.MaximumQuality).Fractured);
             Assert.Equal(1.0, walkthrough.Strategy.Steps.Last().SuccessProbability, 6);
         }
     }

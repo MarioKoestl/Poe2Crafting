@@ -4,7 +4,7 @@ using POE2Crafting.Core.Items;
 namespace POE2Crafting.Core.Engine;
 
 /// <summary>How a crafting item puts a modifier on an item; the order is the order of the overview.</summary>
-public enum ModSourceKind { Essence, LiquidEmotion, Augment, BondedEffect, UnlockingRune, Bone, Corruption }
+public enum ModSourceKind { Essence, LiquidEmotion, Augment, BondedEffect, UnlockingRune, Bone, Bloodvial, Corruption }
 
 /// <summary>What a crafting item adds for a search: the modifier type, the exact lines and the item classes it works on.</summary>
 public sealed record SourceEffect(ModGroup Group, IReadOnlyList<ModDef> Mods, IReadOnlyList<string> Classes)
@@ -76,7 +76,7 @@ public sealed partial class ModFinder
         switch (group.Category)
         {
             case ModCategories.Essence or ModCategories.PerfectEssence or ModCategories.Liquid:
-                return Granting(group, group.Category == ModCategories.Liquid ? ModSourceKind.LiquidEmotion : ModSourceKind.Essence, KindOf);
+                return GrantedByEssences(group, group.Category == ModCategories.Liquid ? ModSourceKind.LiquidEmotion : ModSourceKind.Essence);
             case ModCategories.Socketable:
                 return Granting(group, ModSourceKind.Augment, KindOf);
             case ModCategories.Bonded:
@@ -84,6 +84,9 @@ public sealed partial class ModFinder
             case ModCategories.Desecrated or ModCategories.Otherworldly:
                 return Using(group, _data.CurrenciesOf(CurrencyOps.Desecrate)
                     .Where(b => group.Category == ModCategories.Desecrated || b.Otherworldly == true), ModSourceKind.Bone, "Bone");
+            case ModCategories.Bloodmark:
+                return Using(group, _data.CurrenciesOf(CurrencyOps.Forgemark)
+                    .Where(v => v.MarkPool != null && group.Tiers.Any(m => m.ModTags.Contains(v.MarkPool))), ModSourceKind.Bloodvial, "Bloodmark");
             case ModCategories.Corrupted:
                 return Using(group, _data.CurrenciesOf(CurrencyOps.Vaal).Concat(_data.CurrenciesOf(CurrencyOps.Architect)),
                     ModSourceKind.Corruption, "Enchantment");
@@ -100,7 +103,18 @@ public sealed partial class ModFinder
         }
     }
 
-    /// <summary>Items that grant their own line directly: every tier of the group is a different item (Lesser/Greater/Perfect essence).</summary>
+    /// <summary>
+    /// Essences, alloys and liquid emotions that grant a line of the group, each with the item classes its text names for it: one line can
+    /// belong to two essences (the normal one on helmets, the Greater one on gloves).
+    /// </summary>
+    private IEnumerable<(string, ModSourceKind, string, SourceEffect)> GrantedByEssences(ModGroup group, ModSourceKind kind) => group.Tiers
+        .SelectMany(m => _data.EssencesGranting(m).Select(e => (Essence: e, Mod: m)))
+        .GroupBy(x => x.Essence, x => x.Mod)
+        .Select(g => (Essence: g.Key, Mods: g.ToList()))
+        .Select(x => (x.Essence.Name, kind, KindOf(x.Essence.Name), new SourceEffect(group, x.Mods,
+            ClassesOf(x.Mods).Where(c => _data.EssenceModsFor(x.Essence, null, c).Intersect(x.Mods).Any()).ToList())));
+
+    /// <summary>Items that grant their own line directly: every tier of the group is a different item (a rune, a soul core).</summary>
     private IEnumerable<(string, ModSourceKind, string, SourceEffect)> Granting(ModGroup group, ModSourceKind kind, Func<string, string> label) =>
         group.Tiers.GroupBy(m => m.Name).Select(m => (m.Key, kind, label(m.Key), new SourceEffect(group, m.ToList(), ClassesOf(m))));
 

@@ -56,7 +56,7 @@ internal sealed partial class FromItemPlanner
         if (!_signatures.TryGetValue(item, out var signature))
             _signatures[item] = signature = string.Join(";",
                 new[] { item.Rarity.ToString(), $"{item.Quality}{item.QualityType}", item.Sockets.ToString(), string.Join(",", item.Runes) }
-                    .Concat(item.Mods.Select(m => $"{m.ModId}|{m.Kind}|{m.Affix}|{m.Fractured}|{m.Unrevealed}|{string.Join(",", m.Values)}|{m.RawText}").Order()));
+                    .Concat(item.Mods.Select(m => $"{m.ModId}|{m.Kind}|{m.Affix}|{m.Fractured}|{m.Unrevealed}|{m.Mark}|{string.Join(",", m.Values)}|{m.RawText}").Order()));
         return signature;
     }
 

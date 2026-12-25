@@ -55,6 +55,17 @@ public sealed class ItemMod
     /// <summary>Reveal context of an unrevealed mod, fixed when it was created (bone and omen used).</summary>
     public RevealContext? Reveal { get; set; }
 
+    /// <summary>
+    /// Forgemark or Bloodmark waiting for the Reforging Bench (<see cref="ForgeMarks"/> id). A replacing mark is a placeholder in the slot of the
+    /// modifier it took (<see cref="IsMarkPlaceholder"/>, no Def); an Upgrading Forgemark sits on its modifier.
+    /// </summary>
+    public string? Mark { get; set; }
+    /// <summary>Bloodmark: the mod tag of the bloodline pool its replacement comes from.</summary>
+    public string? MarkPool { get; set; }
+
+    /// <summary>A Forgemark or Bloodmark in place of a modifier: it holds the slot until the item is reforged.</summary>
+    [JsonIgnore] public bool IsMarkPlaceholder => Mark != null && ForgeMarks.ReplacesModifier(Mark);
+
     [JsonIgnore] public ModDef? Def { get; set; }
 
     /// <summary>Make this an unrevealed desecrated modifier of the given affix type (e.g. the game's "Desecrated Suffix" line).</summary>
@@ -68,6 +79,27 @@ public sealed class ItemMod
         Values.Clear();
     }
 
+    /// <summary>
+    /// Put a mark on this modifier: a replacing mark takes its place (the slot and affix type stay, the modifier is gone),
+    /// an Upgrading Forgemark only flags it.
+    /// </summary>
+    public void MarkForReforge(string mark, string? pool, string source)
+    {
+        if (ForgeMarks.ReplacesModifier(mark))
+        {
+            ModId = ForgeMarks.PlaceholderId;
+            Def = null;
+            Kind = ModKind.Explicit;
+            Unrevealed = false;
+            Reveal = null;
+            RawText = null;
+            Values.Clear();
+            SourceName = source;
+        }
+        Mark = mark;
+        MarkPool = pool;
+    }
+
     public ItemMod Clone()
     {
         var c = (ItemMod)MemberwiseClone();
@@ -79,6 +111,7 @@ public sealed class ItemMod
     public string DisplayText()
     {
         if (Unrevealed) return $"Unrevealed Desecrated {Affix}";
+        if (IsMarkPlaceholder) return $"{ForgeMarks.DisplayName(Mark!)} ({Affix})";
         if (Def == null) return RawText ?? ModId;
         return ModText.Render(Def.Text, Values);
     }

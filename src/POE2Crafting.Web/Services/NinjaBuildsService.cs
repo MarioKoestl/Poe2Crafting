@@ -14,9 +14,14 @@ namespace POE2Crafting.Web.Services;
 /// and a background analysis of the rare items the top characters of a search wear.
 /// Politeness: searches and dictionaries are kept in memory (poe.ninja caches them 30 minutes itself), characters on disk (ninja-cache/, <see cref="CharacterMaxAge"/>),
 /// character downloads one at a time with a pause.
+/// Switched off with appsettings "Builds:Enabled" = false (<see cref="Enabled"/>): the page shows a notice and no request leaves the server.
 /// </summary>
-public sealed class NinjaBuildsService(IHttpClientFactory httpClients, GameData data, ModPool pool, string cacheFolder, ILogger<NinjaBuildsService> logger)
+public sealed class NinjaBuildsService(IHttpClientFactory httpClients, GameData data, ModPool pool, string cacheFolder, ILogger<NinjaBuildsService> logger,
+    bool enabled)
 {
+    /// <summary>Whether build data is fetched at all; when false the Builds page and its navigation link are hidden behind a notice.</summary>
+    public bool Enabled => enabled;
+
     public const string HttpClientName = "poe-ninja";
     public static readonly TimeSpan CharacterMaxAge = TimeSpan.FromHours(6);
     private static readonly TimeSpan IndexMaxAge = TimeSpan.FromMinutes(10), PauseBetweenCharacters = TimeSpan.FromMilliseconds(250);
@@ -27,7 +32,9 @@ public sealed class NinjaBuildsService(IHttpClientFactory httpClients, GameData 
     private readonly ConcurrentDictionary<string, BuildAnalysisJob> _jobs = new();
     private readonly SemaphoreSlim _characterDownloads = new(1);
 
-    private HttpClient Http => httpClients.CreateClient(HttpClientName);
+    private HttpClient Http => enabled
+        ? httpClients.CreateClient(HttpClientName)
+        : throw new InvalidOperationException("Build data is switched off (appsettings Builds:Enabled).");
 
     /// <summary>League snapshots, current leagues first.</summary>
     public async Task<IReadOnlyList<NinjaSnapshot>> SnapshotsAsync(CancellationToken ct = default)

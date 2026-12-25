@@ -47,6 +47,8 @@ SOURCES = ["https://repoe-fork.github.io/poe2/", "https://cdn.poe2db.tw/image/"]
 LINK_ICON = re.compile(r'href="([^"#?]+)"><img[^>]*?src="https://cdn\.poe2db\.tw/image/(Art/2DItems/[^"]+\.webp)"')
 ANY_ICON = re.compile(r'https://cdn\.poe2db\.tw/image/(Art/2DItems/[^"\' ]+\.webp)')
 HEADERS = {"User-Agent": "POE2Crafting icon collector"}
+# synthetic currencies of the app (GameData: Well of Souls, Reforging Bench) have no item of their own: they show the icon of another slug
+BORROWED = {"Abyssal_Depths": "Gnawed_Jawbone", "Reforging_Bench": "Crimson_Iron"}
 
 
 def fetch(url):
@@ -109,8 +111,10 @@ def main():
     slugs = sorted(slugs)
     pages = LIST_PAGES + base_list_pages(json.loads((data_dir / "item_classes.json").read_text(encoding="utf-8")))
 
-    icons = {}
-    for slug, path in art_paths(slugs, pages).items():
+    # icons found before stay (a page that fails this time costs no icon); new finds replace them
+    icons_file = data_dir / "icons.json"
+    icons = json.loads(icons_file.read_text(encoding="utf-8")) if icons_file.exists() else {}
+    for slug, path in art_paths([s for s in slugs if s not in icons and name_slugs.get(s) not in icons], pages).items():
         local = download(path, icons_dir)
         if local:
             icons[slug] = local
@@ -122,7 +126,12 @@ def main():
             icons.setdefault(base_id, icons.pop(name_slug))
         # a name spelling that is not a poe2db slug is no missing icon
         slugs.remove(name_slug)
-    (data_dir / "icons.json").write_text(json.dumps(dict(sorted(icons.items())), indent=1), encoding="utf-8")
+    for slug, lender in BORROWED.items():
+        if lender in icons:
+            icons[slug] = icons[lender]
+    tmp = icons_file.with_suffix(".tmp")
+    tmp.write_text(json.dumps(dict(sorted(icons.items())), indent=1), encoding="utf-8")
+    tmp.replace(icons_file)
     missing = [s for s in slugs if s not in icons]
     print(f"{len(icons)}/{len(slugs)} icons; missing: {missing}")
 

@@ -43,7 +43,8 @@ public static class OmenEffects
 
     /// <summary>
     /// Why the omens can't be active together, or null. ASSUMPTION (not verified in game): the same omen twice, omens restricting to
-    /// different affix types (Sinistral + Dextral), two boss omens, and Putrefaction with a prefix/suffix restriction contradict each other.
+    /// different affix types (Sinistral + Dextral), two boss omens, Putrefaction with a prefix/suffix restriction, and the two Divine Orb
+    /// omens (reroll only the implicits vs. sanctify) contradict each other.
     /// </summary>
     public static string? Conflict(IReadOnlyList<OmenDef> omens)
     {
@@ -57,6 +58,8 @@ public static class OmenEffects
                 return $"{both[0].Name} and {both[1].Name} cannot be combined (only one guaranteed modifier type).";
         if (omens.Has(Putrefaction) && restricting.Count > 0)
             return $"{omens.WithEffect(Putrefaction)!.Name} replaces all modifiers and cannot be combined with {restricting[0].Name}.";
+        if (omens.WithEffect(ImplicitsOnly) is { } blessed && omens.WithEffect(Sanctify) is { } sanctification)
+            return $"{blessed.Name} and {sanctification.Name} cannot be combined (reroll the implicits or sanctify).";
         return null;
     }
 }

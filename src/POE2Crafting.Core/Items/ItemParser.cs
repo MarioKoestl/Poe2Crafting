@@ -251,15 +251,26 @@ public static class ItemParser
         var signature = ModText.StatSignature(mod.RawText);
         var itemRanges = ModText.RolledTokens(mod.RawText).Where(t => t.Range != null).Select(t => t.Range!).ToList();
 
-        List<ModDef> Candidates(ModKind kind) => data.Mods.Where(def =>
+        List<ModDef> Candidates(ModKind kind, IEnumerable<ModDef> mods) => mods.Where(def =>
             ModCategories.CanAppearAs(def.Category, kind) &&
             (mod.Affix == AffixType.Other || def.AffixType == mod.Affix) &&
             def.IsOnAnyPage(pages) &&
             (def.StatSignature == signature || def.AltTexts.Any(t => ModText.StatSignature(t) == signature))).ToList();
-        var candidates = Candidates(mod.Kind);
+        var candidates = Candidates(mod.Kind, data.Mods);
         // the game reveals some desecrated mods that the data only knows as normal mods (e.g. "Countess'" Spirit on amulets): keep the kind
-        if (candidates.Count == 0 && mod.Kind == ModKind.Desecrated) candidates = Candidates(ModKind.Explicit);
-        if (candidates.Count == 0) return;
+        if (candidates.Count == 0 && mod.Kind == ModKind.Desecrated) candidates = Candidates(ModKind.Explicit, data.Mods);
+        // an item made before a game update keeps modifiers that no longer roll
+        if (candidates.Count == 0) candidates = Candidates(mod.Kind, data.RetiredMods);
+        if (candidates.Count == 0)
+        {
+            // a hybrid modifier whose lines the game shows in another order than the data lists them
+            if (InDataLineOrder(mod.RawText, data.Mods.Where(def => def.IsOnAnyPage(pages))) is { } reordered && reordered != mod.RawText)
+            {
+                mod.RawText = reordered;
+                TryResolveMod(mod, item, data);
+            }
+            return;
+        }
 
         var name = mod.ModId;
         var best = candidates
@@ -275,6 +286,31 @@ public static class ItemParser
         if (mod.Kind == ModKind.Enchant) mod.Kind = ModKind.CorruptedImplicit;
         if (mod.Affix == AffixType.Other) mod.Affix = best.AffixType;
         mod.Values = AlignValues(best, mod.RawText);
+    }
+
+    /// <summary>
+    /// The lines of a multi-line modifier in the order of the modifier that has exactly these stats, or null when there is none
+    /// (the game and the data do not always agree on the order of a hybrid modifier's lines).
+    /// </summary>
+    private static string? InDataLineOrder(string rawText, IEnumerable<ModDef> mods)
+    {
+        var lines = rawText.Split('\n');
+        if (lines.Length < 2) return null;
+        var sorted = lines.Select(ModText.StatSignature).OrderBy(s => s, StringComparer.Ordinal).ToList();
+        foreach (var def in mods)
+        {
+            var wanted = def.Text.Split('\n').Select(ModText.StatSignature).ToList();
+            if (wanted.Count != lines.Length || !wanted.OrderBy(s => s, StringComparer.Ordinal).SequenceEqual(sorted)) continue;
+            var left = lines.ToList();
+            return string.Join("\n", wanted.Select(signature =>
+            {
+                int at = left.FindIndex(line => ModText.StatSignature(line) == signature);
+                var line = left[at];
+                left.RemoveAt(at);
+                return line;
+            }));
+        }
+        return null;
     }
 
     /// <summary>

@@ -41,13 +41,13 @@ public class JewelAugmentInstillTests
         var wand = TestData.NewItem(TestBases.Wand, Rarity.Rare);
         wand.Sockets = 1;
         var socketed = TestData.Apply(wand, "Desert Rune").Item;
-        Assert.Equal("Gain 8% of Damage as Extra Fire Damage", Assert.Single(socketed.Runes));
+        Assert.Equal("Gain 14% of Damage as Extra Fire Damage", Assert.Single(socketed.Runes));
 
         var preview = TestData.Engine!.Preview(socketed, TestData.Action("Glacial Rune"));
         var replace = Assert.Single(preview.SpecialOutcomes).Key;
         Assert.StartsWith("Replace socket 1", replace);
         var replaced = TestData.Apply(socketed, "Glacial Rune").Item;
-        Assert.Equal("Gain 8% of Damage as Extra Cold Damage", Assert.Single(replaced.Runes));
+        Assert.Equal("Gain 14% of Damage as Extra Cold Damage", Assert.Single(replaced.Runes));
 
         wand.Sockets = 0;
         Assert.Contains("no augment socket", TestData.Engine.Check(wand, TestData.Action("Desert Rune")).Reason);

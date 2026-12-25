@@ -200,7 +200,7 @@ public class QualityAndMiscTests
     [DataFact]
     public void A_flux_only_transforms_the_explicit_modifiers_and_leaves_every_implicit_line_alone()
     {
-        // Tournament Mail carries "+(20-25)% to Lightning Resistance" as its base implicit
+        // Tournament Mail carries a "+(20-25)% to … Resistance" base implicit
         var armour = TestData.NewItem("Tournament Mail", Rarity.Rare, withImplicit: true);
         var lightning = TestData.Pool!.AllForBase(armour).Where(m => m.Family == "LightningResistance").MaxBy(m => m.Level)!;
         var fire = TestData.Pool.AllForBase(armour).Where(m => m.Family == "FireResistance").MaxBy(m => m.Level)!;
@@ -213,6 +213,36 @@ public class QualityAndMiscTests
         Assert.Equal("ColdResistance", Assert.Single(result.Affixes).Def!.Family);
         Assert.Equal(implicitText, result.Mods[0].DisplayText());
         Assert.Equal("FireResistance", result.Mods.Single(m => m.Kind == ModKind.CorruptedImplicit).Def!.Family);
+    }
+
+    [DataFact]
+    public void A_flux_transforms_one_random_resistance_modifier_and_leaves_the_others()
+    {
+        var ring = TestData.NewItem(TestBases.Ring, Rarity.Rare);
+        ring.AddMod(TestData.Pool!.AllForBase(ring).Where(m => m.Family == "FireResistance").MaxBy(m => m.Level)!);
+        ring.AddMod(TestData.Pool.AllForBase(ring).Where(m => m.Family == "LightningResistance").MaxBy(m => m.Level)!);
+
+        var preview = TestData.Engine!.Preview(ring, TestData.Action("Chilling Flux"));
+        Assert.Equal(2, preview.Removals.Count);
+        Assert.All(preview.Removals, r => Assert.Equal(0.5, r.Probability, 6));
+        Assert.True(preview.ValueRerollPicksOne);
+
+        var transformed = new HashSet<string>();
+        for (int seed = 0; seed < 20; seed++)
+        {
+            var families = TestData.Apply(ring, "Chilling Flux", seed: seed).Item.Affixes.Select(m => m.Def!.Family).ToList();
+            Assert.Contains("ColdResistance", families);
+            transformed.Add(Assert.Single(families, f => f != "ColdResistance") == "FireResistance" ? "Lightning" : "Fire");
+        }
+        Assert.Equal(2, transformed.Count);
+
+        // a choice names the one modifier: in the list, or by entering its new values
+        var fireIndex = ring.Mods.FindIndex(m => m.Def?.Family == "FireResistance");
+        var chosen = TestData.Apply(ring, "Chilling Flux", new ManualChoice { RemoveIndices = { fireIndex } }).Item;
+        Assert.Equal("ColdResistance", chosen.Mods[fireIndex].Def!.Family);
+        var reroll = preview.ValueRerolls.Single(r => r.Index == fireIndex);
+        var entered = TestData.Apply(ring, "Chilling Flux", new ManualChoice { Rerolls = new() { [fireIndex] = reroll.Mod.Ranges.Select(r => ModText.Bounds(r).Hi).ToList() } }).Item;
+        Assert.Equal(reroll.Mod.Id, entered.Mods[fireIndex].ModId);
     }
 
     [DataFact]
@@ -244,6 +274,37 @@ public class GameVersionTests
         // old projects and guides that used a removed omen still load
         Assert.NotNull(data.FindOmen("Omen of Sinistral Coronation"));
         Assert.All(data.Config.UnavailableItems, name => Assert.True(data.FindOmen(name) != null || data.FindCurrency(name) != null, $"{name} is not in the data"));
+    }
+
+    [DataTheory]
+    [InlineData("Crimson Copper", "Sanguar Resin")]
+    [InlineData("Crimson Leather", "Sanguar Thread")]
+    [InlineData("Crimson Silver", "Sanguar Oil")]
+    public void A_renamed_currency_is_found_under_its_former_name(string former, string current)
+    {
+        var data = TestData.Data!;
+        var currency = data.FindCurrency(current);
+        Assert.Equal((current, ForgeMarks.Upgrading), (currency?.Name, currency?.Mark));
+        // projects, guides and history texts that still say the old name resolve to the same item
+        Assert.Same(currency, data.FindCurrency(former));
+        Assert.Equal(current, data.FindCraftItem(former)?.Name);
+        Assert.NotNull(data.FindCraftItem(current)?.IconUrl);
+        Assert.DoesNotContain(data.AllCurrencies, c => c.Name == former);
+        Assert.Contains(data.ExchangeItems.Values, i => i.Name == current);
+        Assert.DoesNotContain(data.ExchangeItems.Values, i => i.Name == former);
+    }
+
+    [DataFact]
+    public void Waystone_omens_are_known_but_not_offered_for_crafting()
+    {
+        var data = TestData.Data!;
+        var waystone = data.Omens.Where(o => o.Description.Contains("Waystone")).ToList();
+        Assert.Equal(4, waystone.Count);
+        Assert.All(waystone, o =>
+        {
+            Assert.DoesNotContain(o, data.CraftingOmens);
+            Assert.NotNull(data.FindCraftItem(o.Name));
+        });
     }
 
     [DataFact]

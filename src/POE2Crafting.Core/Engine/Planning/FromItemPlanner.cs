@@ -262,6 +262,12 @@ internal sealed partial class FromItemPlanner
 
     private IEnumerable<Move> Moves(Item item, ItemGoal goal, TargetItemSpec target, Tools tools)
     {
+        if (item.Mods.Any(m => m.Mark != null))
+        {
+            // a marked item is reforged next: the marks were placed for the bench
+            foreach (var m in ReforgeMoves(item)) yield return m;
+            yield break;
+        }
         foreach (var m in FinishingMoves(item, goal, target)) yield return m;
         foreach (var m in ValueMoves(item, goal, target, tools)) yield return m;
         var additions = new Lazy<List<(CraftAction Action, StepPreview Preview)>>(() => AddOps(item, target).SelectMany(op => Actions(item, op, tools)).ToList());
@@ -276,8 +282,7 @@ internal sealed partial class FromItemPlanner
         if (tools.HasFlag(Tools.Fracture))
         {
             foreach (var m in FractureMoves(item, goal, target)) yield return m;
-            if (tools.HasFlag(Tools.Desecration))
-                foreach (var m in FracturePlaceholderMoves(item, goal)) yield return m;
+            foreach (var m in UpgradeMoves(item, goal)) yield return m;
         }
         foreach (var m in AnnulMoves(item, goal, tools)) yield return m;
         foreach (var m in AddMoves(item, goal, additions.Value)) yield return m;

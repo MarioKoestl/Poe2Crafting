@@ -16,6 +16,7 @@ public sealed class CraftingEngine
     private readonly Dictionary<string, CraftOperation> _operations;
     private readonly DesecrateOperation _desecrate;
     private readonly RevealOperation _reveal;
+    private readonly ReforgeOperation _reforge;
 
     public CraftingEngine(GameData data, ModPool? pool = null)
     {
@@ -23,6 +24,7 @@ public sealed class CraftingEngine
         _pool = pool ?? new ModPool(data);
         _desecrate = new DesecrateOperation(this);
         _reveal = new RevealOperation(this);
+        _reforge = new ReforgeOperation(this);
         _operations = new CraftOperation[]
         {
             new AddModOperation(this, CurrencyOps.Transmute, Rarity.Magic, requiresNoAffixes: true),
@@ -51,6 +53,8 @@ public sealed class CraftingEngine
             new ExtractOperation(this),
             new FluxOperation(this),
             new AugmentOperation(this),
+            new ForgemarkOperation(this),
+            _reforge,
         }.ToDictionary(o => o.Op);
     }
 
@@ -111,6 +115,7 @@ public sealed class CraftingEngine
         if (!GameData.CanInstill(item.ItemClass)) return Applicability.No("Only amulets can be instilled.");
         if (item.Corrupted) return Applicability.No("Corrupted amulets cannot be instilled.");
         if (item.Mirrored) return Applicability.No(MirroredReason);
+        if (item.Sanctified) return Applicability.No(SanctifiedReason);
         var notes = new List<string> { $"Needs {string.Join(" → ", recipe.Emotions)} (in this order)." };
         if (item.InstilledNotable is { } existing)
         {
@@ -156,6 +161,8 @@ public sealed class CraftingEngine
     // ------------------------------------------------------------------ generic checks
 
     private const string MirroredReason = "Mirrored items cannot be modified.";
+    /// <summary>ASSUMPTION: nothing at all works on a Sanctified item (the game says "most methods of crafting and modification").</summary>
+    private const string SanctifiedReason = "Sanctified items cannot be modified.";
 
     private static CraftContext NewContext(Item item, CraftAction action) => new() { Item = item, Currency = action.Currency, Omens = action.Omens };
 
@@ -166,6 +173,7 @@ public sealed class CraftingEngine
         if (!_operations.TryGetValue(c.Op, out var op)) return Applicability.No($"{c.Name} ({c.Op}) is planned for a later stage.");
         if (item.Base == null) return Applicability.No("Unknown base item.");
         if (item.Mirrored) return Applicability.No(MirroredReason);
+        if (item.Sanctified) return Applicability.No(SanctifiedReason);
         if (ctx.Omens.FirstOrDefault(o => o.TargetCurrency != null && !op.AcceptsOmen(ctx, o)) is { } unrelated)
             return Applicability.No($"{unrelated.Name} does not affect {c.Name}.");
         if (OmenEffects.Conflict(ctx.Omens) is { } conflict) return Applicability.No(conflict);
@@ -297,7 +305,7 @@ public sealed class CraftingEngine
 
     /// <summary>The chosen values of the first added mod, or a random roll.</summary>
     internal static List<double> ValuesFor(ManualChoice? choice, ModDef mod, Rng rng) =>
-        choice?.Values.Count > 0 && choice.Values[0] is { } values ? CheckedValues(mod, values) : RollValues(mod, rng);
+        choice?.Values.Count > 0 && choice.Values[0] is { } values ? CheckedValues(mod, mod.Ranges, values) : RollValues(mod, rng);
 
     /// <summary>The candidates (with probabilities) of adding one mod to the item as it is now.</summary>
     private List<ModCandidate> OneAddition(Item item, int minModLevel, AffixType? forcedType, IReadOnlyList<OmenDef> omens)
@@ -310,17 +318,29 @@ public sealed class CraftingEngine
     }
 
     /// <summary>
-    /// Several additions in one action (Omen of Greater Exaltation): the candidates of the next addition once the already chosen mods are on the item,
-    /// so family exclusivity and the slots they take count — the same pool the execution rolls the next mod from.
+    /// Several additions in one action (Omen of Greater Exaltation, the Reforging Bench with several marks): the candidates of the next addition once
+    /// the already chosen mods are on the item, so family exclusivity and the slots they take count — the same pool the execution rolls the next mod from.
     /// </summary>
     /// <exception cref="InvalidChoiceException">A chosen id is not a known modifier.</exception>
-    public List<ModCandidate> NextAdditions(Item item, CraftAction action, IReadOnlyList<string> chosenModIds)
+    public List<ModCandidate> NextAdditions(Item item, CraftAction action, IReadOnlyList<string> chosenModIds) =>
+        _operations[action.Currency.Op!].NextAdditions(NewContext(item, action), chosenModIds);
+
+    /// <summary>The next random addition once the chosen mods are added (the default of <see cref="CraftOperation.NextAdditions"/>).</summary>
+    internal List<ModCandidate> NextRandomAddition(CraftContext ctx, IReadOnlyList<string> chosenModIds)
     {
-        var after = item.Clone();
+        var after = ctx.Item.Clone();
         foreach (var id in chosenModIds)
             after.AddMod(Data.FindMod(id) ?? throw new InvalidChoiceException($"Unknown modifier {id}."), ModKind.Explicit);
-        return OneAddition(after, action.Currency.MinModLevel ?? 0, OmenEffects.RestrictedType(action.Omens), action.Omens);
+        return OneAddition(after, ctx.Currency.MinModLevel ?? 0, OmenEffects.RestrictedType(ctx.Omens), ctx.Omens);
     }
+
+    // ---- Forgemarks and Bloodmarks (resolved at the Reforging Bench)
+
+    /// <summary>The tier an Upgrading Forgemark lifts the modifier to (one tier up within the item level), or null.</summary>
+    internal ModDef? UpgradedTier(Item item, ModDef mod) => _reforge.UpgradedTier(item, mod);
+
+    /// <summary>The bloodline modifiers of a Bloodvial's pool that can roll on the item.</summary>
+    internal List<ModCandidate> BloodlinePool(Item item, string? pool) => _reforge.BloodlinePool(item, pool);
 
     /// <summary>Add one mod (random or chosen). Returns false when nothing could be added.</summary>
     internal bool AddOne(ExecuteContext ctx, AffixType? forcedType, ManualChoice? choice, IReadOnlyList<OmenDef> omens)
@@ -424,18 +444,20 @@ public sealed class CraftingEngine
     internal static List<double> RollValues(ModDef mod, Rng rng) => mod.Ranges.Select(rng.RollRange).ToList();
 
     /// <summary>New values of the mod at <paramref name="index"/> with the ranges of <paramref name="mod"/>: the manually chosen ones (checked) or a random roll.</summary>
-    internal static List<double> RerolledValues(ExecuteContext ctx, int index, ModDef mod)
-    {
-        return ctx.Choice?.Rerolls?.TryGetValue(index, out var values) == true ? CheckedValues(mod, values) : RollValues(mod, ctx.Rng);
-    }
+    internal static List<double> RerolledValues(ExecuteContext ctx, int index, ModDef mod) =>
+        ChosenRerollValues(ctx, index, mod, mod.Ranges) ?? RollValues(mod, ctx.Rng);
+
+    /// <summary>The values chosen by hand for the mod at <paramref name="index"/> (checked against <paramref name="ranges"/>), or null when it rolls.</summary>
+    internal static List<double>? ChosenRerollValues(ExecuteContext ctx, int index, ModDef mod, IReadOnlyList<double[]> ranges) =>
+        ctx.Choice?.Rerolls?.TryGetValue(index, out var values) == true ? CheckedValues(mod, ranges, values) : null;
 
     /// <summary>Manually chosen values of a mod: one per range, each inside its range.</summary>
-    private static List<double> CheckedValues(ModDef mod, IReadOnlyList<double> values)
+    private static List<double> CheckedValues(ModDef mod, IReadOnlyList<double[]> ranges, IReadOnlyList<double> values)
     {
-        if (values.Count != mod.Ranges.Count) throw new InvalidChoiceException($"{mod.Text} needs {mod.Ranges.Count} value(s).");
-        for (int r = 0; r < mod.Ranges.Count; r++)
+        if (values.Count != ranges.Count) throw new InvalidChoiceException($"{mod.Text} needs {ranges.Count} value(s).");
+        for (int r = 0; r < ranges.Count; r++)
         {
-            var (lo, hi) = ModText.Bounds(mod.Ranges[r]);
+            var (lo, hi) = ModText.Bounds(ranges[r]);
             if (values[r] < lo || values[r] > hi) throw new InvalidChoiceException($"{values[r]} is outside the range {lo}–{hi} of {mod.Text}.");
         }
         return values.ToList();

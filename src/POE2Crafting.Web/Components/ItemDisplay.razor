@@ -77,7 +77,7 @@
         var modIndex = Item.Mods.IndexOf(mod);
         var factor = Item.ValueFactor(mod);
         var enhanced = factor != 1;
-        <div class="mod-line @AffixUi.Css(mod.Affix) @(mod.Kind == ModKind.Crafted ? "crafted" : "") @(mod.Fractured ? "fractured" : "") @(mod.Kind == ModKind.Desecrated ? "desecrated" : "")">
+        <div class="mod-line @AffixUi.Css(mod.Affix) @(mod.Kind == ModKind.Crafted ? "crafted" : "") @(mod.Fractured ? "fractured" : "") @(mod.Kind == ModKind.Desecrated ? "desecrated" : "") @(mod.IsMarkPlaceholder ? "mark-placeholder" : "")">
             <span class="mod-indicator" title="@ModTooltip(mod)">@AffixUi.Letter(mod.Affix)</span>
             @if (mod.Def != null && mod.Kind != ModKind.Crafted && Pool.TryDisplayTier(mod.Def, Item) is { } tier)
             {
@@ -94,6 +94,18 @@
                 @if (mod.Fractured) { <span class="mod-badge fractured-badge">Fractured</span> }
                 @if (mod.Kind == ModKind.Crafted) { <span class="mod-badge crafted-badge">Crafted</span> }
                 @if (mod.Kind == ModKind.Desecrated) { <span class="mod-badge desecrated-badge">Desecrated</span> }
+                @if (mod.Mark is { } mark && !mod.IsMarkPlaceholder)
+                {
+                    <span class="mod-badge mark-badge" title="The Reforging Bench raises this modifier one tier and fractures it.">@ForgeMarks.DisplayName(mark)</span>
+                }
+                @if (mod.IsMarkPlaceholder)
+                {
+                    <span class="mod-badge mark-badge" title="The Reforging Bench turns this mark into a new fractured modifier.">Reforging Bench</span>
+                }
+                @if (mod.Def != null && Data.IsRetired(mod.Def))
+                {
+                    <span class="mod-badge legacy-badge" title="This modifier no longer rolls. Items that have it keep it.">Legacy</span>
+                }
                 @if (mod.Unrevealed)
                 {
                     <button type="button" class="btn btn-xs reveal-toggle" aria-expanded="@(_openReveals.Contains(modIndex) ? "true" : "false")"

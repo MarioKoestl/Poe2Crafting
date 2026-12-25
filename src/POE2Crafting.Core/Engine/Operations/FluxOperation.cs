@@ -4,10 +4,10 @@ using POE2Crafting.Core.Items;
 namespace POE2Crafting.Core.Engine.Operations;
 
 /// <summary>
-/// Blazing/Chilling/Crackling/Void Flux: transforms the other single-element resistance modifiers into equivalent resistance
-/// modifiers of the flux's element (Void: Fire, Cold and Lightning into Chaos). Equivalent = the target resistance tier with the
-/// highest level not above the source mod's level; the value is rolled anew inside that tier's range (poe2wiki; seen in game:
-/// 41% Lightning → 45% Cold), so a flux doubles as a value reroll.
+/// Blazing/Chilling/Crackling/Void Flux: transforms ONE random single-element resistance modifier of the other elements into an equivalent
+/// resistance modifier of the flux's element ("Transforms a random Cold or Lightning Resistance modifier"; Void: Fire, Cold or Lightning into Chaos).
+/// Equivalent = the target resistance tier with the highest level not above the source mod's level; the value is rolled anew inside that tier's
+/// range (poe2wiki; seen in game: 41% Lightning → 45% Cold), so a flux doubles as a value reroll. Only explicit modifiers, never implicits.
 /// </summary>
 internal sealed class FluxOperation : CraftOperation
 {
@@ -51,7 +51,13 @@ internal sealed class FluxOperation : CraftOperation
     public override StepPreview Preview(CraftContext ctx, int? forcedRemovalIndex)
     {
         var transformations = Transformations(ctx.Item, ctx.Currency);
-        var preview = new StepPreview { ValueRerolls = transformations.Select(t => new ValueReroll(t.Index, t.Replacement)).ToList() };
+        var preview = new StepPreview
+        {
+            Removals = RemovalCandidate.Uniform(transformations.Select(t => new RemovalCandidate { Index = t.Index, Mod = t.Mod })),
+            RemovalLabel = "Modifier to transform",
+            ValueRerolls = transformations.Select(t => new ValueReroll(t.Index, t.Replacement)).ToList(),
+            ValueRerollPicksOne = true,
+        };
         foreach (var t in transformations)
             preview.Notes.Add($"{t.Mod.DisplayText()}  →  {t.Replacement.Text}");
         return preview;
@@ -59,12 +65,15 @@ internal sealed class FluxOperation : CraftOperation
 
     public override void Execute(ExecuteContext ctx)
     {
-        foreach (var t in Transformations(ctx.Result, ctx.Currency))
-        {
-            var before = t.Mod.DisplayText();
-            var added = ctx.Result.ReplaceMod(t.Index, t.Replacement, t.Mod.Kind, CraftingEngine.RerolledValues(ctx, t.Index, t.Replacement), t.Mod.SourceName);
-            added.Fractured = t.Mod.Fractured;
-            ctx.Details.Add($"{before}  →  {added.DisplayText()}");
-        }
+        var transformations = Transformations(ctx.Result, ctx.Currency);
+        // chosen: the modifier picked in the list, or the one whose new values were entered
+        var chosen = CraftingEngine.ChosenRemovals(ctx).FirstOrDefault()
+                     ?? (ctx.Choice?.Rerolls is { Count: 1 } rerolls ? transformations.FirstOrDefault(t => rerolls.ContainsKey(t.Index))?.Mod : null);
+        var t = CraftingEngine.Pick(ctx.Rng, transformations, _ => 1.0, chosen != null ? x => ReferenceEquals(x.Mod, chosen) : null,
+            "The chosen modifier cannot be transformed by this flux.");
+        var before = t.Mod.DisplayText();
+        var added = ctx.Result.ReplaceMod(t.Index, t.Replacement, t.Mod.Kind, CraftingEngine.RerolledValues(ctx, t.Index, t.Replacement), t.Mod.SourceName);
+        added.Fractured = t.Mod.Fractured;
+        ctx.Details.Add($"{before}  →  {added.DisplayText()}");
     }
 }

@@ -40,6 +40,8 @@ public sealed class StepPreview
     public string? RemovalLabel { get; init; }
     /// <summary>Mods whose values the action rolls anew (Divine Orb, Flux); a manual choice sets them via <see cref="ManualChoice.Rerolls"/>.</summary>
     public List<ValueReroll> ValueRerolls { get; init; } = new();
+    /// <summary>Only one of the <see cref="ValueRerolls"/> happens (Flux: one random modifier): a manual choice names that one alone.</summary>
+    public bool ValueRerollPicksOne { get; init; }
     /// <summary>Catalysts: the quality after the use (default and allowed range); a manual choice sets it via <see cref="ManualChoice.Quality"/>.</summary>
     public QualityChoice? Quality { get; init; }
 
@@ -50,12 +52,19 @@ public sealed class StepPreview
         RemoveCount = RemoveCount, AddCount = AddCount, Removals = Removals, Additions = Additions, AdditionsChoosable = AdditionsChoosable,
         AdditionLabel = AdditionLabel, OtherAdditions = OtherAdditions, OtherAdditionLabel = OtherAdditionLabel, SpecialOutcomes = SpecialOutcomes, Notes = applicability.Notes.Concat(Notes).ToList(),
         PrefixProbability = PrefixProbability, SuffixProbability = SuffixProbability, TwoStepChoice = TwoStepChoice, RemovalLabel = RemovalLabel,
-        ValueRerolls = ValueRerolls, Quality = Quality,
+        ValueRerolls = ValueRerolls, ValueRerollPicksOne = ValueRerollPicksOne, Quality = Quality,
     };
 }
 
-/// <summary>A mod (by index into Item.Mods) whose values are rolled anew, and the modifier whose ranges the new values have (a Flux changes it).</summary>
-public sealed record ValueReroll(int Index, ModDef Mod);
+/// <summary>
+/// A mod (by index into Item.Mods) whose values are rolled anew, and the modifier it is afterwards (a Flux changes it). The new values lie in
+/// that modifier's tier ranges, or in <paramref name="Bounds"/> when the action has ranges of its own (Omen of Sanctification).
+/// </summary>
+public sealed record ValueReroll(int Index, ModDef Mod, IReadOnlyList<double[]>? Bounds = null)
+{
+    /// <summary>The range of each new value.</summary>
+    public IReadOnlyList<double[]> Ranges => Bounds ?? Mod.Ranges;
+}
 
 /// <summary>Quality of <paramref name="Type"/> after a catalyst: <paramref name="Default"/> when rolled, any value from <paramref name="Min"/> to <paramref name="Max"/> when chosen.</summary>
 public sealed record QualityChoice(string Type, int Default, int Min, int Max);

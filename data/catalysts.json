@@ -3,7 +3,7 @@
   "name": "Flesh Catalyst",
   "slug": "Flesh_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -16,7 +16,7 @@
   "name": "Neural Catalyst",
   "slug": "Neural_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -29,7 +29,7 @@
   "name": "Carapace Catalyst",
   "slug": "Carapace_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -42,7 +42,7 @@
   "name": "Uul-Netol's Catalyst",
   "slug": "Uul-Netols_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -55,7 +55,7 @@
   "name": "Xoph's Catalyst",
   "slug": "Xophs_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -68,7 +68,7 @@
   "name": "Tul's Catalyst",
   "slug": "Tuls_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -81,7 +81,7 @@
   "name": "Esh's Catalyst",
   "slug": "Eshs_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -94,7 +94,7 @@
   "name": "Chayula's Catalyst",
   "slug": "Chayulas_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -107,7 +107,7 @@
   "name": "Reaver Catalyst",
   "slug": "Reaver_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -120,7 +120,7 @@
   "name": "Sibilant Catalyst",
   "slug": "Sibilant_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -133,7 +133,7 @@
   "name": "Skittering Catalyst",
   "slug": "Skittering_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -146,7 +146,7 @@
   "name": "Adaptive Catalyst",
   "slug": "Adaptive_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -159,7 +159,7 @@
   "name": "Necrotic Catalyst",
   "slug": "Necrotic_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -172,7 +172,7 @@
   "name": "Refined Flesh Catalyst",
   "slug": "Refined_Flesh_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -185,7 +185,7 @@
   "name": "Refined Neural Catalyst",
   "slug": "Refined_Neural_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -198,7 +198,7 @@
   "name": "Refined Carapace Catalyst",
   "slug": "Refined_Carapace_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -211,7 +211,7 @@
   "name": "Refined Uul-Netol's Catalyst",
   "slug": "Refined_Uul-Netols_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -224,7 +224,7 @@
   "name": "Refined Xoph's Catalyst",
   "slug": "Refined_Xophs_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -237,7 +237,7 @@
   "name": "Refined Tul's Catalyst",
   "slug": "Refined_Tuls_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -250,7 +250,7 @@
   "name": "Refined Esh's Catalyst",
   "slug": "Refined_Eshs_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -263,7 +263,7 @@
   "name": "Refined Chayula's Catalyst",
   "slug": "Refined_Chayulas_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -276,7 +276,7 @@
   "name": "Refined Reaver Catalyst",
   "slug": "Refined_Reaver_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -289,7 +289,7 @@
   "name": "Refined Sibilant Catalyst",
   "slug": "Refined_Sibilant_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -302,7 +302,7 @@
   "name": "Refined Skittering Catalyst",
   "slug": "Refined_Skittering_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -315,7 +315,7 @@
   "name": "Refined Adaptive Catalyst",
   "slug": "Refined_Adaptive_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
@@ -328,7 +328,7 @@
   "name": "Refined Necrotic Catalyst",
   "slug": "Refined_Necrotic_Catalyst",
   "section": "Catalysts",
-  "stackSize": "1 / 10",
+  "stackSize": "1 / 20",
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [

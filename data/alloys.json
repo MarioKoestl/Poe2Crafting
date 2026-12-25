@@ -184,7 +184,6 @@
    "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
    "Gloves: (9 — 12) % increased Cast Speed",
    "Ring: (7 — 9) % increased Attack Speed",
-   "Belt: Flasks gain (0.75 — 1) charges per Second",
    "Shield or Focus : (30 — 49) % increased Totem Placement speed"
   ],
   "tier": "Alloy",
@@ -205,12 +204,6 @@
      "Ring"
     ],
     "text": "(7 - 9) % increased Attack Speed"
-   },
-   {
-    "targets": [
-     "Belt"
-    ],
-    "text": "Flasks gain (0.75 - 1) charges per Second"
    },
    {
     "targets": [
@@ -329,7 +322,7 @@
    "Helmet: Spell Skills have (10 — 15) % increased Area of Effect",
    "Gloves: (10 — 15) % increased Area of Effect for Attacks",
    "Boots: +(10 — 15) to Spirit",
-   "Quiver : (25 — 35) % chance to Chain an additional time",
+   "Quiver : Projectile Attacks have (25 — 35) % chance to Chain",
    "Caster Weapon : +1 to maximum number of Elemental Infusions"
   ],
   "tier": "Alloy",
@@ -361,7 +354,7 @@
     "targets": [
      "Quiver"
     ],
-    "text": "(25 - 35) % chance to Chain an additional time"
+    "text": "Projectile Attacks have (25 - 35) % chance to Chain"
    },
    {
     "targets": [
@@ -422,7 +415,7 @@
   "description": [
    "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
    "Staff or Wand : +(142 — 188) to maximum Mana +1 to Level of all Spell Skills",
-   "Martial Weapon : +(327 — 427) to Accuracy Rating (5 — 8) % increased Attack Speed"
+   "Martial Weapon : +(327 — 427) to Accuracy Rating (5 — 8) % increased Critical Hit Chance"
   ],
   "tier": "Alloy",
   "removesRandomModifier": true,
@@ -442,7 +435,7 @@
     "targets": [
      "Martial Weapon"
     ],
-    "text": "+(327 - 427) to Accuracy Rating (5 - 8) % increased Attack Speed"
+    "text": "+(327 - 427) to Accuracy Rating (5 - 8) % increased Critical Hit Chance"
    }
   ]
  },
@@ -498,8 +491,8 @@
    "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
    "Staff : (25 — 50) % chance to gain Nature's Archon when your Plants Overgrow",
    "Wand : +1 to Limit for Elemental Skills",
-   "Sceptre : + (4 — 5) maximum stacks of Puppet Master",
-   "Crossbow : +2 to maximum number of Summoned Ballista Totems",
+   "Sceptre : + (3 — 4) maximum stacks of Puppet Master",
+   "Crossbow : +2 to Ballista Totem Limit",
    "Bow : (40 — 50) % increased Effect of your Mark Skills"
   ],
   "tier": "Alloy",
@@ -525,13 +518,13 @@
     "targets": [
      "Sceptre"
     ],
-    "text": "+ (4 - 5) maximum stacks of Puppet Master"
+    "text": "+ (3 - 4) maximum stacks of Puppet Master"
    },
    {
     "targets": [
      "Crossbow"
     ],
-    "text": "+2 to maximum number of Summoned Ballista Totems"
+    "text": "+2 to Ballista Totem Limit"
    },
    {
     "targets": [

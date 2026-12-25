@@ -41,5 +41,11 @@ internal abstract class CraftOperation
 
     public abstract StepPreview Preview(CraftContext ctx, int? forcedRemovalIndex);
 
+    /// <summary>
+    /// For an action that adds several modifiers (<see cref="StepPreview.AddCount"/> &gt; 1): the candidates of the next one once
+    /// <paramref name="chosenModIds"/> are chosen. Default: one more random addition with the chosen mods on the item.
+    /// </summary>
+    public virtual List<ModCandidate> NextAdditions(CraftContext ctx, IReadOnlyList<string> chosenModIds) => Engine.NextRandomAddition(ctx, chosenModIds);
+
     public abstract void Execute(ExecuteContext ctx);
 }

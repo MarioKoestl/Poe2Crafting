@@ -52,13 +52,15 @@ public class RuneModsTests
     public void Magnitude_modifiers_raise_the_values_of_matching_explicit_modifiers()
     {
         var staff = RareStaff();
-        var lightningSkills = AddMod(staff, "to Level of all Lightning Spell Skills", AffixType.Suffix);
+        var lightningSkills = AddMod(staff, "to Level of all Lightning Spell Skills", AffixType.Prefix);
         var mana = AddMod(staff, "to maximum Mana", AffixType.Prefix);
         var magnitude = staff.AddMod(TestData.Data!.Mods.First(m => m.Id == "DestructionInfluenceLightningModifierEffect"), values: new() { 20 });
 
-        Assert.Equal(7 * 1.2, lightningSkills.StatValues[0] * staff.ValueFactor(lightningSkills), 6);
-        Assert.Equal(8, staff.EffectiveValues(lightningSkills)[0]); // 8.4 rounds down like catalyst quality
-        Assert.Equal("+8 to Level of all Lightning Spell Skills", staff.EffectiveText(lightningSkills));
+        Assert.Equal(5 * 1.2, lightningSkills.StatValues[0] * staff.ValueFactor(lightningSkills), 6);
+        Assert.Equal(6, staff.EffectiveValues(lightningSkills)[0]);
+        Assert.Equal("+6 to Level of all Lightning Spell Skills", staff.EffectiveText(lightningSkills));
+        magnitude.Values[0] = 18;
+        Assert.Equal(5, staff.EffectiveValues(lightningSkills)[0]); // 5.9 rounds down like catalyst quality
         Assert.False(staff.ValuesEnhanced(mana));
         Assert.False(staff.ValuesEnhanced(magnitude)); // magnitude lines don't raise themselves
     }
@@ -71,18 +73,18 @@ public class RuneModsTests
 
         var staff = RareStaff();
         staff.Sockets = 1;
-        AddMod(staff, "to Level of all Lightning Spell Skills", AffixType.Suffix);
+        AddMod(staff, "to Level of all Lightning Spell Skills", AffixType.Prefix);
         var socketed = engine.Execute(staff, passion, new Rng(1)).Item;
-        Assert.Contains(socketed.Affixes, m => m.DisplayText() == "+7 to Level of all Fire Spell Skills");
+        Assert.Contains(socketed.Affixes, m => m.DisplayText() == "+5 to Level of all Fire Spell Skills");
         Assert.DoesNotContain(socketed.Affixes, m => m.DisplayText().Contains("Lightning"));
 
         // tried in game (Mario, 15.09.2026, 0.5.5): a fractured modifier is not transformed
         var fractured = RareStaff();
         fractured.Sockets = 1;
-        AddMod(fractured, "to Level of all Lightning Spell Skills", AffixType.Suffix).Fractured = true;
+        AddMod(fractured, "to Level of all Lightning Spell Skills", AffixType.Prefix).Fractured = true;
         Assert.False(TestData.Data!.Config.Assumptions.AldurRuneTransformsFractured);
         var kept = engine.Execute(fractured, passion, new Rng(1)).Item;
-        Assert.Contains(kept.Affixes, m => m.Fractured && m.DisplayText() == "+7 to Level of all Lightning Spell Skills");
+        Assert.Contains(kept.Affixes, m => m.Fractured && m.DisplayText() == "+5 to Level of all Lightning Spell Skills");
     }
 
     [DataFact]
@@ -118,10 +120,10 @@ public class RuneModsTests
         var staff = RareStaff();
         staff.Sockets = 1;
         staff.AddMod(TestData.Data!.Mods.First(m => m.Id == "DestructionInfluenceFireModifierEffect"), values: new() { 18 });
-        AddMod(staff, "to Level of all Fire Spell Skills", AffixType.Suffix);
+        AddMod(staff, "to Level of all Fire Spell Skills", AffixType.Prefix);
         var socketed = TestData.Engine!.Execute(staff, TestData.Action("Betrayal of Aldur"), new Rng(1)).Item;
         Assert.Contains(socketed.Affixes, m => m.DisplayText() == "18% increased Explicit Fire Modifier magnitudes");
-        Assert.Contains(socketed.Affixes, m => m.DisplayText() == "+7 to Level of all Chaos Spell Skills");
+        Assert.Contains(socketed.Affixes, m => m.DisplayText() == "+5 to Level of all Chaos Spell Skills");
     }
 
     [Fact]

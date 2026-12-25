@@ -1,6 +1,9 @@
 namespace POE2Crafting.Tests;
 
-/// <summary>Parser tests against the real data store (docs/STATUS.md 4.7: Mario's staff).</summary>
+/// <summary>
+/// Parser tests against the real data store. Mario's staff was made before the game update to 1.0: its "increased Spell Damage" prefix and
+/// "Physical Spell Skills" suffix no longer roll, they resolve to the retired modifiers the item still carries.
+/// </summary>
 public class ItemImportTests
 {
     private const string MariosStaff = @"Item Class: Staves
@@ -61,6 +64,8 @@ Gain 49(49-54)% of Damage as Extra Lightning Damage
         var glyphic = item.Affixes.Single(m => m.Def!.Name == "Glyphic");
         Assert.Equal("(189-208)% increased Spell Damage", glyphic.Def!.Text);
         Assert.Equal(new List<double> { 200 }, glyphic.Values);
+        Assert.True(TestData.Data!.IsRetired(glyphic.Def));
+        Assert.False(TestData.Data.IsRetired(item.Affixes.Single(m => m.Def!.Name == "Chalybeous").Def!));
     }
 
     [DataTheory]
@@ -109,11 +114,11 @@ Sanctified Staff
 --------
 Item Level: 82
 --------
-200% increased Spell Damage";
+80% more Spell Damage";
         var item = ItemParser.Parse(text, TestData.Data);
         var mod = Assert.Single(item.Affixes);
         Assert.Equal(AffixType.Prefix, mod.Affix);
-        Assert.Equal("(189-208)% increased Spell Damage", mod.Def!.Text);
+        Assert.Equal("(77-87)% more Spell Damage", mod.Def!.Text);
     }
 
     [DataFact]
@@ -127,9 +132,9 @@ Iron Ring
 Item Level: 82
 --------
 { Prefix Modifier ""Rotund"" (Tier: 5) — Life }
-+62(60-69) to maximum Life";
++72(60-79) to maximum Life";
         var mod = Assert.Single(ItemParser.Parse(text, TestData.Data).Affixes);
-        Assert.Equal("+(60-69) to maximum Life", mod.Def!.Text);
+        Assert.Equal("+(60-79) to maximum Life", mod.Def!.Text);
     }
 
     [DataFact]

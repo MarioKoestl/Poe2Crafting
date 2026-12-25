@@ -181,7 +181,7 @@
 
         @if (preview.ValueRerolls.Count > 0)
         {
-            <ValueRerollPanel Item="item" Rerolls="preview.ValueRerolls" OnApply="values => Choose(new ManualChoice { Rerolls = values })" />
+            <ValueRerollPanel Item="item" Rerolls="preview.ValueRerolls" PickOne="preview.ValueRerollPicksOne" OnApply="values => Choose(new ManualChoice { Rerolls = values })" />
         }
 
         <div class="sticky-actions">

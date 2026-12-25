@@ -1,6 +1,9 @@
 namespace POE2Crafting.Tests;
 
-/// <summary>The "+4 skills amulet" technique (Abyss mark → desecrate → fracture 1/3, Breach quality + Reaver catalysts, whittle off the Breach mod).</summary>
+/// <summary>
+/// The "+4 skills amulet" technique: a fractured +3 skills (Fracturing Orb with 4 fracturable modifiers; an Upgrading Forgemark stops at item
+/// level 35, far below the +3 tier), Essence of the Breach for a fractured "+20% to Maximum Quality", then catalyst quality of 34% or more.
+/// </summary>
 public class PlusFourAmuletTechTests
 {
 
@@ -23,15 +26,35 @@ public class PlusFourAmuletTechTests
     }
 
     [DataFact]
-    public void Desecrated_mods_cannot_be_fractured_so_three_mods_share_the_fracture()
+    public void Fracturing_orb_needs_four_fracturable_mods_and_desecrated_mods_do_not_count()
     {
         var item = TestData.NewItem(TestBases.Amulet, Rarity.Rare).WithAffixes(2, 1);
         item.Mods.Add(new ItemMod { Kind = ModKind.Desecrated, Affix = AffixType.Suffix, Unrevealed = true });
+        var refused = TestData.Engine!.Check(item, TestData.Action("Fracturing Orb"));
+        Assert.False(refused.Ok);
+        Assert.Contains("at least 4 fracturable modifiers (has 3", refused.Reason);
 
-        var preview = TestData.Engine!.Preview(item, TestData.Action("Fracturing Orb"));
+        var four = TestData.NewItem(TestBases.Amulet, Rarity.Rare).WithAffixes(2, 2);
+        four.Mods.Add(new ItemMod { Kind = ModKind.Desecrated, Affix = AffixType.Suffix, Unrevealed = true });
+        var preview = TestData.Engine.Preview(four, TestData.Action("Fracturing Orb"));
         Assert.True(preview.Applicability.Ok, preview.Applicability.Reason);
-        Assert.Equal(3, preview.Removals.Count);
-        Assert.All(preview.Removals, r => Assert.Equal(1.0 / 3, r.Probability, 6));
+        Assert.Equal(4, preview.Removals.Count);
+        Assert.All(preview.Removals, r => Assert.Equal(0.25, r.Probability, 6));
+        Assert.DoesNotContain(preview.Removals, r => r.Mod.Kind == ModKind.Desecrated);
+    }
+
+    [DataFact]
+    public void Upgrading_forgemark_cannot_make_plus_three_skills_because_it_stops_at_item_level_35()
+    {
+        var silver = TestData.Currency("Sanguar Oil");
+        var item = TestData.NewItem(TestBases.Amulet, Rarity.Rare);
+        var plusTwo = TestData.Pool!.AllForBase(item, AffixType.Suffix).Single(m => m.Text == "+2 to Level of all Melee Skills");
+        item.AddMod(plusTwo);
+        Assert.Contains($"up to item level {silver.MaxItemLevel}", TestData.Engine!.Check(item, TestData.Action(silver.Name)).Reason);
+
+        // below the cap even the +2 tier is out of reach, let alone +3 (item level 75)
+        var plusThree = TestData.Pool.AllForBase(item, AffixType.Suffix).Single(m => m.Text == "+3 to Level of all Melee Skills");
+        Assert.True(plusTwo.Level > silver.MaxItemLevel && plusThree.Level > silver.MaxItemLevel);
     }
 
     [DataFact]
@@ -47,7 +70,7 @@ public class PlusFourAmuletTechTests
     }
 
     [DataFact]
-    public void Breach_quality_catalysts_and_whittling_keep_the_extra_quality()
+    public void Breach_adds_a_fractured_maximum_quality_that_catalysts_fill_and_whittling_cannot_remove()
     {
         var item = TestData.NewItem(TestBases.Amulet, Rarity.Rare);
         var spirit = TestData.BestMod(item, "to Spirit");
@@ -62,30 +85,30 @@ public class PlusFourAmuletTechTests
         Assert.False(TestData.Engine!.Check(suffixesOnly, TestData.Action("Essence of the Breach")).Ok);
         Assert.False(TestData.Engine!.Check(item, TestData.Action("Essence of the Breach", "Omen of Dextral Crystallisation")).Ok);
 
-        // Essence of the Breach replaces the dead prefix with +20% maximum quality
+        // Essence of the Breach replaces the dead prefix with a fractured crafted +20% maximum quality
         var deadIndex = item.Mods.FindIndex(m => ReferenceEquals(m.Def, dead));
         var breach = TestData.Apply(item, "Essence of the Breach", new ManualChoice { RemoveIndices = { deadIndex } },
             omens: "Omen of Sinistral Crystallisation").Item;
         Assert.DoesNotContain(breach.Affixes, m => ReferenceEquals(m.Def, dead));
         Assert.Contains(breach.Affixes, m => ReferenceEquals(m.Def, spirit));
+        var maximum = breach.Affixes.Single(m => m.Def?.Family == ModFamilies.MaximumQuality);
+        Assert.Equal((ModKind.Crafted, true, AffixType.Prefix), (maximum.Kind, maximum.Fractured, maximum.Affix));
         Assert.Equal(40, breach.MaxQuality(TestData.Data!.Config.Assumptions.DefaultMaxQuality));
 
         var quality = breach;
         for (int i = 0; i < 8; i++) quality = TestData.Apply(quality, "Reaver Catalyst").Item;
         Assert.Equal(40, quality.Quality);
-        Assert.Equal("+4 to Level of all Melee Skills", quality.EffectiveText(quality.Affixes.Single(m => m.Fractured)));
+        Assert.Equal("+4 to Level of all Melee Skills", quality.EffectiveText(Melee(quality)));
 
-        // an unrevealed desecrated mod counts as level 1 for whittling, so reveal first; then whittling hits the level-1 Breach mod
-        var withUnrevealed = quality.Clone();
-        withUnrevealed.Mods.Add(new ItemMod { Kind = ModKind.Desecrated, Affix = AffixType.Suffix, Unrevealed = true });
-        var whittle = TestData.Engine!.Preview(withUnrevealed, TestData.Action("Greater Chaos Orb", "Omen of Whittling"));
-        Assert.Equal(2, whittle.Removals.Count);
-
+        // whittling removes the lowest-level modifier that can go: never the fractured Breach modifier
+        var whittle = TestData.Engine!.Preview(quality, TestData.Action("Greater Chaos Orb", "Omen of Whittling"));
+        Assert.Equal(spirit, Assert.Single(whittle.Removals).Mod.Def);
         var whittled = TestData.Apply(quality, "Greater Chaos Orb", omens: "Omen of Whittling").Item;
-        Assert.DoesNotContain(whittled.Affixes, m => m.Def?.Family == ModFamilies.MaximumQuality);
-        Assert.Equal(40, whittled.Quality);
-        Assert.Equal("+4 to Level of all Melee Skills", whittled.EffectiveText(whittled.Affixes.Single(m => m.Fractured)));
+        Assert.Contains(whittled.Affixes, m => m.Def?.Family == ModFamilies.MaximumQuality && m.Fractured);
+        Assert.Equal("+4 to Level of all Melee Skills", whittled.EffectiveText(Melee(whittled)));
     }
+
+    private static ItemMod Melee(Item item) => item.Affixes.Single(m => m.DisplayText().Contains("Melee Skills"));
 
     // ---- the planner finds the technique on its own
 
@@ -104,16 +127,17 @@ public class PlusFourAmuletTechTests
         return (item, TestData.Plan(item, spec));
     }
 
+    /// <summary>The planned amulet: +4 melee skills and spirit, plus the fractured Breach modifier that stays.</summary>
     private static void AssertPlusFour(CraftingStrategy strategy)
     {
         var final = strategy.Steps.Last().Result!;
-        Assert.Equal("+4 to Level of all Melee Skills", final.EffectiveText(final.Affixes.Single(m => m.Fractured)));
-        Assert.DoesNotContain(final.Affixes, m => m.Def?.Family == ModFamilies.MaximumQuality);
-        Assert.Equal(2, final.AffixCount);
+        Assert.Equal("+4 to Level of all Melee Skills", final.EffectiveText(Melee(final)));
+        Assert.True(final.Affixes.Single(m => m.Def?.Family == ModFamilies.MaximumQuality).Fractured);
+        Assert.Equal(3, final.AffixCount);
     }
 
     [DataFact]
-    public void Planner_raises_maximum_quality_with_breach_applies_attack_catalysts_and_removes_the_breach_mod()
+    public void Planner_raises_maximum_quality_with_breach_and_applies_attack_catalysts()
     {
         var (_, plan) = PlanPlusFour(withDeadSuffix: true);
 

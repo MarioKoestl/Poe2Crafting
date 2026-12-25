@@ -6,7 +6,7 @@
   "modPages": [
    "Wands"
   ],
-  "baseCount": 16
+  "baseCount": 17
  },
  {
   "name": "Staff",
@@ -15,7 +15,7 @@
   "modPages": [
    "Staves"
   ],
-  "baseCount": 17
+  "baseCount": 18
  },
  {
   "name": "Quarterstaff",
@@ -24,7 +24,7 @@
   "modPages": [
    "Quarterstaves"
   ],
-  "baseCount": 29
+  "baseCount": 37
  },
  {
   "name": "Sceptre",
@@ -33,7 +33,7 @@
   "modPages": [
    "Sceptres"
   ],
-  "baseCount": 16
+  "baseCount": 13
  },
  {
   "name": "Focus",
@@ -51,7 +51,7 @@
   "modPages": [
    "Bows"
   ],
-  "baseCount": 34
+  "baseCount": 36
  },
  {
   "name": "Crossbow",
@@ -60,7 +60,7 @@
   "modPages": [
    "Crossbows"
   ],
-  "baseCount": 34
+  "baseCount": 38
  },
  {
   "name": "Quiver",
@@ -78,7 +78,7 @@
   "modPages": [
    "Spears"
   ],
-  "baseCount": 36
+  "baseCount": 37
  },
  {
   "name": "Flail",
@@ -105,7 +105,7 @@
   "modPages": [
    "Daggers"
   ],
-  "baseCount": 14
+  "baseCount": 24
  },
  {
   "name": "One Hand Sword",
@@ -114,7 +114,7 @@
   "modPages": [
    "One_Hand_Swords"
   ],
-  "baseCount": 15
+  "baseCount": 26
  },
  {
   "name": "Two Hand Sword",
@@ -123,7 +123,7 @@
   "modPages": [
    "Two_Hand_Swords"
   ],
-  "baseCount": 15
+  "baseCount": 33
  },
  {
   "name": "One Hand Axe",
@@ -168,7 +168,7 @@
   "modPages": [
    "Traps"
   ],
-  "baseCount": 13
+  "baseCount": 22
  },
  {
   "name": "Talisman",
@@ -180,15 +180,31 @@
   "baseCount": 31
  },
  {
-  "name": "Shield",
+  "name": "Tower Shield",
   "slot": "Offhand",
   "group": "Armour",
   "modPages": [
-   "Shields_str",
-   "Shields_str_dex",
-   "Shields_str_int"
+   "Tower_Shields_str"
   ],
-  "baseCount": 144
+  "baseCount": 57
+ },
+ {
+  "name": "Targe",
+  "slot": "Offhand",
+  "group": "Armour",
+  "modPages": [
+   "Targes_str_dex"
+  ],
+  "baseCount": 43
+ },
+ {
+  "name": "Crest Shield",
+  "slot": "Offhand",
+  "group": "Armour",
+  "modPages": [
+   "Tower_Shields_str_int"
+  ],
+  "baseCount": 45
  },
  {
   "name": "Buckler",
@@ -212,7 +228,7 @@
    "Body_Armours_str_dex_int",
    "Body_Armours_str_int"
   ],
-  "baseCount": 347
+  "baseCount": 350
  },
  {
   "name": "Helmet",
@@ -226,7 +242,7 @@
    "Helmets_str_dex",
    "Helmets_str_int"
   ],
-  "baseCount": 257
+  "baseCount": 258
  },
  {
   "name": "Gloves",
@@ -240,7 +256,7 @@
    "Gloves_str_dex",
    "Gloves_str_int"
   ],
-  "baseCount": 201
+  "baseCount": 203
  },
  {
   "name": "Boots",
@@ -263,7 +279,7 @@
   "modPages": [
    "Amulets"
   ],
-  "baseCount": 23
+  "baseCount": 24
  },
  {
   "name": "Ring",
@@ -281,7 +297,7 @@
   "modPages": [
    "Belts"
   ],
-  "baseCount": 17
+  "baseCount": 18
  },
  {
   "name": "Life Flask",
@@ -299,7 +315,7 @@
   "modPages": [
    "Mana_Flasks"
   ],
-  "baseCount": 9
+  "baseCount": 10
  },
  {
   "name": "Charm",

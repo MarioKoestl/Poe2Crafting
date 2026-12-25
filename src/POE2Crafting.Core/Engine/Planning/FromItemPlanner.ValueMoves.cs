@@ -82,7 +82,7 @@ internal sealed partial class FromItemPlanner
 
     /// <summary>
     /// The value targets need more catalyst quality than the maximum: an essence adding "+% to Maximum Quality" (Essence of the Breach) on an
-    /// unwanted mod's place. The added mod is temporary — the quality stays when it is whittled off later (level 1 = lowest level).
+    /// unwanted mod's place. The added mod is fractured: it stays and keeps its slot (<see cref="ItemGoal"/> doesn't ask to remove it).
     /// </summary>
     private IEnumerable<Move> MaximumQualityMoves(Item item, ItemGoal goal, TargetItemSpec target, Tools tools)
     {
@@ -94,9 +94,10 @@ internal sealed partial class FromItemPlanner
             if (preview.Additions.FirstOrDefault(a => a.Mod.Family == ModFamilies.MaximumQuality) is not { } added) continue;
             var choice = new ManualChoice { AddModIds = { added.Mod.Id } };
             if (EssenceRemoval(item, action, preview, goal, choice) is not { } removal || _engine.MaxQuality(removal.Next) < needed) continue;
+            var fractured = removal.Next.Affixes.Any(m => m.Def?.Family == ModFamilies.MaximumQuality && m.Fractured);
             yield return new Move(action, added.Probability * removal.Ok, removal.Brick, removal.Next,
-                $"{added.Mod.Text} (temporary) so catalyst quality can reach {needed}%",
-                Note: $"The targets need {needed}% quality. The \"{added.Mod.Text}\" modifier has level {added.Mod.Level} — Omen of Whittling + Chaos Orb removes it again once the quality is applied (assumption: the quality stays).");
+                $"{added.Mod.Text}{(fractured ? " (fractured, it stays)" : "")} so catalyst quality can reach {needed}%",
+                Note: $"The targets need {needed}% quality." + (fractured ? $" The \"{added.Mod.Text}\" modifier is fractured: it keeps its {added.Mod.AffixType.Lower()} slot for good." : ""));
         }
     }
 

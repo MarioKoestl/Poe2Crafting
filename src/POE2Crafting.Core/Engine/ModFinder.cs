@@ -177,7 +177,8 @@ public sealed partial class ModFinder
     /// </summary>
     private static IReadOnlyList<string> CompetingCategories(string category) => category switch
     {
-        _ when !ModCategories.IsRolled(category) => Array.Empty<string>(),
+        // a bloodline modifier competes only within its Bloodvial's pool (a mod tag), not the whole category: no chance to show
+        _ when !ModCategories.IsRolled(category) || category == ModCategories.Bloodmark => Array.Empty<string>(),
         ModCategories.Otherworldly => new[] { ModCategories.Desecrated, ModCategories.Otherworldly },
         _ when ModCategories.RuneUnlocked.Contains(category) => new[] { ModCategories.Normal, category },
         _ => new[] { category },

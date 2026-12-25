@@ -1,8 +1,9 @@
-@* Divine Orb / Flux: the modifiers whose values are rolled anew — pick a value inside each tier range, then apply them all. *@
+@* Divine Orb / Flux: the modifiers whose values are rolled anew — pick a value inside each range (the tier range, or the range of the
+   action: Omen of Sanctification), then apply them all (Divine) or the one modifier that changes (Flux, PickOne). *@
 
 <div class="distribution-section">
     <h4>Rolled values</h4>
-    <p class="hint">Set the value each modifier rolls (inside its tier range), then apply.</p>
+    <p class="hint">@(PickOne ? "One of these modifiers changes: set its new value (inside its range) and apply it." : "Set the value each modifier gets (inside its range), then apply.")</p>
     <div class="reroll-list">
         @foreach (var reroll in Rerolls)
         {
@@ -11,16 +12,25 @@
                 <span class="add-type @AffixUi.TypeCss(affix)">@AffixUi.Letter(affix)</span>
                 <span class="add-stat">@reroll.Mod.Text</span>
                 <ModLevel Mod="reroll.Mod" />
-                <ModValueInputs Mod="reroll.Mod" Values="_values[reroll.Index]" />
+                <ModValueInputs Mod="reroll.Mod" Ranges="reroll.Ranges" Values="_values[reroll.Index]" />
+                @if (PickOne)
+                {
+                    <button class="btn btn-xs btn-primary" @onclick="() => ApplyOne(reroll.Index)">Apply</button>
+                }
             </div>
         }
     </div>
-    <button class="btn btn-sm btn-primary" @onclick="Apply">Apply these values</button>
+    @if (!PickOne)
+    {
+        <button class="btn btn-sm btn-primary" @onclick="Apply">Apply these values</button>
+    }
 </div>
 
 @code {
     [Parameter, EditorRequired] public Item Item { get; set; } = null!;
     [Parameter, EditorRequired] public IReadOnlyList<ValueReroll> Rerolls { get; set; } = Array.Empty<ValueReroll>();
+    /// <summary>Only one of the modifiers changes: each row applies alone.</summary>
+    [Parameter] public bool PickOne { get; set; }
     /// <summary>Apply the action with these values per modifier index.</summary>
     [Parameter] public EventCallback<Dictionary<int, List<double>>> OnApply { get; set; }
 
@@ -34,14 +44,16 @@
         if (ReferenceEquals(Item, _valuesFor) && Rerolls.SequenceEqual(_rerollsFor)) return;
         _valuesFor = Item;
         _rerollsFor = Rerolls;
-        _values = Rerolls.ToDictionary(r => r.Index, r => StartValues(Item.Mods[r.Index], r.Mod));
+        _values = Rerolls.ToDictionary(r => r.Index, r => StartValues(Item.Mods[r.Index], r.Ranges));
     }
 
     private Task Apply() => OnApply.InvokeAsync(_values.ToDictionary(e => e.Key, e => e.Value.ToList()));
 
+    private Task ApplyOne(int index) => OnApply.InvokeAsync(new Dictionary<int, List<double>> { [index] = _values[index].ToList() });
+
     /// <summary>Input start values: the mod's current values where they fit the new ranges (a Flux may change them), otherwise the middle.</summary>
-    private static List<double> StartValues(ItemMod current, ModDef mod) =>
-        mod.Ranges.Select((range, r) =>
+    private static List<double> StartValues(ItemMod current, IReadOnlyList<double[]> ranges) =>
+        ranges.Select((range, r) =>
         {
             var (lo, hi) = ModText.Bounds(range);
             return r < current.Values.Count && current.Values[r] >= lo && current.Values[r] <= hi ? current.Values[r] : ModText.MidValue(range);

@@ -84,6 +84,12 @@ public static class ModText
     /// </summary>
     public static string StatSignature(string text) => StripNumbers(text).ToLowerInvariant();
 
+    /// <summary>
+    /// A modifier text reduced to its letters and digits: equal for the same line written with different spacing, dashes or line breaks
+    /// ("+(80 – 89) to maximum Mana" on an essence, "+(80-89) to maximum Mana" in the modifier data).
+    /// </summary>
+    public static string Compact(string text) => string.Concat(text.Where(char.IsLetterOrDigit)).ToLowerInvariant();
+
     // ------------------------------------------------------------------ ranges and rolls
 
     public static bool IsIntegerRange(double min, double max) => min == Math.Floor(min) && max == Math.Floor(max);
@@ -94,6 +100,16 @@ public static class ModText
     /// <summary>A value rounded like rolls of the range: integer ranges give integers (away from zero), fractional ranges two decimals.</summary>
     private static double RoundForRange(double v, double[] range) =>
         IsIntegerRange(range[0], range[1]) ? Math.Round(v, MidpointRounding.AwayFromZero) : Math.Round(v, 2);
+
+    /// <summary>
+    /// A value multiplied by <paramref name="factor"/> and rounded UP like rolls of the range (Omen of Sanctification): integer ranges to
+    /// whole numbers, fractional ranges to two decimals.
+    /// </summary>
+    public static double ScaleUp(double value, double factor, double[] range)
+    {
+        double unit = IsIntegerRange(range[0], range[1]) ? 1 : 100;
+        return Math.Ceiling(Math.Round(value * factor * unit, 6)) / unit; // the inner rounding drops floating point noise (50 × 1.22 = 61.00000000000001)
+    }
 
     /// <summary>Middle of a range, rounded like its rolls.</summary>
     public static double MidValue(double[] range) => RoundForRange((range[0] + range[1]) / 2, range);

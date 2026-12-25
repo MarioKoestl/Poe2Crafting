@@ -23,6 +23,8 @@ public sealed class BaseItem
     public Dictionary<string, double>? Weapon { get; init; }
     public BaseFlaskStats? Flask { get; init; }
     public BaseFlaskStats? Charm { get; init; }
+    /// <summary>Names the base had before a game update renamed it ("Sword Spear" → Bladed Spear); items saved with them still find it.</summary>
+    public List<string> FormerNames { get; init; } = new();
 
     /// <summary>Runeforged variant of a base (league bases with Ward).</summary>
     public bool IsRuneforged => Tags.Contains("runeforged");

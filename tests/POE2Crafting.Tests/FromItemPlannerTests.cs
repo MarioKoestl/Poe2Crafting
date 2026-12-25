@@ -66,22 +66,56 @@ public class FromItemPlannerTests
         Assert.DoesNotContain(plan.Strategies, s => s.Name.EndsWith("cheapest"));
     }
 
-    [DataFact]
-    public void Fracture_target_uses_a_desecrated_placeholder_for_one_in_three()
+    /// <summary>A rare amulet with two prefixes and the suffix <paramref name="suffix"/> picks; the target wants that suffix fractured (better tiers count).</summary>
+    private static (TargetMod Wanted, PlanResult Plan) PlanFracturedSuffix(Func<Item, ModDef> suffix, int itemLevel = Item.DefaultItemLevel)
     {
-        // 3 wanted mods, the suffix should end up fractured: a Fracturing Orb needs 4 mods — a desecrated placeholder can't be fractured (1/3), a normal one could (1/4)
-        var item = TestData.NewItem(TestBases.Amulet, Rarity.Rare).WithAffixes(2, 1);
+        var item = TestData.NewItem(TestBases.Amulet, Rarity.Rare, itemLevel).WithAffixes(2, 0);
+        item.AddMod(suffix(item));
         var spec = TestData.Spec(Rarity.Rare, Defs(item));
-        var wanted = spec.TargetMods.First(t => t.AffixType == AffixType.Suffix);
+        var wanted = spec.TargetMods.Single(t => t.AffixType == AffixType.Suffix);
         wanted.Fractured = true;
+        return (wanted, TestData.Plan(item, spec));
+    }
 
-        var plan = TestData.Plan(item, spec);
+    private static (TargetMod Wanted, PlanResult Plan) PlanFracturedSkills(string skills) =>
+        PlanFracturedSuffix(item => TestData.Pool!.AllForBase(item, AffixType.Suffix).Single(m => m.Text == skills));
 
+    [DataFact]
+    public void Fracture_target_with_a_better_tier_in_reach_uses_an_upgrading_forgemark()
+    {
+        // an Upgrading Forgemark works up to item level 35: a suffix with a higher tier within that
+        var (wanted, plan) = PlanFracturedSuffix(item => TestData.Pool!.AllForBase(item, AffixType.Suffix)
+            .Where(m => m.Level <= item.ItemLevel && TestData.Engine!.UpgradedTier(item, m) != null).MinBy(m => m.Level)!, itemLevel: 35);
+
+        Assert.True(plan.Strategies.Count > 0, string.Join(" / ", plan.Problems));
         var best = plan.Strategies[0];
-        Assert.Contains("placeholder", best.Steps[0].Description);
+        Assert.Equal(new[] { "Sanguar Oil", "Reforging Bench" }, best.Steps.Select(s => s.CurrencyName));
+        Assert.Equal(1.0, best.OverallProbability, 6);
+        var final = best.Steps[^1].Result!;
+        Assert.Contains(final.Affixes, m => m.Fractured && m.Def != null && wanted.Matches(m.Def) && m.Def.Level > wanted.ResolvedMod!.Level);
+        Assert.Equal(3, final.AffixCount);
+    }
+
+    [DataFact]
+    public void Above_item_level_35_the_planner_fractures_with_the_orb_instead_of_upgrading()
+    {
+        var (_, plan) = PlanFracturedSkills("+2 to Level of all Melee Skills");
+
+        Assert.True(plan.Strategies.Count > 0, string.Join(" / ", plan.Problems));
+        Assert.All(plan.Strategies, s => Assert.DoesNotContain(s.Steps, step => step.CurrencyName == "Sanguar Oil"));
+        Assert.Contains(plan.Strategies[0].Steps, s => s.CurrencyName == "Fracturing Orb");
+    }
+
+    [DataFact]
+    public void Fracture_target_on_three_mods_adds_a_fourth_fracturable_mod_for_the_fracturing_orb()
+    {
+        // the top tier can't be upgraded; a Fracturing Orb needs 4 fracturable mods and hits the wanted one with 1/4
+        var (wanted, plan) = PlanFracturedSkills("+3 to Level of all Melee Skills");
+
+        Assert.True(plan.Strategies.Count > 0, string.Join(" / ", plan.Problems));
+        var best = plan.Strategies[0];
         var fracture = best.Steps.Single(s => s.CurrencyName == "Fracturing Orb");
-        Assert.Equal(1.0 / 3, fracture.SuccessProbability, 6);
-        Assert.True(best.OverallProbability > 0.25);
+        Assert.Equal(0.25, fracture.SuccessProbability, 6);
         var final = best.Steps[^1].Result!;
         Assert.Contains(final.Affixes, m => m.Fractured && m.Def?.Id == wanted.ResolvedMod!.Id);
         Assert.Equal(3, final.AffixCount);
@@ -115,13 +149,14 @@ public class FromItemPlannerTests
     [DataFact]
     public void Perfect_essence_with_crystallisation_omen_replaces_the_unwanted_suffix()
     {
-        // a perfect essence removes a random mod first; Omen of Dextral Crystallisation makes it the unwanted suffix
+        // a perfect essence removes a mod of the type it adds (wand: mana cost efficiency is a suffix), so the unwanted suffix goes
         var current = TestData.NewItem(TestBases.Wand, Rarity.Rare).WithAffixes(1, 1);
-        var essence = TestData.Currency("Perfect Essence of Sorcery").Essence!;
+        var essence = TestData.Currency("Perfect Essence of Alacrity").Essence!;
         var crafted = Assert.Single(TestData.Data!.EssenceModsFor(essence, current.Base, current.ItemClass));
+        Assert.Equal(AffixType.Suffix, crafted.AffixType);
 
         var plan = Plan(current, Rarity.Rare, Defs(current).Where(m => m.AffixType == AffixType.Prefix).Append(crafted));
-        Assert.Contains(plan.Strategies, s => s.Steps.Count == 1 && s.Steps[0].CurrencyName.Contains("Perfect Essence of Sorcery") && s.Steps[0].SuccessProbability == 1.0);
+        Assert.Contains(plan.Strategies, s => s.Steps.Count == 1 && s.Steps[0].CurrencyName.Contains("Perfect Essence of Alacrity") && s.Steps[0].SuccessProbability == 1.0);
     }
 
     [DataFact]
@@ -285,7 +320,7 @@ public class FromItemPlannerTests
     }
 
     [DataFact]
-    public void Quality_target_above_the_maximum_uses_essence_of_the_breach_and_removes_its_modifier_again()
+    public void Quality_target_above_the_maximum_uses_essence_of_the_breach_whose_fractured_modifier_stays()
     {
         // rare amulet: +3 spell skills and a junk suffix; target: the skills with 34% caster quality (maximum without Breach: 20%)
         var current = TestData.NewItem(TestBases.Amulet, Rarity.Rare, itemLevel: 82);
@@ -303,7 +338,7 @@ public class FromItemPlannerTests
         var final = steps.Last().Result!;
         Assert.True(final.Quality >= 34);
         Assert.Equal("Caster", final.QualityType);
-        Assert.DoesNotContain(final.Affixes, m => m.Def?.Family == ModFamilies.MaximumQuality);
+        Assert.True(final.Affixes.Single(m => m.Def?.Family == ModFamilies.MaximumQuality).Fractured);
     }
 
     [DataFact]

@@ -165,10 +165,18 @@ public sealed class MarketDataService(IHttpClientFactory httpClients, MarketSett
 
     private async Task SaveHour(long hour, List<HourlyMarket> markets, CancellationToken ct)
     {
-        Directory.CreateDirectory(cacheFolder);
-        var temp = CachePath(hour) + ".tmp";
-        await File.WriteAllTextAsync(temp, JsonSerializer.Serialize(markets), ct);
-        File.Move(temp, CachePath(hour), overwrite: true);
+        try
+        {
+            Directory.CreateDirectory(cacheFolder);
+            var temp = CachePath(hour) + ".tmp";
+            await File.WriteAllTextAsync(temp, JsonSerializer.Serialize(markets), ct);
+            File.Move(temp, CachePath(hour), overwrite: true);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // the hour stays in memory, only a restart downloads it again (e.g. the service and dotnet run write the same file)
+            logger.LogWarning(ex, "Could not cache market hour {Hour}", hour);
+        }
     }
 
     private void TryDelete(string file)

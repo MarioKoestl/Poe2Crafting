@@ -50,15 +50,18 @@ public class DesecrationTests
     }
 
     [DataFact]
-    public void Full_item_loses_a_mod_and_the_unrevealed_mod_takes_its_affix_type()
+    public void A_bone_needs_a_free_slot_for_the_desecrated_modifier()
     {
-        for (int seed = 0; seed < 10; seed++)
-        {
-            var result = Desecrate(TestData.NewItem(TestBases.Wand, Rarity.Rare).WithAffixes(3, 3), seed: seed);
-            Assert.Equal(3, result.Item.PrefixCount);
-            Assert.Equal(3, result.Item.SuffixCount);
-            Assert.Single(result.Item.UnrevealedMods);
-        }
+        var full = TestData.Engine!.Check(TestData.NewItem(TestBases.Wand, Rarity.Rare).WithAffixes(3, 3), TestData.Action("Preserved Jawbone"));
+        Assert.False(full.Ok);
+        Assert.Contains("no free modifier slot", full.Reason);
+
+        // a free prefix slot does not help a bone that is restricted to suffixes
+        var suffixesFull = TestData.NewItem(TestBases.Wand, Rarity.Rare).WithAffixes(2, 3);
+        Assert.True(TestData.Engine.Check(suffixesFull, TestData.Action("Preserved Jawbone")).Ok);
+        var restricted = TestData.Engine.Check(suffixesFull, TestData.Action("Preserved Jawbone", "Omen of Dextral Necromancy"));
+        Assert.False(restricted.Ok);
+        Assert.Contains("no free suffix slot", restricted.Reason);
     }
 
     [DataFact]
@@ -254,11 +257,5 @@ Desecrated Suffix
         Assert.All(kurgal.Additions.Concat(kurgal.OtherAdditions), c => Assert.Equal(AffixType.Suffix, c.Mod.AffixType));
         Assert.All(kurgal.OtherAdditions, c => Assert.Equal(ModCategories.Normal, c.Mod.Category));
         Assert.NotEmpty(kurgal.OtherAdditions);
-
-        // full item: prefix or suffix (the removed mod's slot)
-        var full = TestData.NewItem(TestBases.Amulet, Rarity.Rare).WithAffixes(3, 3);
-        var fullPreview = TestData.Engine.Preview(full, TestData.Action("Preserved Collarbone", "Omen of the Blackblooded"));
-        Assert.Contains(fullPreview.Additions, c => c.Mod.AffixType == AffixType.Prefix);
-        Assert.Contains(fullPreview.Additions, c => c.Mod.AffixType == AffixType.Suffix);
     }
 }

@@ -133,6 +133,17 @@ public class ModFinderTests
     }
 
     [DataFact]
+    public void An_essence_is_listed_with_the_item_classes_its_text_names()
+    {
+        // "+(100-119) to maximum Life" belongs to two essences: the normal Essence of the Body on helmets, the Greater one on gloves and amulets
+        var sources = Finder.Search("to maximum Life").Sources;
+        List<string> ClassesOf(string essence) => sources.Single(s => s.Name == essence).Effects.SelectMany(e => e.Classes).Distinct().ToList();
+        Assert.Superset(new HashSet<string> { "Helmet", "Gloves", "Amulet" }, ClassesOf("Greater Essence of the Body").ToHashSet());
+        Assert.DoesNotContain("Ring", ClassesOf("Greater Essence of the Body"));
+        Assert.Contains("Ring", ClassesOf("Essence of the Body"));
+    }
+
+    [DataFact]
     public void An_empty_search_lists_every_modifier_but_builds_no_overview()
     {
         var result = Finder.Search(" ");

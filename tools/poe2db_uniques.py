@@ -2,7 +2,7 @@
 """Build data/uniques.json (unique items with their own modifiers) from the poe2db export.
 
 Usage: poe2db_uniques.py [repo_root]   (default: the repository containing this script)
-Reads research/poe2db/poe2db_export_v2.json -> raw["Unique_item"], the rendered poe2db list of every unique item.
+Reads the newest research/poe2db/poe2db_export_v<N>.json (tools/poe2db_export.py) -> raw["Unique_item"], the rendered poe2db list of every unique item.
 A unique grants its own modifiers, so they are not in mods.json (the craftable pool) and are kept per unique here.
 Output: [ { "id": "Crown_of_the_Pale_King", "name": "Crown of the Pale King", "baseType": "Cultist Crown",
             "icon": "...", "requirements": {"level": 16, "str": 15, "int": 15},
@@ -45,7 +45,9 @@ def requirements_of(fragment):
 
 def main():
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-    export = json.loads((root / "research" / "poe2db" / "poe2db_export_v2.json").read_text(encoding="utf-8"))
+    exports = sorted((root / "research" / "poe2db").glob("poe2db_export_v*.json"), key=lambda p: int(re.sub(r"\D", "", p.stem.rsplit("_v", 1)[1]) or 0))
+    print(f"reading {exports[-1].name}")
+    export = json.loads(exports[-1].read_text(encoding="utf-8"))
     page = export["raw"]["Unique_item"]
 
     uniques, seen = [], set()
@@ -84,7 +86,9 @@ def main():
 
     uniques.sort(key=lambda u: u["name"])
     out = root / "data" / "uniques.json"
-    out.write_text(json.dumps(uniques, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    tmp = out.with_suffix(".tmp")
+    tmp.write_text(json.dumps(uniques, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    tmp.replace(out)
     print(f"{len(uniques)} uniques -> {out}")
     print(f"{sum(len(u['mods']) for u in uniques)} modifiers, {sum(len(u['implicits']) for u in uniques)} implicits")
 

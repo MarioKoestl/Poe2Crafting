@@ -4,23 +4,23 @@ using POE2Crafting.Core.Items;
 namespace POE2Crafting.Core.Engine.Operations;
 
 /// <summary>
-/// Fracturing Orb: lock one random mod on a rare with at least 4 mods; an item can only hold one fractured modifier.
-/// Desecrated mods (revealed or not) count towards the 4 mods but cannot be fractured, so they raise the chance for the others.
+/// Fracturing Orb: lock one random mod on a rare with at least 4 Fracturable modifiers; an item can only hold one fractured modifier.
+/// Desecrated mods (revealed or not) cannot be fractured and do not count towards the 4 ("at least 4 Fracturable modifiers").
 /// </summary>
 internal sealed class FractureOperation : CraftOperation
 {
     public FractureOperation(CraftingEngine engine) : base(engine, CurrencyOps.Fracture) { }
 
     private static List<RemovalCandidate> Fracturable(Item item) =>
-        RemovalCandidate.UniformOf(item, m => m.IsAffix && !m.Fractured && m.Kind != ModKind.Desecrated);
+        RemovalCandidate.UniformOf(item, m => m.IsAffix && !m.Fractured && m.Kind != ModKind.Desecrated && !m.IsMarkPlaceholder);
 
     public override Applicability? Check(CraftContext ctx)
     {
         int minMods = ctx.Currency.MinMods ?? Assumptions.FractureMinMods;
-        if (ctx.Item.AffixCount < minMods) return Applicability.No($"Fracturing Orb needs at least {minMods} prefixes/suffixes (has {ctx.Item.AffixCount}; implicits don't count).");
         if (ctx.Item.Affixes.Any(m => m.Fractured)) return Applicability.No("The item already has a fractured modifier (only one per item).");
-        if (Fracturable(ctx.Item).Count == 0) return Applicability.No("No modifier can be fractured (desecrated modifiers cannot be fractured).");
-        if (ctx.Item.HasDesecratedMod) ctx.Notes.Add("Desecrated modifiers cannot be fractured: the fracture lands on one of the other modifiers.");
+        int fracturable = Fracturable(ctx.Item).Count;
+        if (fracturable < minMods)
+            return Applicability.No($"Fracturing Orb needs at least {minMods} fracturable modifiers (has {fracturable}; desecrated modifiers and implicits don't count).");
         return null;
     }
 

@@ -33,6 +33,11 @@
        "Minimum modifier level",
        "the currency",
        "tiers below it are skipped"
+      ],
+      [
+       "Maximum item level",
+       "the currency",
+       "a few currencies only work on items up to a certain item level: Forgemarks and Gnawed bones 64, Upgrading Forgemarks 35"
       ]
      ],
      "caption": "No currency raises an item's level, so a target tier above the item level is out of reach for good."
@@ -300,15 +305,28 @@
     }
    },
    {
+    "heading": "Which item classes an essence works on",
+    "text": [
+     "Every essence and alloy names the item classes it works on in its own text, and each named class gets its own line. On any other class the essence does nothing and the simulator hides it."
+    ],
+    "bullets": [
+     "Perfect essences are narrow: [[Perfect Essence of the Mind]] names only rings, [[Perfect Essence of the Body]] only body armour. A ring therefore takes exactly one Perfect essence.",
+     "The essences without a grade in their name - [[Essence of Hysteria]], [[Essence of Delirium]], [[Essence of Horror]], [[Essence of Insanity]], [[Essence of the Abyss]], [[Essence of the Breach]] - are the corrupted ones. They work on Rare items like Perfect essences.",
+     "\"Jewellery\" in an essence text means rings and amulets; a belt is always named separately.",
+     "The same grade can give different lines: [[Greater Essence of the Mind]] adds \"+(90-104) to maximum Mana\" on rings and amulets, but \"+(80-89) to maximum Mana\" on belts, boots, gloves and helmets."
+    ]
+   },
+   {
     "heading": "Which modifier is removed",
     "text": [
      "The removed modifier always has the same affix type as the modifier the essence adds. [[Essence of the Breach]] grants a prefix, so it always eats a prefix - even when prefix slots are free.",
      "If the item has no removable modifier of that type, the essence cannot be used at all. The game refuses it with \"Item does not have the correct base Type\"."
     ],
     "bullets": [
-     "A Crystallisation omen for the opposite side makes the essence unusable, because it would demand a removal of the wrong type.",
+     "Crystallisation omens work with alloys, perfect and corrupted essences. One for the opposite side makes the essence unusable, because it would demand a removal of the wrong type.",
      "Plan a blocker on the side of the guaranteed modifier, not on the side of your fracture.",
-     "A fractured modifier can never be the one removed, which is how you protect what you want to keep."
+     "A fractured modifier can never be the one removed, which is how you protect what you want to keep.",
+     "[[Essence of the Breach]] adds its modifier fractured: it stays on the item and closes it to the Fracturing Orb and to Forgemarks."
     ]
    },
    {
@@ -323,7 +341,8 @@
   ],
   "assumptions": [
    "When a modifier of the same family is present, that one is assumed to be the modifier that gets replaced.",
-   "A guaranteed modifier whose level is above the item level is applied anyway; whether the game blocks that is not known."
+   "A guaranteed modifier whose level is above the item level is applied anyway; whether the game blocks that is not known.",
+   "Essence of the Breach also works on an item that already has a fractured modifier."
   ],
   "related": [
    "prefixes-suffixes-and-slots",
@@ -390,7 +409,7 @@
    {
     "heading": "The maximum",
     "text": [
-     "Normal maximum quality is 20%. [[Essence of the Breach]] adds \"+20% to Maximum Quality\", which lifts the ceiling to 40% - long enough to apply the catalysts, after which the Breach modifier can be removed again while the quality stays."
+     "Normal maximum quality is 20%. [[Essence of the Breach]] adds \"+20% to Maximum Quality\" as a fractured modifier, which lifts the ceiling to 40% for good - it cannot be removed and keeps its prefix slot."
     ]
    },
    {
@@ -419,7 +438,10 @@
    "sinistral",
    "dextral",
    "whittling",
-   "crystallisation"
+   "crystallisation",
+   "sanctification",
+   "sanctified",
+   "divine"
   ],
   "sections": [
    {
@@ -431,7 +453,8 @@
      "The same omen twice.",
      "A prefix restriction together with a suffix restriction.",
      "Two boss omens.",
-     "Putrefaction together with a side restriction."
+     "Putrefaction together with a side restriction.",
+     "Omen of the Blessed together with Omen of Sanctification."
     ]
    },
    {
@@ -466,15 +489,44 @@
     }
    },
    {
+    "heading": "Omen of Sanctification",
+    "text": [
+     "With [[Omen of Sanctification]] active, a [[Divine Orb]] on a rare item rerolls nothing. It sanctifies the item instead."
+    ],
+    "bullets": [
+     "Every explicit modifier value is multiplied by a random factor between 78% and 122%. Each modifier gets its own factor, and the result is rounded up.",
+     "The values can end up above or below the range of the modifier's tier.",
+     "A sanctified item is finished: no currency, bone, mark or instilling works on it afterwards. Sanctify last.",
+     "It needs a rare item that is not corrupted.",
+     "The preview shows the possible range of every value and lets you choose the result."
+    ]
+   },
+   {
     "heading": "Omens that no longer drop",
     "text": [
      "A few omens still exist in the data but are not obtainable in the current patch. They are hidden from the omen choices and from the planner; projects and guides that already use them still load."
     ]
+   },
+   {
+    "heading": "Waystone omens",
+    "text": [
+     "[[Omen of Chaotic Rarity]], [[Omen of Chaotic Quantity]], [[Omen of Chaotic Monsters]] and [[Omen of Chaotic Effectiveness]] change what a Chaos Orb does on a waystone. Waystones are not part of the simulator, so these omens are not offered for crafting; their prices still show on the market page."
+    ]
    }
+  ],
+  "verified": [
+   "Sanctifying multiplies the values of each modifier by a random 78% to 122%.",
+   "Most ways of crafting and modifying no longer work on a sanctified item."
   ],
   "assumptions": [
    "How strongly Catalysing Exaltation raises the weight of matching modifiers, and that it consumes the quality.",
-   "Which omen combinations the game rejects."
+   "Which omen combinations the game rejects.",
+   "Nothing at all works on a sanctified item - not even runes, the Mirror of Kalandra or Hinekora's Lock.",
+   "Sanctifying also multiplies fractured modifiers; fixed values without a range stay as they are.",
+   "The factor is rolled in steps of 1% and the result is rounded up."
+  ],
+  "open": [
+   "Which few methods still work on a sanctified item."
   ],
   "related": [
    "essences-and-alloys",
@@ -485,7 +537,7 @@
   "id": "flux",
   "title": "Flux: changing an element",
   "category": "Currencies",
-  "summary": "A flux turns the single-element resistance modifiers of the other elements into its own element. It touches the explicit modifiers only, and it rolls the value anew.",
+  "summary": "A flux turns one random single-element resistance modifier of another element into its own element. It touches the explicit modifiers only, and it rolls the value anew.",
   "tags": [
    "flux",
    "resistance",
@@ -521,7 +573,7 @@
        "Chaos Resistance"
       ]
      ],
-     "caption": "The source is every single-element resistance modifier of the other elements; a modifier that is already the flux's element stays."
+     "caption": "The flux picks one of the single-element resistance modifiers of the other elements at random; a modifier that already has the flux's element stays."
     }
    },
    {
@@ -535,13 +587,14 @@
     "bullets": [
      "The new modifier is the tier of the target resistance with the highest modifier level that is not above the source modifier's level.",
      "The value is rolled anew inside the new tier's range, so a flux is also a value reroll: 41% Lightning can come back as 45% Cold.",
-     "The simulator lets you pick the new values, the same way a Divine Orb does."
+     "The simulator lets you pick which modifier changes and its new values, the same way a Divine Orb does."
     ]
    }
   ],
   "verified": [
    "A flux changes the explicit modifiers only; implicit lines stay untouched. This holds for all four fluxes.",
-   "The value is rolled anew in the new tier instead of keeping its position in the range."
+   "The value is rolled anew in the new tier instead of keeping its position in the range.",
+   "A flux transforms one random modifier, not every matching one."
   ],
   "related": [
    "modifier-weights",
@@ -566,9 +619,9 @@
     "heading": "Using a bone",
     "bullets": [
      "A bone always produces an unrevealed desecrated modifier - it cannot fail.",
-     "If the modifier slots are full, a random modifier is removed and the unrevealed one takes its place.",
+     "A bone needs a free prefix or suffix slot: an item with full modifiers cannot be desecrated. With [[Omen of Sinistral Necromancy]] or [[Omen of Dextral Necromancy]] the free slot has to be of that type.",
      "Bones do not work on a sanctified item, and not on an item that already carries a desecrated modifier - except the Mark of the Abyssal Lord, which gets replaced.",
-     "A desecrated modifier can never be fractured. That is what makes it useful as a placeholder when you want to fracture at one in three instead of one in four."
+     "A desecrated modifier can never be fractured, and it does not count towards the four fracturable modifiers a [[Fracturing Orb]] needs."
     ]
    },
    {
@@ -583,12 +636,13 @@
    }
   ],
   "verified": [
+   "A bone does not work on an item whose modifier slots are full.",
    "A boss omen guarantees only the exclusive option(s) as that Lich's modifiers; the other options still come from the normal pool."
   ],
   "assumptions": [
    "How many of the three options are regular modifiers.",
    "That an unrevealed modifier counts as level 1 for Omen of Whittling - widely reported, never officially confirmed.",
-   "That the unrevealed modifier takes the affix type of the modifier it displaced."
+   "That the unrevealed modifier which replaces a Mark of the Abyssal Lord takes the mark's affix type."
   ],
   "open": [
    "Tier levels of desecrated modifiers: the data has almost all of them at level 65."
@@ -603,26 +657,45 @@
   "id": "fracturing",
   "title": "Fracturing",
   "category": "Modifiers",
-  "summary": "A fractured modifier is locked: no currency can remove or reroll it. An item holds exactly one.",
+  "summary": "A fractured modifier is locked: no currency can remove or reroll it. The Fracturing Orb, Essence of the Breach and the Reforging Bench make one.",
   "tags": [
    "fracture",
-   "fracturing orb"
+   "fracturing orb",
+   "fracturable",
+   "forgemark"
   ],
   "sections": [
    {
-    "heading": "The rules",
+    "heading": "The Fracturing Orb",
     "bullets": [
-     "[[Fracturing Orb]] picks one random non-fractured modifier and locks it.",
-     "Only one modifier per item can be fractured.",
-     "Desecrated modifiers cannot be fractured, so they do not count as targets - four modifiers where one is desecrated means one in three, not one in four.",
-     "A fractured modifier keeps its values through [[Divine Orb]] and is never the modifier an essence removes."
+     "[[Fracturing Orb]] needs a rare with at least four fracturable modifiers and locks one of them at random.",
+     "Fracturable are the prefixes and suffixes that are not desecrated and not a Forgemark. Desecrated modifiers neither count towards the four nor get fractured, so the best chance for one wanted modifier is one in four.",
+     "It only works on an item without a fractured modifier."
+    ]
+   },
+   {
+    "heading": "Other ways to a fractured modifier",
+    "bullets": [
+     "[[Essence of the Breach]] adds its \"+20% to Maximum Quality\" fractured.",
+     "The [[Reforging Bench]] fractures every modifier it makes from a Forgemark or Bloodmark. An Upgrading Forgemark ([[Sanguar Oil]] and its siblings) turns a chosen modifier into its next tier, fractured - a certain way to fracture a modifier you picked, but only on items up to item level 35."
+    ]
+   },
+   {
+    "heading": "What a fractured modifier means",
+    "bullets": [
+     "It keeps its values through [[Divine Orb]] and is never the modifier an essence, an annulment or a Chaos Orb removes.",
+     "It closes the item to Forgemarks and Bloodmarks."
     ]
    }
   ],
   "related": [
+   "forgemarks",
    "desecration",
    "essences-and-alloys",
    "plus-four-skills-amulet"
+  ],
+  "verified": [
+   "The Fracturing Orb needs at least four fracturable modifiers; desecrated modifiers are not fracturable."
   ]
  },
  {
@@ -826,7 +899,7 @@
        "1"
       ],
       [
-       "Helmets, gloves, boots, shields, bucklers",
+       "Helmets, gloves, boots, tower shields, targes, crest shields, bucklers",
        "1"
       ],
       [
@@ -869,7 +942,7 @@
    }
   ],
   "verified": [
-   "The socket maximum of every base: one for one-handed weapons, wands, sceptres, foci, helmets, gloves, boots and shields; two for two-handed weapons, bows, crossbows, staves, talismans and body armour.",
+   "The socket maximum of every base: one for one-handed weapons, wands, sceptres, foci, helmets, gloves, boots and every shield class; two for two-handed weapons, bows, crossbows, staves, talismans and body armour.",
    "A fractured modifier is not converted by an Aldur rune; the normal ones are."
   ],
   "assumptions": [
@@ -889,13 +962,13 @@
   "id": "plus-four-skills-amulet",
   "title": "The +4 skills amulet",
   "category": "Techniques",
-  "summary": "The worked example that ties quality, essences, fracturing and whittling together: turning a fixed +3 to skill levels into +4.",
+  "summary": "The worked example that ties quality, essences and fracturing together: turning a fixed +3 to skill levels into +4.",
   "tags": [
    "technique",
    "amulet",
    "+4",
    "breach",
-   "whittling"
+   "forgemark"
   ],
   "sections": [
    {
@@ -907,18 +980,18 @@
    {
     "heading": "The route",
     "bullets": [
-     "Fracture the +3, so nothing later can take it.",
+     "Fracture the +3, so nothing later can take it: a [[Fracturing Orb]] needs four fracturable modifiers and hits the +3 one time in four. An Upgrading Forgemark is no way around it: [[Sanguar Oil]] only works up to item level 35, while +2 needs item level 41 and +3 needs 75.",
      "Put a throwaway modifier on the prefix side - [[Essence of the Breach]] grants a prefix and therefore eats a prefix.",
-     "[[Essence of the Breach]] raises the maximum quality to 40%.",
-     "Apply the matching catalysts until the value flips to +4.",
-     "The Breach modifier has level 1, so [[Omen of Whittling]] takes it off with certainty. The quality, and the +4, stay."
+     "[[Essence of the Breach]] adds \"+20% to Maximum Quality\" as a fractured prefix: the maximum quality is 40% for good.",
+     "Apply the matching catalysts until the value flips to +4."
     ]
    },
    {
     "heading": "Watch out",
     "bullets": [
      "Every unfractured prefix is a candidate when the essence removes one. Do the Breach step before you add prefixes you want to keep.",
-     "An unrevealed desecrated modifier also counts as level 1 - reveal it before whittling, or the omen takes that instead."
+     "The Breach modifier stays and keeps a prefix slot: two prefix slots are left for everything else.",
+     "After the Breach step the item has a fractured modifier, so the Fracturing Orb and Forgemarks no longer work on it. Fracture the +3 first."
     ]
    }
   ],
@@ -926,7 +999,10 @@
    "quality-and-catalysts",
    "essences-and-alloys",
    "fracturing",
-   "desecration"
+   "forgemarks"
+  ],
+  "assumptions": [
+   "Essence of the Breach still works on an item that already has a fractured modifier (the fractured +3)."
   ]
  },
  {
@@ -946,7 +1022,7 @@
     "bullets": [
      "It searches from your source item to your target item; both are items of the open project.",
      "Every chance it shows comes from the same preview the simulator uses, so the planner can never promise something the simulator would refuse.",
-     "It searches in stages: basic currency first, then omens and chaos, essences, desecration and fracturing. Each stage gives its own strategy.",
+     "It searches in stages: basic currency first, then omens and chaos, essences, desecration, and fracturing with Forgemarks. Each stage gives its own strategy.",
      "With exchange prices loaded, a second search per stage optimises for cost instead of chance."
     ]
    },
@@ -955,8 +1031,10 @@
     "bullets": [
      "A target modifier counts as hit at its tier or better; that can be switched off.",
      "Value targets are checked against effective values, so catalyst quality counts towards them.",
-     "Setup moves without direct progress are allowed: blockers, catalyst setup for Catalysing Exaltation, a desecrated placeholder before a fracture.",
-     "A move that would leave the item at a higher rarity than the target is never taken - rarity cannot be lowered again."
+     "Setup moves without direct progress are allowed: blockers, catalyst setup for Catalysing Exaltation, an Upgrading Forgemark before the Reforging Bench.",
+     "A move that would leave the item at a higher rarity than the target is never taken - rarity cannot be lowered again.",
+     "A modifier the target wants fractured: an Upgrading Forgemark when the item level is 35 or lower and the next tier fits the target (certain), otherwise a Fracturing Orb.",
+     "Essence of the Breach for quality above the maximum: its fractured modifier stays, so the target doesn't need to list it."
     ]
    },
    {
@@ -1107,17 +1185,265 @@
    {
     "heading": "Not simulated",
     "bullets": [
-     "Recombinator, reforging bench and salvage.",
+     "Recombinator, the 3-to-1 recipes of the reforging bench, and salvage.",
      "Vaal cultivation, crystallised corruption, core destabiliser, ancient infuser and double corruption.",
      "The Genesis Tree modifiers: browsable, but no currency rolls them.",
      "Unique item rerolls and the jewel-only Vaal outcomes.",
-     "Expedition and crest modifiers."
+     "Expedition and crest modifiers.",
+     "Perfect Flux, Bloodstone of Sevira and Mark of Silas."
     ]
    }
   ],
   "related": [
    "modifier-weights",
    "how-the-planner-searches"
+  ]
+ },
+ {
+  "id": "forgemarks",
+  "title": "Forgemarks, Bloodmarks and the Reforging Bench",
+  "category": "Currencies",
+  "summary": "A Forgemark currency marks a modifier of your choice; the Reforging Bench turns every mark on the item into a fractured modifier.",
+  "tags": [
+   "forgemark",
+   "bloodmark",
+   "bloodvial",
+   "reforging bench",
+   "fracture",
+   "upgrade"
+  ],
+  "sections": [
+   {
+    "heading": "The currencies",
+    "table": {
+     "columns": [
+      "Item class",
+      "Forgemark",
+      "Greater",
+      "Perfect",
+      "Upgrading"
+     ],
+     "rows": [
+      [
+       "Weapon or quiver",
+       "[[Crimson Iron]]",
+       "[[Sanguine Iron]]",
+       "[[Sovereign Iron]]",
+       "[[Sanguar Resin]]"
+      ],
+      [
+       "Armour or belt",
+       "[[Scarlet Hide]]",
+       "[[Incurable Hide]]",
+       "[[Undying Hide]]",
+       "[[Sanguar Thread]]"
+      ],
+      [
+       "Amulet or ring",
+       "[[Vermilion Gold]]",
+       "[[Auric Gold]]",
+       "[[Eternal Gold]]",
+       "[[Sanguar Oil]]"
+      ],
+      [
+       "Item level",
+       "up to 64",
+       "any",
+       "any",
+       "up to 35"
+      ],
+      [
+       "Minimum modifier level",
+       "-",
+       "35",
+       "50",
+       "-"
+      ],
+      [
+       "Jewel",
+       "[[Raw Bloodstone]]",
+       "-",
+       "-",
+       "-"
+      ]
+     ],
+     "caption": "Raw Bloodstone has no item level limit."
+    }
+   },
+   {
+    "heading": "Marking",
+    "bullets": [
+     "Marks go on magic and rare items. The item keeps its rarity at the bench, so a magic item ends up with a fractured modifier and is still magic.",
+     "Forgemarks work on items up to item level 64 and Upgrading Forgemarks up to item level 35; above that the currency can't be used. Greater and Perfect Forgemarks have no limit.",
+     "A Forgemark takes the place of the chosen modifier. The slot stays taken until the bench.",
+     "An Upgrading Forgemark stays on its modifier; the bench raises that modifier one tier, as far as the item level allows. Since it only works up to item level 35, it only reaches tiers up to modifier level 35.",
+     "Several Forgemarks fit on one item; the bench resolves them all at once.",
+     "A fractured modifier on the item - from a Fracturing Orb, Essence of the Breach or an earlier bench - blocks every mark."
+    ]
+   },
+   {
+    "heading": "At the Reforging Bench",
+    "bullets": [
+     "Each Forgemark becomes a random modifier of its slot's affix type from the item's normal pool, fractured.",
+     "Greater and Perfect Forgemarks leave out low tiers, like Greater and Perfect Exalted Orbs (minimum modifier level 35 and 50).",
+     "The simulator lets you choose each result, the same way an Exalted Orb does."
+    ]
+   },
+   {
+    "heading": "Bloodmarks",
+    "table": {
+     "columns": [
+      "Bloodvial",
+      "Item classes"
+     ],
+     "rows": [
+      [
+       "[[Bloodvial of Komaki]]",
+       "weapons"
+      ],
+      [
+       "[[Bloodvial of Eldra]]",
+       "helmets, gloves, boots, body armour"
+      ],
+      [
+       "[[Bloodvial of Rithva]]",
+       "amulets, rings"
+      ],
+      [
+       "[[Bloodvial of Sevira]]",
+       "amulets, belts"
+      ]
+     ]
+    },
+    "bullets": [
+     "A Bloodmark takes the place of a suffix of your choice; an item holds one.",
+     "The bench turns it into a fractured suffix of the Bloodvial's bloodline. Some of these grant a skill, e.g. \"Grants Skill: Unleash\".",
+     "Every bloodline modifier has modifier level 65: a Bloodvial needs an item of item level 65 or higher.",
+     "The mod finder lists every bloodline modifier under the category Bloodmark."
+    ]
+   }
+  ],
+  "verified": [
+   "Marks work on magic and rare items.",
+   "A Forgemark is applied in place of the chosen modifier, an Upgrading Forgemark lets the bench upgrade its modifier's tier, and a Bloodmark goes on a suffix.",
+   "The bench gives fractured modifiers.",
+   "Forgemarks work up to item level 64, Upgrading Forgemarks up to item level 35.",
+   "Greater Forgemarks have no item level limit and a minimum modifier level of 35."
+  ],
+  "assumptions": [
+   "The bench does not change the item's rarity.",
+   "Perfect Forgemarks have no item level limit and a minimum modifier level of 50.",
+   "Raw Bloodstone and the Bloodvials have no item level limit.",
+   "The upgraded modifier of an Upgrading Forgemark is fractured like every other bench result.",
+   "The bench raises an Upgrading Forgemark's modifier only to a tier the item level allows.",
+   "Every bloodline modifier is equally likely.",
+   "One Bloodmark per item.",
+   "Forgemark results follow the normal modifier weights."
+  ],
+  "open": [
+   "Whether an Upgrading Forgemark can lift a modifier to a tier above the item level.",
+   "Whether a mark can be lost before the bench, for example to a Chaos Orb.",
+   "What Bloodstone of Sevira and Mark of Silas do."
+  ],
+  "related": [
+   "fracturing",
+   "item-level-and-minimum-modifier-level",
+   "plus-four-skills-amulet"
+  ]
+ },
+ {
+  "id": "shield-classes",
+  "title": "Shield classes",
+  "category": "Modifiers",
+  "summary": "Shields are four item classes, each with its own modifier pool: tower shields, targes, crest shields and bucklers.",
+  "tags": [
+   "shield",
+   "tower shield",
+   "targe",
+   "crest shield",
+   "buckler"
+  ],
+  "sections": [
+   {
+    "heading": "The four classes",
+    "table": {
+     "columns": [
+      "Class",
+      "Attributes",
+      "Modifier pool"
+     ],
+     "rows": [
+      [
+       "Tower Shield",
+       "strength",
+       "strength tower shields"
+      ],
+      [
+       "Targe",
+       "strength and dexterity",
+       "strength/dexterity tower shields; runes and soul cores of the targe"
+      ],
+      [
+       "Crest Shield",
+       "strength and intelligence",
+       "strength/intelligence tower shields"
+      ],
+      [
+       "Buckler",
+       "dexterity",
+       "bucklers"
+      ]
+     ]
+    }
+   }
+  ],
+  "assumptions": [
+   "Targes and crest shields roll the modifiers of the tower shields with the same attributes; the data has no pool of their own."
+  ],
+  "related": [
+   "where-a-modifier-can-appear",
+   "prefixes-suffixes-and-slots"
+  ]
+ },
+ {
+  "id": "older-items",
+  "title": "Items made before the current game version",
+  "category": "Modifiers",
+  "summary": "An item keeps the modifiers it rolled, even ones that no longer roll. The simulator shows them with a Legacy badge. Renamed bases and currencies are found under their old names.",
+  "tags": [
+   "legacy",
+   "retired",
+   "old item",
+   "import",
+   "renamed",
+   "currency"
+  ],
+  "sections": [
+   {
+    "heading": "Legacy modifiers",
+    "bullets": [
+     "Imported items, projects and guides keep every modifier they have. A modifier that no longer rolls shows its tier among the other legacy tiers and a Legacy badge.",
+     "No currency adds a legacy modifier, and the planner never aims for one.",
+     "A modifier whose values or tiers changed is shown with its current tier."
+    ]
+   },
+   {
+    "heading": "Renamed bases",
+    "text": [
+     "A base with a new name is found under its old name as well, so importing an old item or opening an old project finds the base."
+    ]
+   },
+   {
+    "heading": "Renamed currencies",
+    "text": [
+     "A currency with a new name is found under its old name as well. A project, guide or step note that says Crimson Copper, Crimson Leather or Crimson Silver means [[Sanguar Resin]], [[Sanguar Thread]] or [[Sanguar Oil]]."
+    ]
+   }
+  ],
+  "related": [
+   "tiers",
+   "where-a-modifier-can-appear",
+   "forgemarks"
   ]
  }
 ]

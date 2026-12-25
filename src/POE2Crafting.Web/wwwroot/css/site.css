@@ -43,6 +43,8 @@
     --crafted: #b3d4f2;
     --fractured: #d6b450;
     --desecrated: #b983e0;
+    --bloodmark: #d0504f;
+    --forgemark: #e08a3c;
 
     /* rarity colours (POE2 style) */
     --rarity-normal: #c8c4b8;
@@ -558,6 +560,10 @@ main {
 .desecrated-badge, .cat-badge-desecrated { background: color-mix(in srgb, var(--desecrated) 16%, transparent); color: var(--desecrated); }
 .cat-badge-otherworldly { background: color-mix(in srgb, var(--purple) 16%, transparent); color: var(--purple); }
 .cat-badge-genesis { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green-light); }
+.cat-badge-bloodmark { background: color-mix(in srgb, var(--bloodmark) 16%, transparent); color: var(--bloodmark); }
+.mark-badge { background: color-mix(in srgb, var(--forgemark) 16%, transparent); color: var(--forgemark); }
+.legacy-badge { background: color-mix(in srgb, var(--text-muted) 16%, transparent); color: var(--text-muted); }
+.mod-line.mark-placeholder .mod-text { color: var(--forgemark); font-style: italic; }
 .cat-badge-rune { background: color-mix(in srgb, var(--blue) 16%, transparent); color: var(--blue); }
 .cat-badge-corruption { background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red-light); }
 
@@ -976,6 +982,7 @@ main {
 .target-mod-row.otherworldly-row { border-left-color: var(--purple); }
 .target-mod-row.genesis-row { border-left-color: var(--green); }
 .target-mod-row.desecrated-row { border-left-color: var(--desecrated); }
+.target-mod-row.bloodmark-row { border-left-color: var(--bloodmark); }
 
 .tm-tier { font-size: 0.72rem; color: var(--accent); font-weight: 650; min-width: 2em; flex-shrink: 0; }
 .tm-name { color: var(--text-bright); font-weight: 600; flex-shrink: 0; }
@@ -1033,6 +1040,7 @@ main {
 .otherworldly-label { color: var(--purple); }
 .genesis-label { color: var(--green-light); }
 .desecrated-label { color: var(--desecrated); }
+.bloodmark-label { color: var(--bloodmark); }
 .cat-count { margin-left: auto; }
 
 .mod-tag {

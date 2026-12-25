@@ -679,7 +679,7 @@
    "Improves the quality of a ring or amulet, exceeding maximum quality by up to 10% with a chance of Corrupting it"
   ],
   "op": "vaal_quality",
-  "qualityTarget": "jewellery"
+  "qualityTarget": "ring_or_amulet"
  },
  {
   "name": "Orb of Extraction",
@@ -718,7 +718,7 @@
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
-   "Fracture a random modifier on a rare item with at least 4 modifiers, locking it in place."
+   "Fracture a random modifier on a rare item with at least 4 Fracturable modifiers, locking it in place."
   ],
   "op": "fracture",
   "rarityIn": [
@@ -753,9 +753,10 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
-   "Ruby Prefix: (10 — 20) % increased Armour",
-   "Sapphire Prefix: (10 — 20) % increased maximum Energy Shield",
-   "Emerald Prefix: (10 — 20) % increased Evasion Rating"
+   "&nbsp",
+   "Ruby Prefix: (12 — 18) % increased Armour",
+   "Sapphire Prefix: (12 — 18) % increased maximum Energy Shield",
+   "Emerald Prefix: (12 — 18) % increased Evasion Rating"
   ]
  },
  {
@@ -767,9 +768,10 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
-   "Ruby Prefix: (5 — 15) % increased Fire Damage",
-   "Sapphire Prefix: (5 — 15) % increased Cold Damage",
-   "Emerald Prefix: (5 — 15) % increased Lightning Damage"
+   "&nbsp",
+   "Ruby Prefix: (8 — 12) % increased Fire Damage",
+   "Sapphire Prefix: (8 — 12) % increased Cold Damage",
+   "Emerald Prefix: (8 — 12) % increased Lightning Damage"
   ]
  },
  {
@@ -781,9 +783,10 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
-   "Ruby Prefix: (5 — 15) % increased Global Physical Damage",
-   "Sapphire Prefix: (7 — 13) % increased Chaos Damage",
-   "Emerald Prefix: (5 — 15) % increased Elemental Damage"
+   "&nbsp",
+   "Ruby Prefix: (8 — 12) % increased Global Physical Damage",
+   "Sapphire Prefix: (8 — 12) % increased Chaos Damage",
+   "Emerald Prefix: (8 — 12) % increased Elemental Damage"
   ]
  },
  {
@@ -795,7 +798,8 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
-   "Ruby Prefix: (5 — 15) % increased Attack Damage",
+   "&nbsp",
+   "Ruby Prefix: (8 — 12) % increased Attack Damage",
    "Sapphire Suffix: (2 — 4) % increased Cast Speed",
    "Emerald Suffix: (2 — 4) % increased Attack Speed"
   ]
@@ -809,8 +813,9 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Suffix: (4 — 6) % of Skill Mana Costs Converted to Life Costs",
-   "Sapphire Prefix: (5 — 15) % increased Spell Damage",
+   "Sapphire Prefix: (8 — 12) % increased Spell Damage",
    "Emerald Suffix: (3 — 5) % increased Cooldown Recovery Rate"
   ]
  },
@@ -823,7 +828,8 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
-   "Ruby Suffix: (5 — 10) % increased Life Regeneration rate",
+   "&nbsp",
+   "Ruby Suffix: (6 — 9) % increased Life Regeneration rate",
    "Sapphire Suffix: Recover (1 — 2) % of maximum Mana on Kill",
    "Emerald Suffix: Recover (1 — 2) % of maximum Life on Kill"
   ]
@@ -837,9 +843,10 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Suffix: Gain 1 Rage on Melee Hit",
-   "Sapphire Suffix: (5 — 15) % increased Critical Hit Chance for Spells",
-   "Emerald Suffix: (6 — 16) % increased Critical Hit Chance for Attacks"
+   "Sapphire Suffix: (6 — 9) % increased Skill Effect Duration",
+   "Emerald Prefix: (8 — 12) % increased Magnitude of Ailments you inflict"
   ]
  },
  {
@@ -851,9 +858,10 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
-   "Ruby Suffix: (10 — 20) % increased Warcry Speed",
-   "Sapphire Suffix: (10 — 20) % increased Critical Spell Damage Bonus",
-   "Emerald Suffix: (10 — 20) % increased Critical Damage Bonus for Attack Damage"
+   "&nbsp",
+   "Ruby Suffix: (12 — 18) % increased Critical Damage Bonus",
+   "Sapphire Suffix: (12 — 18) % increased Critical Damage Bonus",
+   "Emerald Suffix: (12 — 18) % increased Critical Damage Bonus"
   ]
  },
  {
@@ -865,6 +873,7 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Prefix: +(1 — 2) to Maximum Rage",
    "Sapphire Prefix: (4 — 6) % increased Area of Effect",
    "Emerald Suffix: (1 — 2) % increased Movement Speed"
@@ -879,6 +888,7 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Suffix: +1 % to Maximum Fire Resistance",
    "Sapphire Suffix: +1 % to Maximum Cold Resistance",
    "Emerald Suffix: +1 % to Maximum Lightning Resistance",
@@ -894,6 +904,7 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Prefix: Small Passive Skills in Radius also grant (2 — 3) % increased Armour",
    "Sapphire Prefix: Small Passive Skills in Radius also grant (2 — 3) % increased maximum Energy Shield",
    "Emerald Prefix: Small Passive Skills in Radius also grant (2 — 3) % increased Evasion Rating"
@@ -908,6 +919,7 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Prefix: Small Passive Skills in Radius also grant (1 — 2) % increased Fire Damage",
    "Sapphire Prefix: Small Passive Skills in Radius also grant (1 — 2) % increased Cold Damage",
    "Emerald Prefix: Small Passive Skills in Radius also grant (1 — 2) % increased Lightning Damage"
@@ -922,6 +934,7 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Prefix: Small Passive Skills in Radius also grant (1 — 2) % increased Global Physical Damage",
    "Sapphire Prefix: Small Passive Skills in Radius also grant (1 — 2) % increased Chaos Damage",
    "Emerald Prefix: Small Passive Skills in Radius also grant (1 — 2) % increased Elemental Damage"
@@ -936,6 +949,7 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Prefix: Small Passive Skills in Radius also grant (1 — 2) % increased Attack Damage",
    "Sapphire Suffix: Notable Passive Skills in Radius also grant (1 — 2) % increased Cast Speed",
    "Emerald Suffix: Notable Passive Skills in Radius also grant (1 — 2) % increased Attack Speed"
@@ -950,6 +964,7 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Suffix: Notable Passive Skills in Radius also grant (2 — 3) % of Skill Mana Costs Converted to Life Costs",
    "Sapphire Prefix: Small Passive Skills in Radius also grant (1 — 2) % increased Spell Damage",
    "Emerald Suffix: Notable Passive Skills in Radius also grant (1 — 3) % increased Cooldown Recovery Rate"
@@ -964,6 +979,7 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Suffix: Notable Passive Skills in Radius also grant (3 — 5) % increased Life Regeneration rate",
    "Sapphire Suffix: Notable Passive Skills in Radius also grant Recover 1 % of maximum Mana on Kill",
    "Emerald Suffix: Notable Passive Skills in Radius also grant Recover 1 % of maximum Life on Kill"
@@ -978,9 +994,10 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Suffix: Notable Passive Skills in Radius also grant Gain 1 Rage on Melee Hit",
-   "Sapphire Suffix: Notable Passive Skills in Radius also grant (3 — 7) % increased Critical Hit Chance for Spells",
-   "Emerald Suffix: Notable Passive Skills in Radius also grant (3 — 7) % increased Critical Hit Chance for Attacks"
+   "Sapphire Suffix: Notable Passive Skills in Radius also grant (3 — 5) % increased Skill Effect Duration",
+   "Emerald Prefix: Notable Passive Skills in Radius also grant (4 — 6) % increased Magnitude of Ailments you inflict"
   ]
  },
  {
@@ -992,9 +1009,10 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
-   "Ruby Suffix: Small Passive Skills in Radius also grant (2 — 3) % increased Warcry Speed",
-   "Sapphire Suffix: Notable Passive Skills in Radius also grant (5 — 10) % increased Critical Spell Damage Bonus",
-   "Emerald Suffix: Notable Passive Skills in Radius also grant (5 — 10) % increased Critical Damage Bonus for Attack Damage"
+   "&nbsp",
+   "Ruby Suffix: Notable Passive Skills in Radius also grant (6 — 9) % increased Critical Damage Bonus",
+   "Sapphire Suffix: Notable Passive Skills in Radius also grant (6 — 9) % increased Critical Damage Bonus",
+   "Emerald Suffix: Notable Passive Skills in Radius also grant (6 — 9) % increased Critical Damage Bonus"
   ]
  },
  {
@@ -1006,6 +1024,7 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Prefix: Notable Passive Skills in Radius also grant +1 to Maximum Rage",
    "Sapphire Prefix: Notable Passive Skills in Radius also grant (2 — 3) % increased Area of Effect",
    "Emerald Suffix: Notable Passive Skills in Radius also grant 1 % increased Movement Speed"
@@ -1020,6 +1039,7 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Prefix: Increases and Reductions to Cold and Lightning Damage in Radius are transformed to apply to Fire Damage",
    "Sapphire Prefix: Increases and Reductions to Fire and Lightning Damage in Radius are transformed to apply to Cold Damage",
    "Emerald Prefix: Increases and Reductions to Cold and Fire Damage in Radius are transformed to apply to Lightning Damage"
@@ -1034,6 +1054,7 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Suffix: Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree",
    "Sapphire Suffix: Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree",
    "Emerald Suffix: Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree"
@@ -1048,6 +1069,7 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Prefix: (40 — 60) % increased Effect of Suffixes",
    "Ruby Suffix: (40 — 60) % increased Effect of Prefixes",
    "Sapphire Prefix: (40 — 60) % increased Effect of Suffixes",
@@ -1066,7 +1088,8 @@
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
-   "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+   "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted Fractured modifier",
+   "&nbsp",
    "Ruby Prefix: +1 Suffix Modifier allowed",
    "Ruby Suffix: +1 Prefix Modifier allowed",
    "Sapphire Prefix: +1 Suffix Modifier allowed",
@@ -1086,10 +1109,11 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
-   "Ruby Prefix: Upgrades Radius to Very Large local jewel effect base radius [500]",
-   "Sapphire Prefix: Upgrades Radius to Very Large local jewel effect base radius [500]",
-   "Emerald Prefix: Upgrades Radius to Very Large local jewel effect base radius [500]",
-   "Diamond Prefix: Upgrades Radius to Very Large local jewel effect base radius [500]"
+   "&nbsp",
+   "Ruby Prefix: Upgrades Radius to Large 25 % reduced Effect of Small Passive Skills in Radius local jewel effect base radius [300]",
+   "Sapphire Prefix: Upgrades Radius to Large 25 % reduced Effect of Small Passive Skills in Radius local jewel effect base radius [300]",
+   "Emerald Prefix: Upgrades Radius to Large 25 % reduced Effect of Small Passive Skills in Radius local jewel effect base radius [300]",
+   "Diamond Prefix: Upgrades Radius to Large 25 % reduced Effect of Small Passive Skills in Radius local jewel effect base radius [300]"
   ]
  },
  {
@@ -1101,6 +1125,7 @@
   "maxItemLevel": null,
   "description": [
    "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+   "&nbsp",
    "Ruby Suffix: Notable Passive Skills in Radius also grant +(5 — 7) % to Fire Resistance",
    "Sapphire Suffix: Notable Passive Skills in Radius also grant +(5 — 7) % to Cold Resistance",
    "Emerald Suffix: Notable Passive Skills in Radius also grant +(5 — 7) % to Lightning Resistance",
@@ -1115,7 +1140,8 @@
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
-   "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+   "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted Fractured modifier",
+   "&nbsp",
    "Ruby Prefix: +1 Suffix Modifier allowed",
    "Ruby Suffix: +1 Prefix Modifier allowed",
    "Sapphire Prefix: +1 Suffix Modifier allowed",
@@ -1391,17 +1417,6 @@
   "otherworldly": true
  },
  {
-  "name": "Thaumaturgic Flux (Level 1)",
-  "slug": "Thaumaturgic_Flux_%28Level_1%29",
-  "section": "Stackable Currency Item",
-  "stackSize": "1 / 20",
-  "minModLevel": null,
-  "maxItemLevel": null,
-  "description": [
-   "Sets a Kalguuran Skill Gem to level 1"
-  ]
- },
- {
   "name": "Thaumaturgic Flux (Level 5)",
   "slug": "Thaumaturgic_Flux_%28Level_5%29",
   "section": "Stackable Currency Item",
@@ -1578,17 +1593,6 @@
   ]
  },
  {
-  "name": "Red Packet",
-  "slug": "Red_Packet",
-  "section": "Stackable Currency Item",
-  "stackSize": "1 / 99",
-  "minModLevel": null,
-  "maxItemLevel": null,
-  "description": [
-   "Grants an Event Point."
-  ]
- },
- {
   "name": "Verisium",
   "slug": "Verisium",
   "section": "Stackable Currency Item",
@@ -1600,33 +1604,6 @@
  {
   "name": "Exceptional Verisium",
   "slug": "Exceptional_Verisium",
-  "section": "Stackable Currency Item",
-  "stackSize": "1 / 50",
-  "minModLevel": null,
-  "maxItemLevel": null,
-  "description": []
- },
- {
-  "name": "Mutated Verisium",
-  "slug": "Mutated_Verisium",
-  "section": "Stackable Currency Item",
-  "stackSize": "1 / 50",
-  "minModLevel": null,
-  "maxItemLevel": null,
-  "description": []
- },
- {
-  "name": "Corrupted Verisium",
-  "slug": "Corrupted_Verisium",
-  "section": "Stackable Currency Item",
-  "stackSize": "1 / 50",
-  "minModLevel": null,
-  "maxItemLevel": null,
-  "description": []
- },
- {
-  "name": "Founders Verisium",
-  "slug": "Founders_Verisium",
   "section": "Stackable Currency Item",
   "stackSize": "1 / 50",
   "minModLevel": null,
@@ -1722,7 +1699,7 @@
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
-   "Transforms all Cold and Lightning Resistance modifiers on an item to equivalent Fire Resistance modifiers"
+   "Transforms a random Cold or Lightning Resistance modifier on an item to an equivalent Fire Resistance modifier"
   ],
   "op": "flux",
   "element": "Fire"
@@ -1735,7 +1712,7 @@
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
-   "Transforms all Fire and Lightning Resistance modifiers on an item to equivalent Cold Resistance modifiers"
+   "Transforms a random Fire or Lightning Resistance modifier on an item to an equivalent Cold Resistance modifier"
   ],
   "op": "flux",
   "element": "Cold"
@@ -1748,7 +1725,7 @@
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
-   "Transforms all Fire and Cold Resistance modifiers on an item to equivalent Lightning Resistance modifiers"
+   "Transforms a random Fire or Cold Resistance modifier on an item to an equivalent Lightning Resistance modifier"
   ],
   "op": "flux",
   "element": "Lightning"
@@ -1761,7 +1738,7 @@
   "minModLevel": null,
   "maxItemLevel": null,
   "description": [
-   "Transforms all Fire , Cold and Lightning Resistance modifiers on an item to equivalent Chaos resistance modifiers"
+   "Transforms a random Fire , Cold or Lightning Resistance modifier on an item to an equivalent Chaos resistance modifier"
   ],
   "op": "flux",
   "element": "Chaos"
@@ -1797,6 +1774,345 @@
   "maxItemLevel": null,
   "description": [
    "Opens an unopened Strongbox allowing it to be opened an additional time"
+  ]
+ },
+ {
+  "name": "Crimson Iron",
+  "slug": "Crimson_Iron",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": 64,
+  "description": [
+   "Applies a Forgemark in place of a modifier of your choice on a Weapon or Quiver"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "weapon_or_quiver",
+  "mark": "forgemark"
+ },
+ {
+  "name": "Sanguine Iron",
+  "slug": "Sanguine_Iron",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": null,
+  "description": [
+   "Applies a Greater Forgemark in place of a modifier of your choice on a Weapon or Quiver"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "weapon_or_quiver",
+  "mark": "greater_forgemark"
+ },
+ {
+  "name": "Sovereign Iron",
+  "slug": "Sovereign_Iron",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": null,
+  "description": [
+   "Applies a Perfect Forgemark in place of a modifier of your choice on a Weapon or Quiver"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "weapon_or_quiver",
+  "mark": "perfect_forgemark"
+ },
+ {
+  "name": "Sanguar Resin",
+  "formerNames": [
+   "Crimson Copper"
+  ],
+  "slug": "Sanguar_Resin",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": 35,
+  "description": [
+   "Apply an Upgrading Forgemark to a modifier of your choice on a Weapon or Quiver , allowing you to upgrade the tier of the modifier at the Reforging Bench"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "weapon_or_quiver",
+  "mark": "upgrading_forgemark"
+ },
+ {
+  "name": "Scarlet Hide",
+  "slug": "Scarlet_Hide",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": 64,
+  "description": [
+   "Applies a Forgemark in place of a modifier of your choice on an Armour or Belt"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "armour_or_belt",
+  "mark": "forgemark"
+ },
+ {
+  "name": "Incurable Hide",
+  "slug": "Incurable_Hide",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": null,
+  "description": [
+   "Applies a Greater Forgemark in place of a modifier of your choice on an Armour or Belt"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "armour_or_belt",
+  "mark": "greater_forgemark"
+ },
+ {
+  "name": "Undying Hide",
+  "slug": "Undying_Hide",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": null,
+  "description": [
+   "Applies a Perfect Forgemark in place of a modifier of your choice on an Armour or Belt"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "armour_or_belt",
+  "mark": "perfect_forgemark"
+ },
+ {
+  "name": "Sanguar Thread",
+  "formerNames": [
+   "Crimson Leather"
+  ],
+  "slug": "Sanguar_Thread",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": 35,
+  "description": [
+   "Apply an Upgrading Forgemark to a modifier of your choice on an Armour or Belt, allowing you to upgrade the tier of the modifier at the Reforging Bench"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "armour_or_belt",
+  "mark": "upgrading_forgemark"
+ },
+ {
+  "name": "Vermilion Gold",
+  "slug": "Vermilion_Gold",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": 64,
+  "description": [
+   "Applies a Forgemark in place of a modifier of your choice on an Amulet or Ring"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "ring_or_amulet",
+  "mark": "forgemark"
+ },
+ {
+  "name": "Auric Gold",
+  "slug": "Auric_Gold",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": null,
+  "description": [
+   "Applies a Greater Forgemark in place of a modifier of your choice on an Amulet or Ring"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "ring_or_amulet",
+  "mark": "greater_forgemark"
+ },
+ {
+  "name": "Eternal Gold",
+  "slug": "Eternal_Gold",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": null,
+  "description": [
+   "Applies a Perfect Forgemark in place of a modifier of your choice on an Amulet or Ring"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "ring_or_amulet",
+  "mark": "perfect_forgemark"
+ },
+ {
+  "name": "Sanguar Oil",
+  "formerNames": [
+   "Crimson Silver"
+  ],
+  "slug": "Sanguar_Oil",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": 35,
+  "description": [
+   "Apply an Upgrading Forgemark to a modifier of your choice on an Amulet or Ring, allowing you to upgrade the tier of the modifier at the Reforging Bench"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "ring_or_amulet",
+  "mark": "upgrading_forgemark"
+ },
+ {
+  "name": "Raw Bloodstone",
+  "slug": "Raw_Bloodstone",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": null,
+  "description": [
+   "Applies a Forgemark in place of a modifier of your choice on a Jewel"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "jewel",
+  "mark": "forgemark"
+ },
+ {
+  "name": "Bloodvial of Komaki",
+  "slug": "Bloodvial_of_Komaki",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": null,
+  "description": [
+   "Applies a Bloodmark in place of a suffix modifier of your choice on a Weapon"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "weapon",
+  "mark": "bloodmark",
+  "markPool": "conquerors_karui_mod"
+ },
+ {
+  "name": "Bloodvial of Eldra",
+  "slug": "Bloodvial_of_Eldra",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": null,
+  "description": [
+   "Applies a Bloodmark in place of a suffix modifier of your choice on an Armour Item"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "armour",
+  "mark": "bloodmark",
+  "markPool": "conquerors_ezomyte_mod"
+ },
+ {
+  "name": "Bloodvial of Rithva",
+  "slug": "Bloodvial_of_Rithva",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": null,
+  "description": [
+   "Applies a Bloodmark in place of a suffix modifier of your choice on an Amulet or Ring"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "ring_or_amulet",
+  "mark": "bloodmark",
+  "markPool": "conquerors_maraketh_mod"
+ },
+ {
+  "name": "Bloodvial of Sevira",
+  "slug": "Bloodvial_of_Sevira",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": null,
+  "description": [
+   "Applies a Bloodmark in place of a suffix modifier of your choice on an Amulet or Belt"
+  ],
+  "op": "forgemark",
+  "rarityIn": [
+   "Magic",
+   "Rare"
+  ],
+  "target": "amulet_or_belt",
+  "mark": "bloodmark",
+  "markPool": "conquerors_vampire_mod"
+ },
+ {
+  "name": "Bloodstone of Sevira",
+  "slug": "Bloodstone_of_Sevira",
+  "section": "Stackable Currency Item",
+  "stackSize": "1 / 20",
+  "minModLevel": null,
+  "maxItemLevel": null,
+  "description": []
+ },
+ {
+  "name": "Mark of Silas",
+  "slug": "Mark_of_Silas",
+  "section": "Stackable Currency Item",
+  "stackSize": null,
+  "minModLevel": null,
+  "maxItemLevel": null,
+  "description": [
+   "Apply a Bloodmoon to a Castle, draining the garrison power over time"
   ]
  },
  {

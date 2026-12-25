@@ -112,7 +112,9 @@ internal sealed class EssenceOperation : CraftOperation
             Additions = outcomes.Select(o => new ModCandidate { Mod = o.Mod, Weight = 1, Probability = o.Chance }).ToList(),
             PrefixProbability = outcomes.Where(o => o.Mod.IsPrefix).Sum(o => o.Chance),
             SuffixProbability = outcomes.Where(o => o.Mod.IsSuffix).Sum(o => o.Chance),
-            Notes = essence.AddsCraftedMod
+            Notes = essence.AddsFracturedMod
+                ? new List<string> { "The guaranteed modifier is fractured: it can no longer be removed or changed, and the item can no longer be fractured or reforged." }
+                : essence.AddsCraftedMod
                 ? new List<string>()
                 : new List<string> { "The item becomes Rare and gains the guaranteed modifier; its value is rolled inside the essence's range." },
         };
@@ -131,6 +133,7 @@ internal sealed class EssenceOperation : CraftOperation
         if (essence.RemovesRandomModifier) Engine.RemoveOne(ctx, outcome.Removals, chosenRemoval);
         CraftingEngine.MakeRare(ctx.Result, ctx.Rng);
         var added = ctx.Result.AddMod(outcome.Mod, essence.AddsCraftedMod ? ModKind.Crafted : ModKind.Explicit, CraftingEngine.ValuesFor(ctx.Choice, outcome.Mod, ctx.Rng), essence.Name);
-        ctx.Details.Add($"Added {Engine.Describe(added, ctx.Result)} (from {essence.Name})");
+        added.Fractured = essence.AddsFracturedMod;
+        ctx.Details.Add($"Added {(added.Fractured ? "fractured " : "")}{Engine.Describe(added, ctx.Result)} (from {essence.Name})");
     }
 }
