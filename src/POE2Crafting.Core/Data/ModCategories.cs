@@ -94,7 +94,7 @@ public static class ModCategories
     public static ModKind KindFor(string category) => category switch
     {
         Desecrated => ModKind.Desecrated,
-        PerfectEssence or Liquid => ModKind.Crafted,
+        _ when EssenceResults.Contains(category) => ModKind.Crafted,
         Corrupted or CorruptionUpgrade => ModKind.CorruptedImplicit,
         _ => ModKind.Explicit,
     };

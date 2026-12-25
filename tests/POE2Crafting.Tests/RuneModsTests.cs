@@ -101,7 +101,7 @@ public class RuneModsTests
 
         wand = engine.Execute(wand, TestData.Action("Astrid's Creativity"), new Rng(1)).Item;
         Assert.Equal(2, TestData.Data!.Config.Assumptions.MaxCraftedMods(wand));
-        var second = TestData.Data.AllCurrencies.Where(c => c.Op == CurrencyOps.Essence && c.Essence!.AddsCraftedMod && c.Name != sorcery.Currency.Name)
+        var second = TestData.Data.AllCurrencies.Where(c => c.Op == CurrencyOps.Essence && c.Name != sorcery.Currency.Name)
             .Select(c => CraftAction.Of(c)).First(a => engine.Check(wand, a).Ok);
         wand = engine.Execute(wand, second, new Rng(2)).Item;
         Assert.Equal(2, wand.Affixes.Count(m => m.Kind == ModKind.Crafted));

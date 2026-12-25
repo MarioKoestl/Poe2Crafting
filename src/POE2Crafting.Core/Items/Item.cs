@@ -306,6 +306,8 @@ public sealed class Item
             if (!m.Unrevealed && m.Def == null && ItemTextFormat.UnrevealedLineAffix(m.RawText) is { } unrevealed) m.MarkUnrevealed(unrevealed);
             m.Def ??= data.FindMod(m.ModId);
             if (m.Def != null && m.Affix == AffixType.Other && m.Def.AffixType != AffixType.Other) m.Affix = m.Def.AffixType;
+            // saved while Lesser, normal and Greater essences still added a plain explicit modifier: every essence modifier is a crafted one
+            if (m.Kind == ModKind.Explicit && m.Def != null && ModCategories.KindFor(m.Def.Category) == ModKind.Crafted) m.Kind = ModKind.Crafted;
         }
         foreach (var m in Mods.Where(m => m.Unrevealed && m.Affix == AffixType.Other)) m.Affix = FreeAffixType(data);
     }

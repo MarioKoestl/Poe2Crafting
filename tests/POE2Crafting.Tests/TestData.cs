@@ -75,7 +75,7 @@ internal static class TestData
 internal static class TestBases
 {
     public const string Wand = "Siphoning Wand", Staff = "Sanctified Staff", Ring = "Iron Ring", Amulet = "Gold Amulet", MagicAmulet = "Crimson Amulet";
-    public const string Jewel = "Sapphire", Body = "Vile Robe", Boots = "Stacked Sabatons";
+    public const string Jewel = "Sapphire", Body = "Vile Robe", Boots = "Stacked Sabatons", Bow = "Obliterator Bow";
 }
 
 /// <summary>A fact that needs the real data store; skipped when the data folder is not available.</summary>

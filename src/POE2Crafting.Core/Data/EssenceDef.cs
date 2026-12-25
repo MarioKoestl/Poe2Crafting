@@ -23,9 +23,6 @@ public sealed class EssenceDef
     /// <summary>Liquid emotions come from currencies.json and keep its stack size.</summary>
     [JsonIgnore] public string? StackSize { get; init; }
 
-    /// <summary>Perfect, Corrupted, Alloy and Liquid variants remove a mod and add a "Crafted" modifier; Lesser/Normal/Greater add a regular explicit mod.</summary>
-    [JsonIgnore] public bool AddsCraftedMod => Tier is EssenceTiers.Perfect or EssenceTiers.Corrupted or EssenceTiers.Alloy or EssenceTiers.Liquid;
-
     /// <summary>Crystallisation omens apply to Alloys, Perfect and Corrupted essences ("your next Alloy, Perfect or Corrupted Essence").</summary>
     [JsonIgnore] public bool AcceptsCrystallisation => Tier is EssenceTiers.Perfect or EssenceTiers.Corrupted or EssenceTiers.Alloy;
 

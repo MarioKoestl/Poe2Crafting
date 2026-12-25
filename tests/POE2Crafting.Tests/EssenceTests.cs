@@ -3,7 +3,7 @@ namespace POE2Crafting.Tests;
 public class EssenceTests
 {
     [DataFact]
-    public void Greater_essence_turns_magic_into_rare_with_guaranteed_mod()
+    public void Greater_essence_turns_magic_into_rare_with_a_guaranteed_crafted_mod()
     {
         var item = TestData.NewItem(TestBases.Wand, Rarity.Magic);
         Assert.True(TestData.Engine!.Check(item, TestData.Action("Greater Essence of Sorcery")).Ok);
@@ -12,8 +12,25 @@ public class EssenceTests
         Assert.Equal(Rarity.Rare, result.Item.Rarity);
         var added = Assert.Single(result.Item.Affixes);
         Assert.Equal("(42-46)% more Spell Damage", added.Def!.Text);
-        Assert.Equal(ModKind.Explicit, added.Kind);
+        Assert.Equal(ModKind.Crafted, added.Kind);
         Assert.InRange(added.Values[0], 42, 46);
+    }
+
+    [DataFact]
+    public void An_item_holds_one_crafted_modifier_whatever_essence_it_came_from()
+    {
+        // Mario in game: Greater Essence of Abrasion on a magic bow, then a Perfect Essence of Battle is refused
+        var bow = TestData.NewItem(TestBases.Bow, Rarity.Magic, itemLevel: 81).WithAffixes(1, 1);
+        bow = TestData.Apply(bow, "Greater Essence of Abrasion").Item;
+        Assert.Equal(1, bow.Affixes.Count(m => m.Kind == ModKind.Crafted));
+        Assert.All(new[] { "Perfect Essence of Battle", "Perfect Essence of Abrasion" }, essence =>
+            Assert.Contains("crafted modifier", TestData.Engine!.Check(bow, TestData.Action(essence)).Reason));
+
+        // a project saved while the Greater essence still added a plain explicit modifier
+        var saved = bow.Clone();
+        saved.Mods.Single(m => m.Kind == ModKind.Crafted).Kind = ModKind.Explicit;
+        saved.Bind(TestData.Data!);
+        Assert.Equal(1, saved.Affixes.Count(m => m.Kind == ModKind.Crafted));
     }
 
     /// <summary>The guaranteed line of an essence on the first base of an item class, or null when it has no effect there.</summary>

@@ -5,7 +5,8 @@ namespace POE2Crafting.Core.Engine.Operations;
 
 /// <summary>
 /// Essences, Alloys and Liquid Emotions on jewels (synthetic currencies with Op essence). Lesser/Normal/Greater: Magic → Rare with a guaranteed mod.
-/// Perfect/Corrupted/Alloy/Liquid: remove a mod (Sinistral/Dextral Crystallisation restrict it for Perfect/Corrupted) and add a guaranteed Crafted mod.
+/// Perfect/Corrupted/Alloy/Liquid: remove a mod (Sinistral/Dextral Crystallisation restrict it for Perfect/Corrupted) and add a guaranteed mod.
+/// Every guaranteed mod is a Crafted one, and an item holds one crafted mod (SimAssumptions.MaxCraftedMods) - so one essence per item.
 /// Some grant one of several mods with equal chance (Potent Liquid Contempt: a prefix or a suffix); only options that fit the item can roll.
 /// A mod that exists as prefix and suffix of one family (Essence of the Abyss: Mark of the Abyssal Lord) takes the removed mod's slot instead.
 /// </summary>
@@ -69,7 +70,7 @@ internal sealed class EssenceOperation : CraftOperation
         if (mods.Count == 0) return Applicability.No($"{essence.Name} has no effect on {ctx.Item.ItemClass}.");
         var item = ctx.Item;
         int crafted = item.Affixes.Count(m => m.Kind == ModKind.Crafted), maxCrafted = Assumptions.MaxCraftedMods(item);
-        if (essence.RemovesRandomModifier && crafted >= maxCrafted)
+        if (crafted >= maxCrafted)
             return Applicability.No(maxCrafted == 1
                 ? "The item already has a crafted modifier (only one per item; Astrid's Creativity allows one more)."
                 : $"The item already has {crafted} crafted modifiers (maximum {maxCrafted}).");
@@ -114,9 +115,9 @@ internal sealed class EssenceOperation : CraftOperation
             SuffixProbability = outcomes.Where(o => o.Mod.IsSuffix).Sum(o => o.Chance),
             Notes = essence.AddsFracturedMod
                 ? new List<string> { "The guaranteed modifier is fractured: it can no longer be removed or changed, and the item can no longer be fractured or reforged." }
-                : essence.AddsCraftedMod
+                : essence.RemovesRandomModifier
                 ? new List<string>()
-                : new List<string> { "The item becomes Rare and gains the guaranteed modifier; its value is rolled inside the essence's range." },
+                : new List<string> { "The item becomes Rare and gains the guaranteed modifier as a crafted one; its value is rolled inside the essence's range." },
         };
     }
 
@@ -132,7 +133,7 @@ internal sealed class EssenceOperation : CraftOperation
         var outcome = CraftingEngine.Pick(ctx.Rng, outcomes, o => o.Chance, isChosen, "The chosen outcome is not possible with this essence.");
         if (essence.RemovesRandomModifier) Engine.RemoveOne(ctx, outcome.Removals, chosenRemoval);
         CraftingEngine.MakeRare(ctx.Result, ctx.Rng);
-        var added = ctx.Result.AddMod(outcome.Mod, essence.AddsCraftedMod ? ModKind.Crafted : ModKind.Explicit, CraftingEngine.ValuesFor(ctx.Choice, outcome.Mod, ctx.Rng), essence.Name);
+        var added = ctx.Result.AddMod(outcome.Mod, ModKind.Crafted, CraftingEngine.ValuesFor(ctx.Choice, outcome.Mod, ctx.Rng), essence.Name);
         added.Fractured = essence.AddsFracturedMod;
         ctx.Details.Add($"Added {(added.Fractured ? "fractured " : "")}{Engine.Describe(added, ctx.Result)} (from {essence.Name})");
     }

@@ -295,14 +295,17 @@
      "rows": [
       [
        "Lesser, normal, greater",
-       "turns a Magic item Rare and adds the guaranteed modifier as a normal explicit one"
+       "turns a Magic item Rare and adds the guaranteed modifier as a Crafted modifier"
       ],
       [
        "Perfect, corrupted, alloy, liquid emotion",
        "removes one modifier and adds the guaranteed one as a Crafted modifier"
       ]
      ]
-    }
+    },
+    "bullets": [
+     "Every essence modifier is a Crafted modifier, and an item holds one: after a Lesser, normal or Greater essence no Perfect or corrupted essence and no alloy fits on the item any more - unless [[Astrid's Creativity]] is socketed."
+    ]
    },
    {
     "heading": "Which item classes an essence works on",
@@ -337,7 +340,8 @@
    }
   ],
   "verified": [
-   "An essence always removes a modifier of the type it adds, whether or not that type is full; with no modifier of that type on the item the game refuses the essence."
+   "An essence always removes a modifier of the type it adds, whether or not that type is full; with no modifier of that type on the item the game refuses the essence.",
+   "The modifier of a Greater essence counts as crafted: a Perfect essence is refused on the item afterwards."
   ],
   "assumptions": [
    "When a modifier of the same family is present, that one is assumed to be the modifier that gets replaced.",
@@ -355,17 +359,19 @@
   "id": "crafted-modifiers",
   "title": "Crafted modifiers",
   "category": "Currencies",
-  "summary": "An item holds one crafted modifier. A socketed Astrid's Creativity raises that, and the extra modifier survives when the rune goes.",
+  "summary": "An item holds one crafted modifier, and every essence adds one. A socketed Astrid's Creativity raises the limit, and the extra modifier survives when the rune goes.",
   "tags": [
    "crafted",
    "astrid",
-   "rune"
+   "rune",
+   "essence"
   ],
   "sections": [
    {
     "heading": "The limit",
     "bullets": [
      "One crafted modifier per item.",
+     "So one essence per item: a Greater essence on the magic base uses up the crafted modifier, and a Perfect essence is refused afterwards. Plan which essence the item gets before the first one.",
      "A socketed augment that reads \"Can have 1 additional Crafted Modifier\" (Astrid's Creativity) raises the limit while it sits in the socket.",
      "The trick: socket it, craft the second modifier, then replace the rune with another augment. Both crafted modifiers stay on the item."
     ]
@@ -373,12 +379,19 @@
    {
     "heading": "Where crafted modifiers come from",
     "text": [
-     "Perfect and corrupted essences, alloys and liquid emotions add their guaranteed modifier as a Crafted modifier. The item text shows it marked as crafted."
+     "Every essence - Lesser, normal, Greater, Perfect and corrupted -, every alloy and every liquid emotion adds its guaranteed modifier as a Crafted modifier. The item text shows it marked as crafted."
     ]
    }
   ],
   "verified": [
+   "An item holds one crafted modifier, and the modifier of a Greater essence counts: a Perfect essence is refused on the item afterwards.",
    "Socketing Astrid's Creativity, crafting a second modifier and taking the rune out again leaves both crafted modifiers on the item."
+  ],
+  "assumptions": [
+   "Lesser and normal essences add a crafted modifier like the Greater ones."
+  ],
+  "open": [
+   "Whether a Fracturing Orb can fracture a crafted modifier."
   ],
   "related": [
    "essences-and-alloys",
