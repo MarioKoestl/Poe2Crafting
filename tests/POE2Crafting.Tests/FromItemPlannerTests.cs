@@ -149,7 +149,7 @@ public class FromItemPlannerTests
     [DataFact]
     public void Perfect_essence_with_crystallisation_omen_replaces_the_unwanted_suffix()
     {
-        // a perfect essence removes a mod of the type it adds (wand: mana cost efficiency is a suffix), so the unwanted suffix goes
+        // a perfect essence removes a random mod (wand: mana cost efficiency is a suffix); Omen of Dextral Crystallisation makes it the unwanted suffix
         var current = TestData.NewItem(TestBases.Wand, Rarity.Rare).WithAffixes(1, 1);
         var essence = TestData.Currency("Perfect Essence of Alacrity").Essence!;
         var crafted = Assert.Single(TestData.Data!.EssenceModsFor(essence, current.Base, current.ItemClass));

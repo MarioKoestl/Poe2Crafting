@@ -277,7 +277,7 @@
   "id": "essences-and-alloys",
   "title": "Essences and alloys",
   "category": "Currencies",
-  "summary": "An essence grants one guaranteed modifier. The higher grades remove a modifier first - always one of the same type as the modifier they add.",
+  "summary": "An essence grants one guaranteed modifier. The higher grades remove a modifier first: a random one while the guaranteed modifier's side has a free slot, one of that side when it is full. A Crystallisation omen picks the side.",
   "tags": [
    "essence",
    "alloy",
@@ -322,12 +322,13 @@
    {
     "heading": "Which modifier is removed",
     "text": [
-     "The removed modifier always has the same affix type as the modifier the essence adds. [[Essence of the Breach]] grants a prefix, so it always eats a prefix - even when prefix slots are free.",
-     "If the item has no removable modifier of that type, the essence cannot be used at all. The game refuses it with \"Item does not have the correct base Type\"."
+     "Perfect and corrupted essences, alloys and liquid emotions remove one modifier and then add their guaranteed modifier with its own type. While a slot of that type is free, the removed modifier is random, a prefix or a suffix: a suffix essence on an item with three prefixes and one suffix takes a prefix three times in four.",
+     "When every slot of the guaranteed modifier's type is taken, only a modifier of that type is removed. A suffix essence on an item with three suffixes never touches a prefix, and a prefix essence on three prefixes never touches a suffix."
     ],
     "bullets": [
-     "Crystallisation omens work with alloys, perfect and corrupted essences. One for the opposite side makes the essence unusable, because it would demand a removal of the wrong type.",
-     "Plan a blocker on the side of the guaranteed modifier, not on the side of your fracture.",
+     "[[Omen of Sinistral Crystallisation]] limits the removal to prefixes, [[Omen of Dextral Crystallisation]] to suffixes. They work with alloys, perfect and corrupted essences, and they change only what is removed - the guaranteed modifier keeps its type.",
+     "Filling the essence's side protects the other side without an omen: three suffixes before a suffix essence, and the prefixes are safe.",
+     "With a free slot on the essence's side, plan a blocker: a throwaway modifier on one side plus the Crystallisation omen for that side, and nothing else can go.",
      "A fractured modifier can never be the one removed, which is how you protect what you want to keep.",
      "[[Essence of the Breach]] adds its modifier fractured: it stays on the item and closes it to the Fracturing Orb and to Forgemarks."
     ]
@@ -340,13 +341,17 @@
    }
   ],
   "verified": [
-   "An essence always removes a modifier of the type it adds, whether or not that type is full; with no modifier of that type on the item the game refuses the essence.",
+   "A Perfect essence removes a random modifier, a prefix or a suffix, and adds its guaranteed modifier with its own type. With Omen of Dextral Crystallisation the removed modifier is always a suffix.",
+   "When every slot of the guaranteed modifier's type is taken, the essence removes a modifier of that type and leaves the other side alone. On three prefixes and one suffix a suffix essence removed a prefix; with the suffixes full it never does.",
    "The modifier of a Greater essence counts as crafted: a Perfect essence is refused on the item afterwards."
   ],
   "assumptions": [
    "When a modifier of the same family is present, that one is assumed to be the modifier that gets replaced.",
    "A guaranteed modifier whose level is above the item level is applied anyway; whether the game blocks that is not known.",
    "Essence of the Breach also works on an item that already has a fractured modifier."
+  ],
+  "open": [
+   "Whether Essence of the Breach removes a random modifier like the Perfect essences, or only works on an amulet that has a prefix to remove."
   ],
   "related": [
    "prefixes-suffixes-and-slots",
@@ -994,7 +999,7 @@
     "heading": "The route",
     "bullets": [
      "Fracture the +3, so nothing later can take it: a [[Fracturing Orb]] needs four fracturable modifiers and hits the +3 one time in four. An Upgrading Forgemark is no way around it: [[Sanguar Oil]] only works up to item level 35, while +2 needs item level 41 and +3 needs 75.",
-     "Put a throwaway modifier on the prefix side - [[Essence of the Breach]] grants a prefix and therefore eats a prefix.",
+     "Put a throwaway modifier on the side of the fracture and use the Crystallisation omen for that side - [[Omen of Dextral Crystallisation]] for a fractured suffix, [[Omen of Sinistral Crystallisation]] for a fractured prefix. [[Essence of the Breach]] can then only remove the throwaway modifier.",
      "[[Essence of the Breach]] adds \"+20% to Maximum Quality\" as a fractured prefix: the maximum quality is 40% for good.",
      "Apply the matching catalysts until the value flips to +4."
     ]
@@ -1002,8 +1007,8 @@
    {
     "heading": "Watch out",
     "bullets": [
-     "Every unfractured prefix is a candidate when the essence removes one. Do the Breach step before you add prefixes you want to keep.",
-     "The Breach modifier stays and keeps a prefix slot: two prefix slots are left for everything else.",
+     "Without a Crystallisation omen every unfractured modifier is a candidate while a prefix slot is free. With three prefixes the essence only removes a prefix.",
+     "The Breach modifier is a prefix: it needs a free prefix slot, stays for good, and leaves two prefix slots for everything else.",
      "After the Breach step the item has a fractured modifier, so the Fracturing Orb and Forgemarks no longer work on it. Fracture the +3 first."
     ]
    }

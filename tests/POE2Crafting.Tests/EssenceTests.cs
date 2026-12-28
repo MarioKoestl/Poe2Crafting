@@ -110,17 +110,58 @@ public class EssenceTests
     }
 
     [DataFact]
+    public void Perfect_essence_removes_a_random_modifier_and_a_crystallisation_omen_picks_the_side()
+    {
+        // Mario in game: a Perfect Essence of Battle adds its suffix and removes a prefix or a suffix;
+        // only with Omen of Dextral Crystallisation is the removed modifier a suffix for certain
+        var engine = TestData.Engine!;
+        var item = TestData.NewItem(TestBases.Wand, Rarity.Rare).WithAffixes(2, 1);
+        var open = engine.Preview(item, TestData.Action("Perfect Essence of Alacrity")); // wand: mana cost efficiency (suffix)
+        Assert.Equal(3, open.Removals.Count);
+        Assert.All(open.Removals, r => Assert.Equal(1.0 / 3, r.Probability, 6));
+        Assert.Equal(1, open.SuffixProbability, 6);
+
+        var dextral = engine.Preview(item, TestData.Action("Perfect Essence of Alacrity", "Omen of Dextral Crystallisation"));
+        Assert.Equal(AffixType.Suffix, Assert.Single(dextral.Removals).Mod.Affix);
+
+        var sinistral = engine.Preview(item, TestData.Action("Perfect Essence of Alacrity", "Omen of Sinistral Crystallisation"));
+        Assert.Equal(2, sinistral.Removals.Count);
+        Assert.All(sinistral.Removals, r => Assert.Equal(AffixType.Prefix, r.Mod.Affix));
+        var result = TestData.Apply(item, "Perfect Essence of Alacrity", omens: "Omen of Sinistral Crystallisation").Item;
+        Assert.Equal((1, 2), (result.PrefixCount, result.SuffixCount)); // a prefix went, the suffix was added
+    }
+
+    [DataFact]
     public void Perfect_essence_replaces_a_suffix_when_suffixes_are_full_and_adds_a_crafted_mod()
     {
-        var item = TestData.NewItem(TestBases.Wand, Rarity.Rare).WithAffixes(1, 3);
-        var preview = TestData.Engine!.Preview(item, TestData.Action("Perfect Essence of Alacrity")); // wand: mana cost efficiency (suffix)
-        Assert.True(preview.Applicability.Ok, preview.Applicability.Reason);
-        Assert.All(preview.Removals, r => Assert.Equal(AffixType.Suffix, r.Mod.Affix));
+        // Mario in game: on three prefixes and one suffix the suffix essence took a prefix;
+        // with the suffixes full it only ever takes a suffix and never touches the prefixes
+        var engine = TestData.Engine!;
+        var action = TestData.Action("Perfect Essence of Alacrity"); // wand: mana cost efficiency (suffix)
+        var open = engine.Preview(TestData.NewItem(TestBases.Wand, Rarity.Rare).WithAffixes(3, 1), action);
+        Assert.Equal(4, open.Removals.Count);
+        Assert.Equal(0.75, open.Removals.Where(r => r.Mod.Affix == AffixType.Prefix).Sum(r => r.Probability), 6);
+        Assert.DoesNotContain(open.Notes, n => n.Contains("slot is taken"));
 
-        var result = TestData.Apply(item, "Perfect Essence of Alacrity", seed: 3);
-        Assert.Equal(3, result.Item.SuffixCount);
-        Assert.Equal(1, result.Item.PrefixCount);
-        Assert.Contains(result.Item.Mods, m => m.Kind == ModKind.Crafted && m.SourceName == "Perfect Essence of Alacrity");
+        foreach (int prefixes in new[] { 1, 3 })
+        {
+            var item = TestData.NewItem(TestBases.Wand, Rarity.Rare).WithAffixes(prefixes, 3);
+            var preview = engine.Preview(item, action);
+            Assert.True(preview.Applicability.Ok, preview.Applicability.Reason);
+            Assert.Equal(3, preview.Removals.Count);
+            Assert.All(preview.Removals, r => Assert.Equal(AffixType.Suffix, r.Mod.Affix));
+            Assert.Contains(preview.Notes, n => n.Contains("Every suffix slot is taken") && n.Contains("leaves the prefixes alone"));
+            Assert.DoesNotContain(preview.Notes, n => n.Contains("Assumption"));
+
+            var result = TestData.Apply(item, "Perfect Essence of Alacrity", seed: 3);
+            Assert.Equal((prefixes, 3), (result.Item.PrefixCount, result.Item.SuffixCount));
+            Assert.Contains(result.Item.Mods, m => m.Kind == ModKind.Crafted && m.SourceName == "Perfect Essence of Alacrity");
+        }
+
+        // full suffixes and an omen that only lets prefixes go: nothing can make room
+        var blocked = engine.Check(TestData.NewItem(TestBases.Wand, Rarity.Rare).WithAffixes(3, 3), TestData.Action("Perfect Essence of Alacrity", "Omen of Sinistral Crystallisation"));
+        Assert.False(blocked.Ok);
+        Assert.Contains("No free suffix slot", blocked.Reason);
     }
 
     [DataFact]

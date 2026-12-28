@@ -5,7 +5,8 @@ namespace POE2Crafting.Core.Engine.Operations;
 
 /// <summary>
 /// Essences, Alloys and Liquid Emotions on jewels (synthetic currencies with Op essence). Lesser/Normal/Greater: Magic → Rare with a guaranteed mod.
-/// Perfect/Corrupted/Alloy/Liquid: remove a mod (Sinistral/Dextral Crystallisation restrict it for Perfect/Corrupted) and add a guaranteed mod.
+/// Perfect/Corrupted/Alloy/Liquid: remove a random mod (Sinistral/Dextral Crystallisation restrict it to one side) and add a guaranteed mod;
+/// with the guaranteed mod's side full, only a mod of that side is removed.
 /// Every guaranteed mod is a Crafted one, and an item holds one crafted mod (SimAssumptions.MaxCraftedMods) - so one essence per item.
 /// Some grant one of several mods with equal chance (Potent Liquid Contempt: a prefix or a suffix); only options that fit the item can roll.
 /// A mod that exists as prefix and suffix of one family (Essence of the Abyss: Mark of the Abyssal Lord) takes the removed mod's slot instead.
@@ -20,16 +21,23 @@ internal sealed class EssenceOperation : CraftOperation
     private IReadOnlyList<ModDef> GuaranteedMods(CraftContext ctx) => Engine.Data.EssenceModsFor(ctx.Currency, ctx.Item);
 
     /// <summary>
-    /// The removed modifier always has the affix type of the guaranteed one, whether or not that type is full (VERIFIED in game,
-    /// Mario 18.09.2026: an Essence of the Breach rolling a prefix removes a prefix; on an item with suffixes only the game refuses
-    /// the essence with "Item does not have the correct base Type"). Within that type a modifier of the same family is the one replaced.
+    /// The modifiers the essence can remove for <paramref name="mod"/> (seen in game by Mario, 27. and 28.12.2026). While a slot of the
+    /// guaranteed modifier's type is free, a random one of either type: a Perfect Essence of Battle on three prefixes and one suffix adds its
+    /// suffix and removes a prefix or a suffix. With that type full, only a modifier of that type: full suffixes keep the prefixes untouched.
+    /// A Crystallisation omen narrows the removal to its side. Assumption: a modifier of the same family is the one that goes.
     /// </summary>
-    private static List<RemovalCandidate> Removals(Item item, ModDef mod, IReadOnlyList<OmenDef> omens)
+    private List<RemovalCandidate> Removals(Item item, ModDef mod, IReadOnlyList<OmenDef> omens)
     {
-        var list = CraftingEngine.Removable(item, omens).Where(r => r.Mod.Affix == mod.AffixType).ToList();
-        var family = mod.Family != null ? list.Where(r => r.Mod.Def?.Family == mod.Family).ToList() : new List<RemovalCandidate>();
-        return RemovalCandidate.Uniform(family.Count > 0 ? family : list);
+        var list = CraftingEngine.Removable(item, omens);
+        if (item.HasFamily(mod.Family)) return RemovalCandidate.Uniform(list.Where(r => r.Mod.Def?.Family == mod.Family));
+        return IsFull(item, mod) ? RemovalCandidate.Uniform(list.Where(r => r.Mod.Affix == mod.AffixType)) : list;
     }
+
+    /// <summary>Why none of the item's modifiers can make way for <paramref name="mod"/>.</summary>
+    private string NoRemovalReason(Item item, ModDef mod, IReadOnlyList<OmenDef> omens) =>
+        CraftingEngine.Removable(item, omens).Count == 0 ? "No modifier can be removed (fractured modifiers and omens can block it)."
+        : item.HasFamily(mod.Family) ? $"The item's modifier of the same family as \"{mod.Text}\" would have to be removed, and it cannot be."
+        : $"No free {mod.AffixType.Lower()} slot for \"{mod.Text}\": only removing a {mod.AffixType.Lower()} modifier makes room, and none can be removed.";
 
     private bool IsFull(Item item, ModDef mod) => Engine.FreeSlots(item, mod.AffixType, Rarity.Rare) == 0;
 
@@ -81,8 +89,7 @@ internal sealed class EssenceOperation : CraftOperation
             var mod = mods[0];
             return Applicability.No(!essence.RemovesRandomModifier
                 ? item.HasFamily(mod.Family) ? $"The item already has a modifier of the same family as \"{mod.Text}\"." : $"No free {mod.AffixType.Lower()} slot."
-                : $"No {string.Join(" or ", mods.Select(m => m.AffixType.Lower()).Distinct())} modifier can be removed for \"{mod.Text}\" "
-                  + "(the essence removes a modifier of the type it adds; fractured modifiers and omens can block it).");
+                : NoRemovalReason(item, mod, ctx.Omens));
         }
         if (outcomes.Any(o => o.Mod.Level > item.ItemLevel))
             ctx.Notes.Add($"A guaranteed modifier has level {outcomes.Max(o => o.Mod.Level)} above the item level {item.ItemLevel}; the simulator applies it anyway.");
@@ -94,6 +101,8 @@ internal sealed class EssenceOperation : CraftOperation
                 : $"One of {mods.Count} modifiers is added, each equally likely.");
         if (essence.RemovesRandomModifier && !TakesRemovedSlot(mods) && outcomes.Any(o => item.HasFamily(o.Mod.Family)))
             ctx.Notes.Add("Assumption: the existing modifier of the same family is the one that gets replaced.");
+        else if (essence.RemovesRandomModifier && !TakesRemovedSlot(mods) && ctx.RestrictedType == null && outcomes.FirstOrDefault(o => IsFull(item, o.Mod)) is { } full)
+            ctx.Notes.Add($"Every {full.Mod.AffixType.Lower()} slot is taken, so the essence removes a {full.Mod.AffixType.Lower()} modifier and leaves the {full.Mod.AffixType.Opposite().Lower()}es alone.");
         return null;
     }
 

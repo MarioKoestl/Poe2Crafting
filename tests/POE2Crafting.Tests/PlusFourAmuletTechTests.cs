@@ -79,11 +79,17 @@ public class PlusFourAmuletTechTests
         var dead = TestData.Pool!.AllForBase(item, AffixType.Prefix).First(m => m.Family != spirit.Family);
         item.AddMod(dead);
 
-        // the Breach modifier is a prefix, so the essence always removes a prefix: with suffixes only it cannot be used at all
-        var suffixesOnly = TestData.NewItem(TestBases.Amulet, Rarity.Rare);
-        suffixesOnly.AddMod(TestData.BestMod(suffixesOnly, "Level of all Melee Skills"));
-        Assert.False(TestData.Engine!.Check(suffixesOnly, TestData.Action("Essence of the Breach")).Ok);
-        Assert.False(TestData.Engine!.Check(item, TestData.Action("Essence of the Breach", "Omen of Dextral Crystallisation")).Ok);
+        // without an omen any unfractured modifier can go - here Spirit or the dead prefix; the fractured suffix is safe
+        var engine = TestData.Engine!;
+        Assert.Equal(2, engine.Preview(item, TestData.Action("Essence of the Breach")).Removals.Count);
+        // Omen of Dextral Crystallisation: the only suffix is fractured, so nothing can go ...
+        Assert.False(engine.Check(item, TestData.Action("Essence of the Breach", "Omen of Dextral Crystallisation")).Ok);
+        // ... with a throwaway suffix that one goes for certain, and both prefixes stay
+        var blocked = item.Clone();
+        var blocker = blocked.AddMod(TestData.Pool.AllForBase(blocked, AffixType.Suffix).First(m => !blocked.HasFamily(m.Family)));
+        var dextral = engine.Preview(blocked, TestData.Action("Essence of the Breach", "Omen of Dextral Crystallisation"));
+        Assert.Same(blocker, Assert.Single(dextral.Removals).Mod);
+        Assert.Equal(1, dextral.PrefixProbability, 6);
 
         // Essence of the Breach replaces the dead prefix with a fractured crafted +20% maximum quality
         var deadIndex = item.Mods.FindIndex(m => ReferenceEquals(m.Def, dead));
